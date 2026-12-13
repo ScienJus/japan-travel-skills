@@ -1,5 +1,7 @@
 # Japan Travel Skills
 
+[Travel guides and demos](https://www.scienjus.com/japan-travel-skills/) · [简体中文](https://www.scienjus.com/japan-travel-skills/zh/) · [日本語](https://www.scienjus.com/japan-travel-skills/ja/)
+
 **Japan Travel Skills** is an open-source set of Agent Skills for planning and reviewing trips to Japan. Use it to plan a trip, check the feasibility of an existing itinerary, or turn a plan into an interactive travel map, a mobile daily plan or a companion PowerPoint. The project includes fifteen skills, with independent tools for dated train and bus routes, weather, hotels, restaurants and seasonal travel research. Results retain original source links and what still needs checking.
 
 The project supports discovery, introductions, prices, availability, conditions and original booking links. Users complete reservations and purchases manually or with another agent. Transactions, holds, waitlists and payments are outside the project scope. Source uncertainty is preserved in planning results.
@@ -8,6 +10,9 @@ The project supports discovery, introductions, prices, availability, conditions 
 
 | I want to… | Start here |
 | --- | --- |
+| Compare a JR Pass with individual tickets | Enter your fares in the [JR Pass calculator](https://www.scienjus.com/japan-travel-skills/jr-pass-calculator.html) to compare totals and extra fees. |
+| Choose a day to see Mount Fuji | [Read the visibility forecast](https://www.scienjus.com/japan-travel-skills/mount-fuji-visibility.html) and check cameras near your viewpoint. |
+| Find a restaurant with seats for my party | [Check times, courses and seat types](https://www.scienjus.com/japan-travel-skills/japan-restaurant-availability.html) across four Japanese dining platforms. |
 | Plan a Japan trip with trains, hotels and local food | [Build a sourced itinerary](skills/japan-travel-planner/examples/hokuriku-six-days.md) from a dated worked example. |
 | Check an existing Japan itinerary for closures, last entry and tight connections | [Check a Japan travel itinerary](docs/check-japan-itinerary.md), with an example request and the evidence to retain. |
 | Follow my trip on my phone | Try the Kyoto–Nara [interactive map](https://www.scienjus.com/japan-travel-skills/assets/kyoto-nara-demo.html) and [daily plan](https://www.scienjus.com/japan-travel-skills/assets/kyoto-nara-daily.html). |

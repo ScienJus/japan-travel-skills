@@ -253,6 +253,18 @@ nav a:hover, .repo-link:hover { color: var(--accent); text-decoration: underline
 .workflow .text-link { justify-self: start; }
 
 .toolkit { margin-block: clamp(2.5rem, 5.4vw, 4.75rem); }
+.related { margin-block: 2rem 3rem; }
+.related h2 { font-size: 1.4rem; }
+.guide-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: .75rem 2rem; list-style: none; margin: 1.25rem 0 0; padding: 0; }
+.guide-links a { display: block; border-top: 1px solid var(--line); padding-block: .65rem; font-weight: 750; }
+.calculator { min-width: 0; margin: 1.5rem 0; padding: 1rem 1.25rem 1.25rem; border: 1px solid var(--line); border-radius: 8px; background: var(--wash); }
+.calculator legend { font-weight: 800; color: var(--ink); }
+.calculator label { display: block; margin-bottom: .8rem; font-weight: 650; }
+.calculator input, .calculator textarea { display: block; width: 100%; margin-top: .25rem; padding: .4rem .65rem; font: inherit; border: 1px solid var(--muted); border-radius: 5px; resize: vertical; }
+.calculator [aria-invalid="true"] { border: 2px solid #9a3929; }
+.calculator output { display: block; white-space: pre-line; color: var(--accent-hover); font-weight: 800; }
+.calculator .actions { justify-content: flex-start; margin-top: .8rem; }
+.calculator button { cursor: pointer; font-family: inherit; }
 .tool-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: .65rem; margin-top: 1.45rem; }
 .tool-grid details { border: 1px solid var(--line); border-radius: 8px; background: white; }
 .tool-grid summary { position: relative; min-height: 82px; padding: .8rem 2.15rem .8rem .95rem; border-radius: inherit; list-style: none; font-weight: 800; cursor: pointer; }

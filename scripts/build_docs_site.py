@@ -29,11 +29,19 @@ DEMO_DAILY = "assets/kyoto-nara-daily.html"
 DEMO_BRIEF = "assets/kyoto-nara-presentation.md"
 LOCALES = {"en": "", "zh-CN": "zh/", "ja": "ja/"}
 LANGUAGE_NAMES = {"en": "English", "zh-CN": "简体中文", "ja": "日本語"}
+OG_LOCALES = {"en": "en_US", "zh-CN": "zh_CN", "ja": "ja_JP"}
 WORKED_CASE = "hokuriku-six-days.html"
+CALCULATOR = "jr-pass-calculator.html"
+TRAVEL_GUIDES = {
+    CALCULATOR: ("docs/jr-pass-calculator.md", "pass"),
+    "mount-fuji-visibility.html": ("docs/mount-fuji-visibility.md", "fuji"),
+    "japan-restaurant-availability.html": ("docs/japan-restaurant-availability.md", "seats"),
+}
 ARTICLES = {
     "check-japan-itinerary.html": ("docs/check-japan-itinerary.md", "article0"),
     "japan-itinerary-map-and-powerpoint.html": ("docs/japan-itinerary-map-and-powerpoint.md", "article1"),
     WORKED_CASE: ("skills/japan-travel-planner/examples/hokuriku-six-days.md", "hokuriku"),
+    **TRAVEL_GUIDES,
 }
 NAVIGATION = ("example", "start", "tools", "install")
 TRANSLATABLE_PLAN_FIELDS = {
@@ -118,12 +126,36 @@ def render_article(source, translated):
     return title, md.renderer.render(tokens[3:], md.options, {}), sections
 
 
-def render_page(lang, page, title, description, base, content, labels, assets):
+def structured_data(lang, page, title, description, base):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "url": base + route(lang, page),
+        "inLanguage": lang,
+        "name": title,
+        "description": description,
+    }
+    if page == CALCULATOR:
+        data.update({"@type": "WebApplication", "applicationCategory": "TravelApplication",
+                     "operatingSystem": "Any", "browserRequirements": "Requires JavaScript"})
+    elif page in ARTICLES:
+        data.update({"@type": "Article", "headline": title,
+                     "author": {"@type": "Person", "name": "ScienJus", "url": "https://github.com/ScienJus"}})
+    else:
+        data["mainEntity"] = {"@type": "SoftwareSourceCode", "name": "Japan Travel Skills",
+                              "codeRepository": REPOSITORY, "programmingLanguage": "Python"}
+    # JSON-LD is raw text in HTML. A literal closing script tag must never reach the parser.
+    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+
+
+def render_page(lang, page, title, description, base, content, labels, assets, image_alt):
     home = page == "index.html"
     prefix = "" if home else "index.html"
     navigation = "".join('<a href="{}#{}">{}</a>'.format(prefix, anchor, escape(labels[anchor]))
                          for anchor in NAVIGATION)
-    script = '\n  <script src="{}/trip.js" defer></script>'.format(assets) if home else ""
+    scripts = {"index.html": "trip.js", CALCULATOR: "calculator.js"}
+    script = ('\n  <script src="{}/{}" defer></script>'.format(assets, scripts[page])
+              if page in scripts else "")
     alternates = [
         '<link rel="alternate" hreflang="{}" href="{}">'.format(locale, escape(base + route(locale, page)))
         for locale in LOCALES
@@ -131,7 +163,11 @@ def render_page(lang, page, title, description, base, content, labels, assets):
     alternates.append('<link rel="alternate" hreflang="x-default" href="{}">'.format(
         escape(base + route("en", page))))
     return template("page.html").substitute(
-        title=escape(title), description=escape(description), canonical=escape(base + route(lang, page)),
+        title=escape(title if home else title + " | Japan Travel Skills"),
+        description=escape(description), canonical=escape(base + route(lang, page)),
+        page_type="website" if home or page == CALCULATOR else "article",
+        og_locale=OG_LOCALES[lang], image_url=escape(base + "assets/nara-park.jpg"), image_alt=image_alt,
+        structured_data=structured_data(lang, page, title, description, base),
         repository=REPOSITORY, navigation=navigation, content=content, script=script, lang=lang,
         brand_href="#top" if home else "index.html",
         assets=assets, alternates="\n  ".join(alternates),
@@ -216,17 +252,32 @@ def build_locale(output, base, lang, plan, example_path):
     raw_labels = catalog(lang, "site.json")
     labels = {key: escape(value) for key, value in raw_labels.items()}
     home = {key: escape(value) for key, value in catalog(lang, "home.json").items()}
+    image_alt = home["home_deer_walking_through_nara_park_among_a"]
+    articles = {}
+    for page, (filename, _) in ARTICLES.items():
+        source = ROOT / filename
+        translated = source if lang == "en" else SITE / "locales" / lang / source.name
+        articles[page] = render_article(source, translated)
+
+    def guide_links(pages):
+        return "".join('<li><a href="{}">{}</a></li>'.format(page, escape(articles[page][0]))
+                       for page in pages)
+
     (destination / "index.html").write_text(render_page(
         lang, "index.html", raw_labels["home_title"], raw_labels["home_description"], base,
         template("home.html").substitute(repository=REPOSITORY, assets=assets, demo=DEMO,
-                                         daily=DEMO_DAILY, brief=DEMO_BRIEF, worked_case=WORKED_CASE, **home),
-        raw_labels, assets,
+                                         daily=DEMO_DAILY, brief=DEMO_BRIEF, worked_case=WORKED_CASE,
+                                         guides=guide_links(TRAVEL_GUIDES), **home),
+        raw_labels, assets, image_alt,
     ), encoding="utf-8")
 
-    for page, (filename, key) in ARTICLES.items():
-        source = ROOT / filename
-        translated = source if lang == "en" else SITE / "locales" / lang / source.name
-        title, body, sections = render_article(source, translated)
+    for page, (title, body, sections) in articles.items():
+        key = ARTICLES[page][1]
+        if page == CALCULATOR:
+            intro, end, rest = body.partition("</p>")
+            if not end:
+                raise ValueError("Calculator needs an introductory paragraph")
+            body = intro + end + template("calculator.html").substitute(labels) + rest
         demo = page == "japan-itinerary-map-and-powerpoint.html"
         if page == WORKED_CASE:
             body = body.replace("<table>", '<div class="table-scroll" tabindex="0" role="region" '
@@ -257,9 +308,13 @@ def build_locale(output, base, lang, plan, example_path):
                 'sandbox="allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe></section>'
             ).format(url=DEMO, daily=DEMO_DAILY, brief=DEMO_BRIEF,
                      brief_label=home["home_download_the_presentation_brief_md"], **labels)
+        content += (
+            '<nav class="shell related" aria-labelledby="related-title">'
+            '<h2 id="related-title">{}</h2><ul class="guide-links">{}</ul></nav>'
+        ).format(labels["guides_label"], guide_links(other for other in articles if other != page))
         (destination / page).write_text(render_page(
-            lang, page, title + " | Japan Travel Skills", raw_labels[key + "_description"],
-            base, content, raw_labels, assets,
+            lang, page, title, raw_labels[key + "_description"],
+            base, content, raw_labels, assets, image_alt,
         ), encoding="utf-8")
 
     example_path.write_text(json.dumps(localized_plan(plan, lang), ensure_ascii=False), encoding="utf-8")
@@ -275,7 +330,7 @@ def build(output, site_url):
     (output / "assets").mkdir()
     assets = (
         "field-guide.css", "navigation.js", "trip.js", "kyoto-kiyomizu.jpg", "nara-park.jpg",
-        "manrope.woff2", "manrope-OFL.txt",
+        "manrope.woff2", "manrope-OFL.txt", "calculator.js",
     )
     for asset in assets:
         shutil.copyfile(SITE / "assets" / asset, output / "assets" / asset)

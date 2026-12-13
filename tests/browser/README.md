@@ -21,3 +21,16 @@ The check covers day/transport synchronization, list/map filtering (including ID
 candidate-hotel labels, unknown coordinates, JSON round-trip, automatic tile loading, hiding the basemap, bounded failed tile loading without
 retries, and 390/320-pixel layouts. With `--daily` it also checks offline day order, stable map numbering and a cross-city round trip between the two files. Review the
 screenshots as well. Use the public demo; do not put private itineraries in shared QA artifacts.
+
+## Product site
+
+After [building the localized site](../../site/README.md), run the optional check with the
+same Playwright setup. Omit the second argument to use Playwright's installed Chromium.
+
+```bash
+node tests/browser/check_site.cjs /absolute/path/to/built-site /absolute/path/to/chrome
+```
+
+The headless check blocks HTTP requests, checks the sitemap, canonical and language links,
+JSON-LD, sharing metadata, demo indexing rules, article discovery and layout widths, and exercises the JR Pass calculator
+in each language. It does not measure public indexing or rankings.

@@ -16,7 +16,10 @@
     "daylight",
     "itinerary",
     "maps",
-    "presentations"
+    "presentations",
+    "rail-passes",
+    "restaurants",
+    "mount-fuji"
   ],
   "extensions": {
     "com.openai": {
@@ -24,7 +27,7 @@
       "interface": {
         "displayName": "Japan Travel",
         "shortDescription": "Plan, review and visualize Japan trips",
-        "longDescription": "Fifteen skills for Japan travel planning and review, with on-demand travel maps, mobile daily plans and companion presentation handoffs. Covers destinations, weather, rail/bus routes, seasonal viewing, hotels, passes and restaurants. Official source guides curate fourteen destinations; other coverage varies by source. Local HTML generation uses standard-library Python; actual PPTX creation uses the host's authoring tools. Visual resources load only when requested. Anonymous, read-only research with source links and explicit unknowns. No reservations or purchases.",
+        "longDescription": "Plan and check Japan itineraries with fifteen skills. Check train and bus connections, JR Pass terms, restaurant availability, Mount Fuji visibility, weather, seasonal sights and hotels. Official source guides cover 22 destinations across 13 prefectures. Generate interactive maps and mobile daily plans on request. Companion PowerPoint creation uses the host's authoring tools. Anonymous, read-only research with source links and explicit unknowns. No reservations or purchases.",
         "developerName": "ScienJus",
         "category": "Productivity",
         "capabilities": [
