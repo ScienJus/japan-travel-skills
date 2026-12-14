@@ -124,3 +124,23 @@ Social previews and the illustrated slide on the homepage use [DeerNaraJapan](ht
 by Taiko, released into the public domain. The archived `assets/kyoto-kiyomizu.jpg` comes from
 [Kyoto from Kiyomizu-Dera](https://commons.wikimedia.org/wiki/File:Kyoto_from_Kiyomizu-Dera.jpg)
 by Ray in Manila, licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+
+## Search performance
+
+The production Pages build keeps the Search Console verification file at the root of
+[the project URL prefix](https://www.scienjus.com/japan-travel-skills/). Keep the exact
+file and URL in place after verification. The optional Actions secret `INDEXNOW_KEY`
+holds 32 lowercase hexadecimal characters. The build serves that value at
+`<project URL>/<key>.txt` for IndexNow verification. Both verification files are public
+on the official site and excluded from the sitemap. Builds for other base URLs omit both.
+
+Submit [sitemap.xml](https://www.scienjus.com/japan-travel-skills/sitemap.xml) in
+[Search Console](https://search.google.com/search-console) and
+[Bing Webmaster Tools](https://www.bing.com/webmasters/). For [IndexNow](https://www.indexnow.org/documentation),
+use the project key URL as `keyLocation` and send only new or changed public URLs.
+Building the site sends no submission requests.
+
+Compare the last 28 complete days with the previous 28 in the Performance report.
+Group by page and search query, then separate the `zh/` and `ja/` paths from English.
+Check impressions, clicks, click-through rate and average position. Verify indexing
+separately with URL Inspection. Search clicks alone cannot measure installations.

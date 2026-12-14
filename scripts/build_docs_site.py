@@ -4,8 +4,10 @@
 import argparse
 from html import escape
 import json
+import os
 from pathlib import Path
 from posixpath import relpath
+import re
 import shutil
 from string import Template
 import subprocess
@@ -506,6 +508,14 @@ def build_locale(output, base, lang, plan, example_path, slides):
     make_demo(destination, example_path, lang, raw_labels)
 
 
+def write_indexnow_key(output):
+    key = os.environ.get("INDEXNOW_KEY")
+    if key:
+        if not re.fullmatch(r"[a-f0-9]{32}", key):
+            raise ValueError("Expected 32 lowercase hexadecimal characters in INDEXNOW_KEY")
+        (output / f"{key}.txt").write_text(key, encoding="utf-8")
+
+
 def build(output, site_url):
     base = canonical_base(site_url)
     output = output.resolve()
@@ -531,6 +541,11 @@ def build(output, site_url):
         for lang in LOCALES:
             build_locale(output, base, lang, plan, example_path, slides)
 
+    if base == DEFAULT_URL:
+        # Never grant the upstream Search Console owner access to a fork's site.
+        verification = SITE / "googlebb71d1460d486b72.html"
+        shutil.copyfile(verification, output / verification.name)
+        write_indexnow_key(output)
     sitemap = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for lang in LOCALES:
         for page in ("index.html", *ARTICLES):

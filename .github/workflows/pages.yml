@@ -41,6 +41,7 @@ jobs:
       - name: Build checked static documentation
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: python scripts/build_docs_site.py --output "$RUNNER_TEMP/docs-site" --site-url "$SITE_URL"
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
