@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'$policy; font-src 'self'; img-src 'self'$analytics_images; frame-src 'self'; base-uri 'none'; form-action 'none'">
   <title>$title</title>
   <meta name="description" content="$description">
   <link rel="canonical" href="$canonical">
@@ -55,7 +55,7 @@
     <nav aria-label="$resources_label">
       <a href="$repository">GitHub</a>
       <a href="$repository/blob/main/docs/sources.md">$sources_label</a>
-      <a href="$repository/blob/main/SECURITY.md">$privacy_label</a>
+      <a href="$repository/blob/main/SECURITY.md">$privacy_label</a>$consent
     </nav>
   </footer>
 </body>

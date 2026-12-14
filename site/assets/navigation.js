@@ -90,6 +90,7 @@ if (navigator.clipboard?.writeText) {
       try {
         const prompt = Array.from(quote.querySelectorAll("p"), p => p.innerText.trim()).join("\n\n");
         await navigator.clipboard.writeText(prompt);
+        quote.dispatchEvent(new Event("prompt-copied", {bubbles: true}));
         button.textContent = quote.dataset.copied;
         setTimeout(() => { button.textContent = quote.dataset.copy; }, 2200);
       } catch {

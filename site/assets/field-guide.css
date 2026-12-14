@@ -383,3 +383,22 @@ details summary:hover { color: var(--active); }
   .language-nav { gap: .35rem; font-size: .68rem; }
   .brand { font-size: 1rem; }
 }
+
+/* Optional consent controls for the public site. */
+#stats {
+  position: fixed;
+  z-index: 4;
+  inset: auto 1rem 1rem auto;
+  width: min(25rem, calc(100% - 2rem));
+  max-height: 45vh;
+  overflow: auto;
+  padding: 1rem 1.2rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  box-shadow: 0 .4rem 1.75rem #0e213c1a;
+  font-size: .88rem;
+  color: var(--ink);
+}
+#stats a, #stats button { color: var(--link); text-decoration: underline; }
+#stats button { margin: .4rem 1.5rem 0 0; min-height: 2.75rem; }

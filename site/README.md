@@ -144,3 +144,30 @@ Compare the last 28 complete days with the previous 28 in the Performance report
 Group by page and search query, then separate the `zh/` and `ja/` paths from English.
 Check impressions, clicks, click-through rate and average position. Verify indexing
 separately with URL Inspection. Search clicks alone cannot measure installations.
+
+## Optional website analytics
+
+The default build has no analytics tag or consent prompt. To enable measurement on
+the official site, configure a Google tag with a single Google Analytics destination.
+Set the repository Actions variables `GOOGLE_TAG_ID` (the public `GTM-` ID in the install
+snippet) and `GA4_MEASUREMENT_ID` (the linked `G-` destination used for opt-out).
+Publish a reviewed build. Remove both variables and rebuild to remove the integration.
+
+The tag loads only after opt-in. Visitors can change their choice in the footer.
+The site uses canonical URLs and sends the referring origin when available. It skips
+URLs with query strings because enhanced measurement can read the original search terms.
+Custom events carry no search input, copied text, or itinerary details. The map, daily
+guide, slide preview and files created by installed skills contain no analytics code.
+
+In GA4, compare page views with `copy_install_prompt`, `copy_install_command` and
+`copy_prompt`. The first two count successful copies on the installation page.
+The events `open_map`, `open_daily_plan`, `preview_slides` and `download_slides`
+count clicks from documentation pages. They cannot confirm completed downloads,
+installation or use. If enhanced measurement reports `file_download`, use only
+`download_slides` when counting PPT clicks. Counts exclude visitors who decline tracking
+or block the tag.
+
+To test offline, build with `GOOGLE_TAG_ID=GTM-TEST1234 GA4_MEASUREMENT_ID=G-TEST123456`, then run
+`node tests/browser/check_analytics.cjs /path/to/built-site /path/to/chrome`
+using the [browser test setup](../tests/browser/README.md). The test intercepts
+network requests and never sends analytics data.

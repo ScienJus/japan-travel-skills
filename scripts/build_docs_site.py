@@ -266,6 +266,20 @@ def navigation_section(page):
     return "practices" if page in COOKBOOK or page == WORKED_CASE else "catalog"
 
 
+def analytics_ids(base):
+    if base != DEFAULT_URL:
+        return None
+    tag = os.environ.get("GOOGLE_TAG_ID", "")
+    measurement = os.environ.get("GA4_MEASUREMENT_ID", "")
+    if not tag and not measurement:
+        return None
+    if not re.fullmatch(r"GTM-[A-Z0-9]{6,12}", tag):
+        raise ValueError("Missing or invalid GOOGLE_TAG_ID")
+    if not re.fullmatch(r"G-[A-Z0-9]{10,12}", measurement):
+        raise ValueError("Missing or invalid GA4_MEASUREMENT_ID")
+    return tag, measurement
+
+
 def render_page(lang, page, title, description, base, content, labels, assets, image_alt, search_links):
     home = page == "index.html"
     section = navigation_section(page)
@@ -275,6 +289,18 @@ def render_page(lang, page, title, description, base, content, labels, assets, i
         current if key == section else "", escape(labels[key]))
         for key, href in NAVIGATION.items())
     script = '\n  <script src="{}/trip.js" defer></script>'.format(assets) if home else ""
+    analytics = analytics_ids(base)
+    consent = ""
+    policy = ""
+    analytics_images = ""
+    if analytics:
+        tag, measurement = analytics
+        script += (f'\n  <script defer data-tag="{tag}" data-id="{measurement}" '
+                   f'src="{assets}/analytics.js"></script>')
+        policy = (" https://www.googletagmanager.com; connect-src https://*.google-analytics.com"
+                  " https://*.analytics.google.com https://www.googletagmanager.com")
+        analytics_images = " https://www.googletagmanager.com"
+        consent = template("analytics.html").substitute(labels)
     alternates = [
         '<link rel="alternate" hreflang="{}" href="{}">'.format(locale, escape(base + route(locale, page)))
         for locale in LOCALES
@@ -283,6 +309,7 @@ def render_page(lang, page, title, description, base, content, labels, assets, i
         escape(base + route("en", page))))
     return template("page.html").substitute(
         title=escape(title if home else title + " | Japan Travel Skills"),
+        policy=policy, analytics_images=analytics_images, consent=consent,
         description=escape(description), canonical=escape(base + route(lang, page)),
         page_type="website" if home else "article",
         og_locale=OG_LOCALES[lang], image_url=escape(base + "assets/nara-park.jpg"), image_alt=image_alt,
@@ -529,6 +556,8 @@ def build(output, site_url):
     )
     for asset in assets:
         shutil.copyfile(SITE / "assets" / asset, output / "assets" / asset)
+    if analytics_ids(base):
+        shutil.copyfile(SITE / "assets/analytics.js", output / "assets/analytics.js")
     slides = json.loads((SITE / "slides.json").read_text(encoding="utf-8"))
     (output / "assets/kyoto-nara").mkdir()
     for asset in [DEMO_PPTX, *(f"kyoto-nara/slide-{i}.webp" for i in range(1, len(slides) + 1))]:
