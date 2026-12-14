@@ -172,6 +172,14 @@ async function main() {
           assert.equal(url, "https://raw.githubusercontent.com/ScienJus/japan-travel-skills/main/docs/installation.md");
           assert.equal(extra.length, 0);
           assert.equal(await page.locator(".intro a[href*='installation.md'], .intro blockquote a").count(), 0);
+          const agent = page.locator(".agent-choice select");
+          const baseCommand = "npx skills add ScienJus/japan-travel-skills";
+          assert.equal(await page.locator(".terminal code").innerText(), baseCommand);
+          for (const slug of ["openclaw", "hermes-agent", "cursor", "gemini-cli", "github-copilot", "opencode", "trae-cn", ""]) {
+            await agent.selectOption(slug);
+            await page.locator(".terminal button").click();
+            assert.equal(await page.evaluate(() => window.lastCopy), baseCommand + (slug ? " -a " + slug : ""));
+          }
         }
         if (file === "best-practices.html") {
           for (const guide of [...guides, visualGuide]) assert(await page.locator('.prose a[href="' + guide + '"]').count(), guide);

@@ -1,6 +1,6 @@
 # Get started with Japan Travel Skills
 
-Send the message below to Claude Code or Codex. Your agent can read the installation guide directly.
+Ask your agent to install the skills, or choose a terminal command for your workspace. You only need one method.
 
 ## Install with one message
 
@@ -8,6 +8,16 @@ Send the message below to Claude Code or Codex. Your agent can read the installa
 > `https://raw.githubusercontent.com/ScienJus/japan-travel-skills/main/docs/installation.md`
 
 To try just one skill, add “Only install japan-fuji.” Start a new chat after installation.
+
+## Install from the terminal
+
+Use this command in your project with Node.js 22.20+ and npm. Choose the skills you want when prompted. Claude Code and Codex users can use the message above for the full plugin.
+
+```bash
+npx skills add ScienJus/japan-travel-skills
+```
+
+For maps and slides, choose `japan-travel-visuals`. For live queries, your agent needs Python and internet access. Restaurant searches need additional Python packages and PowerPoint export needs slide tools in your agent.
 
 ## Check Mount Fuji visibility
 
@@ -17,7 +27,7 @@ Look for a comparison of both mornings. If there’s no result, ask whether the 
 
 ## Try your own itinerary
 
-With the full plugin installed, send this question along with your itinerary.
+With the planner and transit skills installed, send this question along with your itinerary.
 
 > Can I visit the last stop on this itinerary and pick up my bags in time for my train home?
 

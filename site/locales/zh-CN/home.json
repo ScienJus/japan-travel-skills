@@ -1,5 +1,5 @@
 {
-  "overview": "Japan Travel Skills 是一款开源插件，在 Claude Code 和 Codex 里帮你规划日本旅行、制作地图和同行者 PPT。",
+  "overview": "Japan Travel Skills 是一套开源的 AI 旅行工具，让你的 Agent 帮你规划日本自由行、检查行程，制作旅行地图和同行人 PPT。",
   "lead": "选一个问题，换上你的日期和地点。",
   "combined_lead": "从想去的地方开始，也可以贴上已有行程，检查时间安排。",
   "single": "单独查询",

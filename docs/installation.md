@@ -4,14 +4,14 @@
 
 When a user asks you to install Japan Travel Skills, follow these steps in the agent they are using.
 
-1. Identify the host and check for an existing installation. Use the full plugin unless the user
-   names a specific skill to install on its own. Avoid duplicate copies and preserve local changes.
+1. Identify the host and check for an existing installation. For Claude Code or Codex use the full
+   plugin by default. For other supported agents use the [Skills CLI](#project-installation).
+   Respect requests for individual skills. Avoid duplicate copies and preserve local changes.
 2. Use the [ScienJus/japan-travel-skills repository](https://github.com/ScienJus/japan-travel-skills).
    For a local marketplace or the dependency files, reuse a suitable checkout or clone the repository
    into a stable user directory. Keep the hidden manifest directories if using an extracted ZIP.
-3. Follow only the matching procedure below for Claude Code, Codex or a single skill. Use actual
-   absolute paths in place of the examples. If the host lacks plugin support, explain the available
-   options before switching installation methods.
+3. Follow the matching procedure below. Use the user's intended workspace for a project install.
+   If the host or target directory is unclear, ask before writing files.
 4. For the full plugin, set up the restaurant dependencies from the checkout's `requirements.lock`
    in a dedicated virtual environment. For a single skill, install only its own dependencies.
 5. Verify the installed plugin or skill. For the full plugin, check that all 16 skill directories
@@ -119,9 +119,31 @@ marketplace --help`. Keep the registered directory available. Check for separate
 before using the same skill both independently and in the bundle: duplicate names can make selection
 ambiguous.
 
-## Choose individual skills with the Skills CLI
+## Project installation
 
-Use this option for project-scoped skills if the project does not already use the plugin.
+For agents in this table, use the Skills CLI from the intended project or agent workspace.
+For OpenClaw, use its configured workspace. Avoid installing into the source checkout itself.
+Each command lets you choose skills. To install the full set without an interactive prompt,
+append `--skill '*' --yes` only in a fresh destination when the user wants all 16.
+
+| Agent | Command | Project skill directory |
+| --- | --- | --- |
+| OpenClaw | `npx skills add ScienJus/japan-travel-skills -a openclaw` | `skills/` |
+| Hermes Agent | `npx skills add ScienJus/japan-travel-skills -a hermes-agent` | `.hermes/skills/` |
+| Cursor | `npx skills add ScienJus/japan-travel-skills -a cursor` | `.agents/skills/` |
+| Gemini CLI | `npx skills add ScienJus/japan-travel-skills -a gemini-cli` | `.agents/skills/` |
+| GitHub Copilot | `npx skills add ScienJus/japan-travel-skills -a github-copilot` | `.agents/skills/` |
+| OpenCode | `npx skills add ScienJus/japan-travel-skills -a opencode` | `.agents/skills/` |
+| TRAE CN | `npx skills add ScienJus/japan-travel-skills -a trae-cn` | `.trae/skills/` |
+
+Use `--skill japan-travel-visuals` for maps and slides from an existing itinerary.
+For a full install, verify all 16 skills and run the same weather and Tabelog checks as
+for the plugin. Use the installed scripts in the table's directory and set up the
+restaurant dependencies first. Some agents share a directory, so check for existing skills.
+The paths above were checked with Skills CLI 1.11.0. Agent discovery and slide tools vary by host.
+
+### Choose individual skills with the Skills CLI
+
 With Node.js 22.20+ and npm, run the following in the intended project, then choose skills
 and agents. Add `--list` to preview the choices without installing.
 

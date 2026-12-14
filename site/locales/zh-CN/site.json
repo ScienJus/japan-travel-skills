@@ -5,8 +5,8 @@
   "resources_label": "项目资料",
   "sources_label": "来源政策（英文）",
   "privacy_label": "隐私说明（英文）",
-  "home_title": "日本自由行 AI 行程规划与校验工具｜Claude Code 和 Codex 技能",
-  "home_description": "用 Claude Code 或 Codex 规划日本自由行，查车次、天气和餐厅空位，核对行程，生成旅行地图、逐日计划和同行者 PPT。",
+  "home_title": "日本自由行 AI 行程规划、旅行地图和同行人 PPT｜Japan Travel Skills",
+  "home_description": "用 AI Agent 规划日本自由行，查车次、天气和餐厅空位，核对行程，生成旅行地图、逐日计划和同行人 PPT。",
   "article0_kicker": "行程安排",
   "article0_description": "用 AI 智能体核查日本行程中的闭馆、最晚入场时间和换乘余量，保留已有预订和原始来源。",
   "contents": "本页目录",
@@ -31,7 +31,7 @@
   "copied": "已复制",
   "table_label": "可滚动的表格",
   "intro_kicker": "开始使用",
-  "intro_description": "把一句安装提示词发给 Claude Code 或 Codex，安装 Japan Travel Skills 和餐厅查询依赖，再试查富士山能见度、核对旅行计划。",
+  "intro_description": "发一句话给 Claude Code 或 Codex 安装日本旅行技能，也可以复制适用于 OpenClaw、Hermes Agent 等工具的安装命令。",
   "catalog_kicker": "技能目录",
   "catalog_description": "按旅行需求选择 16 个技能，了解怎样提问，哪些结果需要另行核对。涵盖交通、美食、酒店、天气和观光。",
   "view_kicker": "技能指南 / japan-fuji",
@@ -51,5 +51,7 @@
   "visuals": "地图与 PPT",
   "visuals_kicker": "行程可视化",
   "visuals_search": "japan-travel-visuals PowerPoint PPTX PPT 旅行地图 同行人 同行者 演示文稿 手机路书 行程分享",
-  "visuals_description": "把自己的日本行程做成互动旅行地图、手机逐日计划和给同行者看的 PPT。复制一句话发给 Agent，查看京都与奈良的示例。"
+  "visuals_description": "把自己的日本行程做成互动旅行地图、手机逐日计划和给同行者看的 PPT。复制一句话发给 Agent，查看京都与奈良的示例。",
+  "choose_agent": "使用的 Agent",
+  "choose_later": "在终端里选择"
 }

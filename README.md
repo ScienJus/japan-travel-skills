@@ -19,7 +19,9 @@ The project supports discovery, introductions, prices, availability, conditions 
 | Walk my companions through the trip before we leave | [Preview the Kyoto–Nara slides](https://www.scienjus.com/japan-travel-skills/kyoto-nara-slides.html) or [download the editable PowerPoint in Chinese](https://www.scienjus.com/japan-travel-skills/assets/kyoto-nara/kyoto-nara.pptx). |
 | Use one tool, such as Japanese rail timetables or hotel discovery | Choose the relevant specialist below. |
 
-To install, send this message to Claude Code or Codex.
+## Install in your agent
+
+Send this message to your agent in the workspace where you plan your trip.
 
 > Please install Japan Travel Skills for me using this guide.\
 > `https://raw.githubusercontent.com/ScienJus/japan-travel-skills/main/docs/installation.md`
@@ -30,16 +32,17 @@ In Claude Code 2.1.275 or newer, you can also install the plugin directly.
 /plugin install japan-travel --marketplace ScienJus/japan-travel-skills
 ```
 
-Browse [all 16 skills on skills.sh](https://www.skills.sh/scienjus/japan-travel-skills)
-or choose individual skills and an agent from your project directory.
+For **OpenClaw, Hermes Agent, Cursor, Gemini CLI, GitHub Copilot, OpenCode or TRAE CN**,
+you can also use the Skills CLI in your project. Select your agent and the skills you need.
 
 ```bash
 npx skills add ScienJus/japan-travel-skills
 ```
 
-Choose one installation method to avoid duplicates. For maps and slides, select
-`japan-travel-visuals`. For restaurant searches, finish the
-[Python setup](docs/installation.md#runtime-requirements) before your first query.
+Choose one installation method to avoid duplicates. [Copy a command for your agent](https://www.scienjus.com/japan-travel-skills/getting-started.html)
+or [browse the 16 skills](https://www.skills.sh/scienjus/japan-travel-skills).
+For maps and slides, select `japan-travel-visuals`. PowerPoint export needs slide tools in your agent.
+For restaurant searches, finish the [Python setup](docs/installation.md#runtime-requirements).
 
 ## Available capabilities
 

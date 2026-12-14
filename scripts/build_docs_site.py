@@ -22,6 +22,11 @@ from check_privacy import check_root
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 REPOSITORY = "https://github.com/ScienJus/japan-travel-skills"
+INSTALL_AGENTS = {
+    "openclaw": "OpenClaw", "hermes-agent": "Hermes Agent", "cursor": "Cursor",
+    "gemini-cli": "Gemini CLI", "github-copilot": "GitHub Copilot",
+    "opencode": "OpenCode", "trae-cn": "TRAE CN",
+}
 DEFAULT_URL = "https://www.scienjus.com/japan-travel-skills/"
 VISUALS = ROOT / "skills/japan-travel-visuals"
 DEMO = "assets/kyoto-nara-demo.html"
@@ -155,6 +160,24 @@ def article_link(href, source):
 
 def render_article(source, translated, key, labels, skill_entries):
     md = MarkdownIt("commonmark", {"html": False}).enable("table")
+    if key == "intro":
+        # Keep the Markdown command usable on GitHub and without JavaScript.
+        render_fence = md.renderer.rules["fence"]
+
+        def install_command(tokens, index, options, env):
+            command = tokens[index].content.strip()
+            if command != "npx skills add ScienJus/japan-travel-skills":
+                return render_fence(tokens, index, options, env)
+            agents = "".join(f'<option value="{slug}">{name}</option>'
+                             for slug, name in INSTALL_AGENTS.items())
+            return (
+                f'<label class="agent-choice" hidden>{labels["choose_agent"]} '
+                f'<select><option value="">{labels["choose_later"]}</option>{agents}</select></label>'
+                f'<blockquote class="request terminal" data-copy="{labels["copy_short"]}" '
+                f'data-copied="{labels["copied"]}"><p aria-live="polite"><code>{command}</code></p></blockquote>'
+            )
+
+        md.renderer.rules["fence"] = install_command
     tokens = md.parse(translated.read_text(encoding="utf-8"))
     if len(tokens) < 3 or tokens[0].type != "heading_open" or tokens[0].tag != "h1":
         raise ValueError("Article needs an opening H1: {}".format(source.name))
@@ -415,6 +438,8 @@ def build_locale(output, base, lang, plan, example_path, slides):
         key = ARTICLES[page][1]
         terms = [Path(page).stem, raw_labels[key + "_description"], raw_labels[key + "_kicker"],
                  raw_labels.get(key + "_search", ""), *(name for _, name in sections)]
+        if key == "intro":
+            terms.extend(INSTALL_AGENTS.values())
         search_links += '<li data-terms="{}"><a href="{}">{}</a></li>'.format(
             escape(" ".join(terms)), page, escape(title))
 

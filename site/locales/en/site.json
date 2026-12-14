@@ -5,8 +5,8 @@
   "resources_label": "Project resources",
   "sources_label": "Source policy",
   "privacy_label": "Privacy",
-  "home_title": "Japan Travel Skills — AI itinerary planner for Claude Code and Codex",
-  "home_description": "Plan Japan trips in Claude Code or Codex, check connections and restaurant availability, or turn your itinerary into an interactive map and companion PowerPoint.",
+  "home_title": "Japan Travel Skills — Plan Japan trips with your AI agent",
+  "home_description": "Check train connections, weather and restaurant availability in Japan, then turn your itinerary into an interactive map, a daily guide and a PowerPoint.",
   "article0_kicker": "Itinerary planning",
   "article0_description": "Check a Japan itinerary with an AI agent for closures, last admission and tight rail or bus connections. Keep fixed bookings and source links.",
   "contents": "On this page",
@@ -31,7 +31,7 @@
   "copied": "Copied",
   "table_label": "Scrollable table",
   "intro_kicker": "Getting started",
-  "intro_description": "Send one installation prompt to Claude Code or Codex to set up Japan Travel Skills and its restaurant dependencies, then check Fuji visibility and review your itinerary.",
+  "intro_description": "Install Japan Travel Skills in Claude Code or Codex with one message, or copy a command for OpenClaw, Hermes Agent and other agents.",
   "catalog_kicker": "Skill directory",
   "catalog_description": "Choose among 16 skills for Japan itineraries, transport, restaurants, hotels, weather and sightseeing. See what to ask and what to verify.",
   "view_kicker": "Skill guide / japan-fuji",
@@ -51,5 +51,7 @@
   "visuals": "Maps & PPT",
   "visuals_kicker": "Trip visuals",
   "visuals_search": "japan-travel-visuals PowerPoint PPTX PPT map slides deck presentation day plan itinerary",
-  "visuals_description": "Make an interactive Japan travel map, mobile itinerary or companion PowerPoint from an existing trip. Try the Kyoto and Nara example or copy a request."
+  "visuals_description": "Make an interactive Japan travel map, mobile itinerary or companion PowerPoint from an existing trip. Try the Kyoto and Nara example or copy a request.",
+  "choose_agent": "Your agent",
+  "choose_later": "Choose in terminal"
 }

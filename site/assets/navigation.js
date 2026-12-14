@@ -62,6 +62,22 @@ if (chapters.length) {
   updateChapter();
 }
 
+const agentChoice = document.querySelector(".agent-choice");
+if (agentChoice) {
+  const agent = agentChoice.querySelector("select");
+  const command = document.querySelector(".terminal code");
+  const base = command.textContent;
+  function updateCommand() {
+    command.textContent = base + (agent.value ? " -a " + agent.value : "");
+    const quote = command.closest("blockquote");
+    const copy = quote.querySelector("button");
+    if (copy) copy.textContent = quote.dataset.copy;
+  }
+  agent.addEventListener("change", updateCommand);
+  updateCommand();
+  agentChoice.hidden = false;
+}
+
 // Leave the request selectable even when clipboard access is unavailable.
 if (navigator.clipboard?.writeText) {
   for (const quote of document.querySelectorAll("blockquote[data-copy]")) {
