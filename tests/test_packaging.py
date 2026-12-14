@@ -39,6 +39,32 @@ def copy_source(destination):
 
 
 class PackagingTests(unittest.TestCase):
+    def test_directory_submission_uses_the_same_skills_without_bin(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            standard = BUILDER.build(ROOT, directory / "standard.zip")
+            submission = BUILDER.build(ROOT, directory / "directory.zip", directory=True)
+            self.assertNotEqual(BUILDER.default_output(), BUILDER.default_output(directory=True))
+            with ZipFile(standard) as full, ZipFile(submission) as archive:
+                self.assertEqual(set(archive.namelist()),
+                                 set(full.namelist()) - {"bin/" + name for name in COMMANDS})
+                for name in archive.namelist():
+                    self.assertEqual(archive.read(name), full.read(name), name)
+                manifest = json.loads(archive.read("plugin.json"))
+                claude = json.loads(archive.read(".claude-plugin/plugin.json"))
+                self.assertEqual(claude["version"], manifest["version"])
+                interface = manifest["extensions"]["com.openai"]["interface"]
+                for key in ("displayName", "shortDescription"):
+                    self.assertTrue(0 < len(interface[key]) <= 30)
+                for field in (interface["logo"], interface["composerIcon"], claude["icon"]):
+                    self.assertTrue(field.startswith("./"))
+                    icon = archive.read(field[2:])
+                    self.assertEqual(icon[:8], b"\x89PNG\r\n\x1a\n")
+                    size = int.from_bytes(icon[16:20], "big")
+                    self.assertEqual(size, int.from_bytes(icon[20:24], "big"))
+                    self.assertTrue(512 <= size <= 2048)
+                    self.assertLess(len(icon), 2_000_000)
+
     def test_private_release_content_fails_before_overwriting_an_artifact(self):
         with tempfile.TemporaryDirectory() as temporary:
             temporary = Path(temporary)

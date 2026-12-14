@@ -68,6 +68,25 @@ a public release or query upstream travel providers.
 
 ## Publish when authorized
 
+For the [Claude directory](https://claude.ai/directory/manage/new) and
+[OpenAI plugin directory](https://platform.openai.com/plugins), prepare a separate archive.
+Use matching versions in `plugin.json` and `.claude-plugin/plugin.json`. The directory ZIP omits
+top-level `bin/` shortcuts, which Claude's hosted directory rejects. Skills use their own
+scripts directly. The standard release ZIP retains all thirteen shortcuts.
+
+```bash
+stage="$(mktemp -d)"
+python3 scripts/build_plugin.py --directory --output "$stage/japan-travel-directory.zip"
+python3 scripts/check_privacy.py --archive "$stage/japan-travel-directory.zip"
+unzip -q "$stage/japan-travel-directory.zip" -d "$stage/plugin"
+claude plugin validate "$stage/plugin" --profile directory --strict
+```
+
+Use the extracted directory contents for a Git-based submission. Check that the icon,
+publisher, website, starter prompts and installation instructions are current. For OpenAI,
+choose skills only with local execution. There is no MCP server. Local validation does
+not include hosted safety scans or publisher verification.
+
 1. Review the source changes and intended repository visibility. Commit only source, tests and
    maintained documentation; check the Git identity for the intended remote before committing.
 2. Push to the chosen repository and inspect the actual hosted CI results. A configured matrix or

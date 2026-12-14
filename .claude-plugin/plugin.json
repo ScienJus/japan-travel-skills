@@ -1,5 +1,9 @@
 {
   "name": "japan-travel",
+  "version": "0.4.0",
+  "homepage": "https://www.scienjus.com/japan-travel-skills/",
+  "repository": "https://github.com/ScienJus/japan-travel-skills",
+  "icon": "./assets/icon.png",
   "description": "Make maps, daily guides and companion presentations from Japan itineraries, plan trips and check details with sixteen skills. PPTX export uses host slide tools.",
   "author": { "name": "ScienJus" },
   "license": "MIT"

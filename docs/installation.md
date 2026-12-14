@@ -47,7 +47,13 @@ python3.12 -m venv /absolute/path/to/japan-travel-venv
 
 ## Complete plugin in Claude Code
 
-In a terminal, register the project’s GitHub marketplace and install all sixteen skills:
+In Claude Code 2.1.275 or newer, install directly from the project's GitHub marketplace.
+
+```text
+/plugin install japan-travel --marketplace ScienJus/japan-travel-skills
+```
+
+Alternatively, register the project’s GitHub marketplace and install all sixteen skills in a terminal.
 
 ```bash
 claude plugin marketplace add ScienJus/japan-travel-skills
@@ -112,6 +118,30 @@ snapshot and refreshing installed local files are different operations; see `cod
 marketplace --help`. Keep the registered directory available. Check for separately installed copies
 before using the same skill both independently and in the bundle: duplicate names can make selection
 ambiguous.
+
+## Choose individual skills with the Skills CLI
+
+Use this option for project-scoped skills if the project does not already use the plugin.
+With Node.js 22.20+ and npm, run the following in the intended project, then choose skills
+and agents. Add `--list` to preview the choices without installing.
+
+```bash
+npx skills add ScienJus/japan-travel-skills
+```
+
+For just the map, daily guide and presentation skill in a Codex project, run
+
+```bash
+npx skills add ScienJus/japan-travel-skills --skill japan-travel-visuals --agent codex
+```
+
+Use `--agent claude-code` for Claude Code. To select all sixteen skills for both hosts,
+use `--skill '*' --agent codex claude-code`. Review the selected destinations before confirming.
+This installs skill directories. It leaves Python dependencies to you and does not register
+the plugin marketplace. For each restaurant skill, install its own requirements as described
+below. Verify using the installed skill directory. The [Skills CLI](https://github.com/vercel-labs/skills#telemetry)
+reports anonymous installation counts by default. Setting `DISABLE_TELEMETRY=1` disables
+both telemetry and remote security audit requests.
 
 <a id="one-skill-in-codex-or-another-compatible-host"></a>
 

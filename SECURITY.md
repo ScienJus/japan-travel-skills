@@ -11,8 +11,8 @@ If private reporting is unavailable, open an issue asking the maintainer to enab
 disclosing the vulnerability. Maintainers should enable private vulnerability reporting before
 making the repository public. There is no promise of round-the-clock support or a fixed response SLA.
 
-There is no published release yet. Fixes are developed on the main branch; once releases exist,
-report the exact tag or commit and use the latest reviewed release. No older-version support
+Fixes are developed on the main branch. Report the exact tag or commit and use the
+[latest reviewed release](https://github.com/ScienJus/japan-travel-skills/releases/latest). No older-version support
 commitment has been established.
 
 ## What a query sends

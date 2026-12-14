@@ -24,7 +24,22 @@ To install, send this message to Claude Code or Codex.
 > Please install Japan Travel Skills for me using this guide.\
 > `https://raw.githubusercontent.com/ScienJus/japan-travel-skills/main/docs/installation.md`
 
-For manual setup or individual skills, see the [installation guide](docs/installation.md).
+In Claude Code 2.1.275 or newer, you can also install the plugin directly.
+
+```text
+/plugin install japan-travel --marketplace ScienJus/japan-travel-skills
+```
+
+Browse [all 16 skills on skills.sh](https://www.skills.sh/scienjus/japan-travel-skills)
+or choose individual skills and an agent from your project directory.
+
+```bash
+npx skills add ScienJus/japan-travel-skills
+```
+
+Choose one installation method to avoid duplicates. For maps and slides, select
+`japan-travel-visuals`. For restaurant searches, finish the
+[Python setup](docs/installation.md#runtime-requirements) before your first query.
 
 ## Available capabilities
 

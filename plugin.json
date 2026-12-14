@@ -6,6 +6,8 @@
   "author": {
     "name": "ScienJus"
   },
+  "homepage": "https://www.scienjus.com/japan-travel-skills/",
+  "repository": "https://github.com/ScienJus/japan-travel-skills",
   "license": "MIT",
   "keywords": [
     "japan",
@@ -26,10 +28,20 @@
       "requires_local_executor": true,
       "interface": {
         "displayName": "Japan Travel",
-        "shortDescription": "Plan Japan trips and make travel maps and PowerPoints",
-        "longDescription": "Turn an itinerary into an interactive map, a mobile daily guide or a companion PowerPoint using host slide tools. Plan and check trips with sixteen skills covering transport, weather, hotels, restaurants, JR passes, sights and seasons. Anonymous read-only research with source links and explicit unknowns. No reservations or purchases.",
+        "shortDescription": "Trip checks, maps and slides",
+        "longDescription": "Check a Japan itinerary for tight train connections and closed attractions. Look up weather, restaurant availability and rail passes with links to the original sources. Turn your plan into an interactive map, a daily phone guide or a PowerPoint for your group. Local tools require Python and live queries use external sites. Restaurant searches require extra packages. PowerPoint export requires slide tools in your agent. Reservations and purchases stay with you.",
         "developerName": "ScienJus",
         "category": "Productivity",
+        "websiteURL": "https://www.scienjus.com/japan-travel-skills/",
+        "supportURL": "https://github.com/ScienJus/japan-travel-skills/issues",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "brandColor": "#155DEF",
+        "defaultPrompt": [
+          "Check my Japan itinerary for tight transfers and closed attractions.",
+          "Turn my itinerary into an interactive map and a day-by-day guide for my phone.",
+          "Make a PowerPoint about this trip for my travel companions."
+        ],
         "capabilities": [
           "Read"
         ]

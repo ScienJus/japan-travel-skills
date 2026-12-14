@@ -11,7 +11,7 @@ from check_privacy import scan_bytes
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ROOT_FILES = ("plugin.json", "README.md", "AGENTS.md", "CONTRIBUTING.md", "SECURITY.md", "LICENSE",
+ROOT_FILES = ("plugin.json", "assets/icon.png", "README.md", "AGENTS.md", "CONTRIBUTING.md", "SECURITY.md", "LICENSE",
               ".agents/plugins/marketplace.json", ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json",
               "requirements.lock", "docs/http-client.md",
               "docs/installation.md", "docs/releasing.md", "docs/sources.md",
@@ -138,7 +138,7 @@ SKILL_FILES = {
 }
 
 
-def build(root, output):
+def build(root, output, *, directory=False):
     root = Path(root).resolve()
     output = Path(output).expanduser().resolve()
     if output == root or root in output.parents:
@@ -152,9 +152,10 @@ def build(root, output):
         raise ValueError("Skill directories differ from the release file list; update SKILL_FILES. "
                          "Missing: {}; unregistered: {}".format(
                              sorted(set(SKILL_FILES) - discovered), sorted(discovered - set(SKILL_FILES))))
+    # Directory hosts load installed skills directly. Claude rejects top-level bin/ files.
     files = [root / name for name in ROOT_FILES]
     for skill, resources in SKILL_FILES.items():
-        if skill not in GUIDANCE_ONLY_SKILLS:
+        if not directory and skill not in GUIDANCE_ONLY_SKILLS:
             files.append(root / "bin" / skill)
         files.extend(root / "skills" / skill / name for name in resources)
     # Read before opening the output so a bad source cannot leave a partial ZIP.
@@ -184,18 +185,21 @@ def build(root, output):
     return output
 
 
-def default_output(root=ROOT):
+def default_output(root=ROOT, *, directory=False):
     version = json.loads((Path(root) / "plugin.json").read_text(encoding="utf-8"))["version"]
-    return Path.home() / ".local/share/japan-travel-skills/artifacts" / ("japan-travel-{}.zip".format(version))
+    suffix = "-directory" if directory else ""
+    return Path.home() / ".local/share/japan-travel-skills/artifacts" / f"japan-travel-{version}{suffix}.zip"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--directory", action="store_true",
+                        help="Prepare a directory submission without bin/ wrappers")
     parser.add_argument("--output", type=Path,
                         help="Output ZIP outside the checkout (default: ~/.local/share/japan-travel-skills/artifacts/japan-travel-VERSION.zip)")
     args = parser.parse_args()
     try:
-        print(build(ROOT, args.output or default_output()))
+        print(build(ROOT, args.output or default_output(directory=args.directory), directory=args.directory))
     except ValueError as error:
         parser.error(str(error))
 
