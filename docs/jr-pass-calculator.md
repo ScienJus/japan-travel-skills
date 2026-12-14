@@ -1,25 +1,29 @@
-# JR Pass calculator — is a rail pass worth it?
+# Is a JR Pass worth it for a Hokuriku trip?
 
-Compare one person's tickets for the same journeys in yen. Enter the pass price, the fares you would pay without it, and everything you would still pay with it. The calculator uses your figures locally. It does not fetch fares or check eligibility and route coverage.
+Start with the trains you would take without a pass. In the [six-day Hokuriku example](../skills/japan-travel-planner/examples/hokuriku-six-days.md), three intercity tickets came to **¥25,340 per adult**. Whether a pass saves money depends on how much of that spend it replaces.
 
-## What goes into each total?
+## Build a baseline from actual journeys
 
-1. **Pass price.** Pick the exact product, travel period, age group and car class. Check [national JR Pass prices](https://japanrailpass.net/en/purchase/price/) or the [JR West regional pass list](https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/).
-2. **Individual tickets.** Enter each full ticket once, including applicable express and seat fees. If you have a through fare, avoid counting its component legs again.
-3. **Extra costs with the pass.** Include uncovered journeys, travel outside the validity period and required supplements. Enter 0 only if you have checked that nothing extra is due.
+The example used Yahoo! 路線情報 results checked on 7 November 2026. These are historical reserved-seat fares for one adult. The linked itinerary contains the original dated queries.
 
-Compare the same travel dates and seat type. Check the product's [eligibility](https://japanrailpass.net/en/about_jrp/riyou/) and [national pass restrictions](https://japanrailpass.net/en/about_jrp/route/) separately. Regional passes have their own terms.
+| Travel date in 2026 | Journey | Fare |
+| --- | --- | --- |
+| 29 November | Nagano → Kanazawa, Kagayaki 531 | ¥9,170 |
+| 1 December | Kanazawa → Toyama, Kagayaki 508 | ¥3,190 |
+| 3 December | Toyama → Tokyo, Kagayaki 534 | ¥12,980 |
 
-## A worked example with a change of plan
+Suppose your pass covers the first two tickets in full but expires before the last train. It replaces **at most ¥12,360** of these three fares. Comparing its price to ¥25,340 would count the Tokyo journey even though you still need to buy that ticket. Check the activation dates first. This illustration assumes coverage and does not certify any product.
 
-Suppose three tickets cost ¥6,000, ¥5,500 and ¥4,500. A hypothetical ¥14,000 pass plus ¥1,000 in extra costs comes to ¥15,000. That saves ¥1,000 against ¥16,000 in tickets. If you drop the last covered trip, the remaining tickets cost ¥11,500 and save ¥3,500 over the pass. These figures are illustrative.
+## Check the exception on the side trip
 
-The break-even pass price is the ticket total minus the extra costs. If coverage is unclear, try the comparison twice, with and without the disputed fare in extra costs. If that reverses the result, verify that leg before deciding.
+The optional Toyama–Takaoka trip uses Ainokaze Toyama Railway. The [nationwide pass rules](https://japanrailpass.net/en/about_jrp/route/) allow an exception for local trains over that entire section with no intermediate stopover. Check the specific train and stops. Takaoka and Shin-Takaoka are different stations. A regional pass needs its own terms.
 
-## Ask an agent to check the route
+The table excludes that return trip and local travel. Only count them as additional savings after verifying their fares and coverage. Drop the side trip and compare again if it depends on the weather.
 
-After [setup](installation.md), use the [pass catalog](../skills/japan-passes/SKILL.md) and [dated train routes](../skills/japan-transit/SKILL.md) together.
+## Would a JR Pass pay off?
 
-> Compare individual tickets and a regional pass for my dates and stations below. Show each train, fare, seat class, coverage evidence and extra charge. Flag unknowns and link the operator's conditions. Recalculate without my optional day trip.
+Include travel dates, stations and any fixed trains with your question.
 
-Try this with the [six-day Hokuriku itinerary](../skills/japan-travel-planner/examples/hokuriku-six-days.md). Recheck the fares for your own dates.
+> For reserved seats on this itinerary, would a national JR Pass, a regional pass or individual tickets cost less?
+
+Start with [national prices](https://japanrailpass.net/en/purchase/price/), [eligibility](https://japanrailpass.net/en/about_jrp/riyou/) or [JR West passes](https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/). Compare each whole journey once, since a through fare can repeat across transfers. The [pass catalog](../skills/japan-passes/SKILL.md) and [timetable tool](../skills/japan-transit/SKILL.md) supply evidence. The traveler still needs to confirm eligibility and any unresolved coverage.

@@ -6,7 +6,8 @@ This project provides Japanese travel-planning skills and anonymous, read-only q
 
 | Task | Instructions | Checkout CLI |
 | --- | --- | --- |
-| Build, review or revise itineraries; requested travel maps, mobile daily plans and companion presentations | [japan-travel-planner](skills/japan-travel-planner/SKILL.md) | Planning guidance; optional offline visual helper, no query CLI |
+| Create an interactive Japan trip map, a phone-friendly daily plan or a PowerPoint for companions | [japan-travel-visuals](skills/japan-travel-visuals/SKILL.md) | Standalone visual workflow and offline HTML/brief helper. Actual PPTX uses host authoring tools |
+| Build, review or revise Japan itineraries | [japan-travel-planner](skills/japan-travel-planner/SKILL.md) | Planning guidance, no query CLI |
 | Official attractions, events, city/prefecture sources and facility verification | [japan-city-guide](skills/japan-city-guide/SKILL.md) | Source guidance; no CLI |
 | Tabelog restaurant discovery, reviews and anonymous availability | [tabelog](skills/tabelog/SKILL.md) | `bin/tabelog` |
 | Hot Pepper area listings, practical details, course terms and exact seat checks | [hot-pepper](skills/hot-pepper/SKILL.md) | `bin/hot-pepper` |
@@ -24,7 +25,11 @@ This project provides Japanese travel-planning skills and anonymous, read-only q
 
 Use absolute installed skill paths when the working directory is unrelated to this checkout. CLIs require Python 3.9+ and outbound HTTPS; `jr-group` pass queries additionally require system curl. Hot Pepper Gourmet, Tabelog and TableCheck require Python 3.11.5+, and Pocket Concierge requires Python 3.10+. Install their declared dependencies; use the root setup or each skill's requirements. Run the selected CLI's offline `doctor` before first use. The city-guide skill uses web search/fetch directly and has no CLI or `doctor`.
 
-Use the planner for questions spanning specialist capabilities; otherwise use the specialist directly. Load only
+Use `japan-travel-visuals` only when the user asks to create or update a map, mobile guide,
+presentation or associated file. An existing itinerary alone does not trigger visuals.
+Use the planner for reviews or revisions in chat. When both planning and files are requested,
+plan first and pass that revision to visuals.
+Use the planner for research spanning specialist capabilities. Otherwise use the specialist directly. Load only
 the skills and mode references needed for the user's decision. Broad sightseeing/food exploration
 does not by itself require hotel, inventory or pass queries. Installed use must not depend on this
 checkout file being automatically loaded; the discoverable planner carries the combination workflow.
@@ -46,7 +51,7 @@ checkout file being automatically loaded; the discoverable planner carries the c
 - `scripts/build_plugin.py` uses explicit `ROOT_FILES` and `SKILL_FILES` release lists. Update the list when adding a distributed file or skill. Retain runtime data and independent licenses. Tests, local configuration, caches and investigation files are not distribution contents.
 - Keep build ZIPs and extracted installation/test copies outside the checkout. The default artifact directory is `~/.local/share/japan-travel-skills/artifacts/`. A packaging check does not authorize installation or publication.
 - Keep source code, automated tests and user-relevant documentation in the repository. Store investigation notes, review logs, audits, acceptance records and raw captures outside it, for example under `~/.local/share/japan-travel-skills/work-notes/`. This applies even to ignored files.
-- The project is unpublished. Keep version metadata stable for routine development and local builds; select a release version when preparing publication.
+- Keep version metadata stable for routine development and local builds. Select a new version when preparing a release.
 - Run appropriate offline tests after implementation changes. Use one small, explicit live check when a network integration changes; do not turn tests into repeated upstream queries.
 
 ## Git

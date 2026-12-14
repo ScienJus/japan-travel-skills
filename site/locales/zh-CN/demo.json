@@ -8,5 +8,17 @@
   "/places/nara-station/notes": "实际车站的位置参考。车次、乘车时刻、入口和运营状态待查。",
   "/places/nara-station/sources/https%3A%2F%2Fmsearch.gsi.go.jp%2Faddress-search%2FAddressSearch%3Fq%3D%25E8%25BF%2591%25E9%2589%2584%25E5%25A5%2588%25E8%2589%25AF%25E9%25A7%2585/title": "日本国土地理院地名与地址查询",
   "/places/nara-station/sources/https%3A%2F%2Fmsearch.gsi.go.jp%2Faddress-search%2FAddressSearch%3Fq%3D%25E8%25BF%2591%25E9%2589%2584%25E5%25A5%2588%25E8%2589%25AF%25E9%25A7%2585/scope": "站名和地名代表点。时刻表与步行路线另查。",
-  "/places/nara-station/coordinates/precision": "地名代表点。入口和站台位置待查。"
+  "/places/nara-station/coordinates/precision": "地名代表点。入口和站台位置待查。",
+  "/days/day-1/visits/0:kyoto-station/notes": "先按中午到京都来安排，实际到站时间还要看选哪趟车。",
+  "/days/day-1/visits/1:kyoto-hotel/notes": "如果住京都格兰比亚大酒店，通常要到 15:00 才能入住。先问前台能否寄存行李，再去东山。",
+  "/days/day-1/visits/2:kiyomizu/notes": "留一个半小时慢慢逛。出发前查好当天的入场时间，路上的上下坡也要留出时间。",
+  "/days/day-1/visits/3:kyoto-dinner/notes": "想吃鲱鱼荞麦面，去祇园四条附近的松葉本店，记得留出排队时间。京都站的另一家分店在新干线检票口内。",
+  "/days/day-2/visits/0:nara-station/notes": "早上从京都出发。先查好近铁车次和站内换乘时间，再定几点到奈良。",
+  "/days/day-2/visits/1:todaiji/notes": "先去大佛殿，午餐放在参观之后。按实际到站时间调整，别忘了路上和排队的时间。",
+  "/days/day-2/visits/2:nara-lunch/notes": "平宗的普通午餐预约从 10 人起，两人同行就按现场等位来安排。想尝尝柿叶寿司，也可以考虑外带。",
+  "/days/day-2/visits/3:nakatanido/notes": "顺路买块艾草麻薯。捣麻薯的时间不固定，排队太久就直接回车站。",
+  "/days/day-2/visits/4:nara-station/notes": "计划在这个时间回到车站。再留出进站和找站台的时间，按当天时刻表挑选返程列车。",
+  "/days/day-2/visits/5:fujino/notes": "回到京都站，可以去不二乃吃豆腐和汤叶料理。先核对营业时间和菜单，给列车晚点或等位留点余量。",
+  "/days/day-3/visits/0:kyoto-hotel/notes": "格兰比亚通常中午 12 点退房，换成都酒店则通常是上午 11 点。以预订时的房价条款为准。",
+  "/days/day-3/visits/1:kyoto-station/notes": "取行李后前往出发车站。下一程还没定，上午就留在京都站附近。"
 }

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "japan-travel",
-  "version": "0.3.0",
-  "description": "Source-backed Japan travel planning, itinerary review and on-demand travel maps, daily plans and companion presentation handoffs, with read-only destination, weather, transit, seasonal, hotel, rail-pass and restaurant tools.",
+  "version": "0.4.0",
+  "description": "Create interactive Japan travel maps and companion presentations from existing itineraries, plan and review trips, and query read-only weather, transit, seasonal, hotel, rail-pass and restaurant sources.",
   "author": {
     "name": "ScienJus"
   },
@@ -26,8 +26,8 @@
       "requires_local_executor": true,
       "interface": {
         "displayName": "Japan Travel",
-        "shortDescription": "Plan, review and visualize Japan trips",
-        "longDescription": "Plan and check Japan itineraries with fifteen skills. Check train and bus connections, JR Pass terms, restaurant availability, Mount Fuji visibility, weather, seasonal sights and hotels. Official source guides cover 22 destinations across 13 prefectures. Generate interactive maps and mobile daily plans on request. Companion PowerPoint creation uses the host's authoring tools. Anonymous, read-only research with source links and explicit unknowns. No reservations or purchases.",
+        "shortDescription": "Plan Japan trips and make travel maps and PowerPoints",
+        "longDescription": "Turn an itinerary into an interactive map, a mobile daily guide or a companion PowerPoint using host slide tools. Plan and check trips with sixteen skills covering transport, weather, hotels, restaurants, JR passes, sights and seasons. Anonymous read-only research with source links and explicit unknowns. No reservations or purchases.",
         "developerName": "ScienJus",
         "category": "Productivity",
         "capabilities": [

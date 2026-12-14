@@ -150,14 +150,17 @@ def validate(plan):
         if place.get("coordinates") is not None:
             point = place["coordinates"]
             obj(point, {"lat", "lon", "source_url", "checked_on", "precision"},
-                {"lat", "lon", "source_url", "checked_on", "precision"}, at + ".coordinates")
+                {"lat", "lon"}, at + ".coordinates")
             for axis, limit in (("lat", 85), ("lon", 180)):
                 number = point[axis]
                 require(type(number) in (int, float) and -limit <= number <= limit and math.isfinite(number),
                         at + ".coordinates." + axis, "invalid latitude/longitude")
-            url(point["source_url"], at + ".coordinates.source_url")
-            date(point["checked_on"], at + ".coordinates.checked_on")
-            text(point["precision"], at + ".coordinates.precision")
+            if "source_url" in point:
+                url(point["source_url"], at + ".coordinates.source_url")
+            if "checked_on" in point:
+                date(point["checked_on"], at + ".coordinates.checked_on")
+            if "precision" in point:
+                text(point["precision"], at + ".coordinates.precision")
         places[place["id"]] = place
 
     days = {}
@@ -272,6 +275,21 @@ def write_output(plan, output, kind, peer=None):
         stream.write(content)
 
 
+def map_coverage(plan):
+    """Match the map's date filter without putting any itinerary values in CLI output."""
+    located = {place["id"] for place in plan["places"] if place.get("coordinates")}
+    empty_days = []
+    for number, day in enumerate(plan["days"], 1):
+        stops = {visit["place_id"] for visit in day["visits"]}
+        stops.add(day["base_place_id"])
+        for leg in plan["legs"]:
+            if leg["day_id"] == day["id"]:
+                stops.update((leg["from_place_id"], leg["to_place_id"]))
+        if located.isdisjoint(stops):
+            empty_days.append(number)
+    return {"located": len(located), "total": len(plan["places"]), "days_without_points": empty_days}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True, type=Path, help="Plan JSON; see references/plan-data.md")
@@ -295,7 +313,12 @@ def main():
         print(json.dumps({"status": "error", "reason": "invalid_plan_or_output",
                           "hint": "Check the data contract, output location and whether the file already exists."}))
         return 1
-    print(json.dumps({"status": "ok", "format": args.format, "network_requests": 0}))
+    result = {"status": "ok", "format": args.format, "network_requests": 0}
+    if args.format == "html":
+        result["map_coverage"] = coverage = map_coverage(plan)
+        if not coverage["located"]:
+            result["status"] = "list_only"
+    print(json.dumps(result))
     return 0
 
 

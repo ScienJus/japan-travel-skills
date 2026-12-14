@@ -1,26 +1,28 @@
-# How to check restaurant availability in Japan
+# Dinner for two in Toyama — why an open date can still fail
 
-A calendar may show openings for Friday while the counter you want is full. Start with the exact Japanese branch name or restaurant link, date in Japan, party size and acceptable start times. Add a course or seat type only when it matters to you.
+You can reach the restaurant at 18:30. Its listing shows dinner from 18:00 to 22:00. Can you start at 19:00? We checked [海老亭別館 in Toyama](https://tabelog.com/en/toyama/A1601/A160101/16010357/) for two people on two dates and found two different reasons to keep looking.
 
-Open a restaurant listing on [Tabelog](https://tabelog.com/en/), [TableCheck](https://www.tablecheck.com/en/), [Hot Pepper Gourmet](https://www.hotpepper.jp/), or [Pocket Concierge](https://pocket-concierge.jp/en/).
+## What the two checks showed
 
-## Which site can answer your question?
+We read the English Tabelog channel on 13 December 2026 at 22:15 JST and checked the restaurant details at 22:16. These are historical results. Neither check selected a course or a seat.
 
-- **[Tabelog](../skills/tabelog/SKILL.md)** — For a flexible dinner, check start times for your party. A calendar mark is a lead. A listed menu still needs a separate check if you want that course.
-- **[TableCheck](../skills/tablecheck/SKILL.md)** — For a specific course or seat, check the filtered timetable on a supported booking page. An unfiltered time only tells you about the venue. The tool checks adults only.
-- **[Hot Pepper Gourmet](../skills/hot-pepper/SKILL.md)** — For seats without a set menu, look for the branch's 席のみ offer. Check that offer for your party and start time. A different course may have different availability.
-- **[Pocket Concierge](../skills/pocket-concierge/SKILL.md)** — Check the course and session together. An instant option, a request awaiting the restaurant's reply and a waitlist are three different outcomes. The party-size range describes who can apply.
+| Visit date | Time evidence for two | Decision for an 18:30–20:00 start |
+| --- | --- | --- |
+| 17 December 2026 | The date was unavailable online and the direct time check returned no starts. | Moving dinner earlier has no supporting evidence here. Keep another restaurant on the list. |
+| 6 January 2027 | The calendar suggested availability. The time check returned 18:00 only. | No match. If both diners can arrive 30 minutes earlier, recheck 18:00 before changing plans. |
 
-## Two adults at a sushi counter at 19:00
+The second date illustrates why you should ask for the raw offered times as well as matches. With a hard 18:30 arrival, neither date worked. The listing's closing time says nothing about the last selectable start.
 
-Suppose the restaurant's timetable shows 19:00 for two adults. After you select the counter and the tasting menu, only 20:00 appears. Report 20:00 as the matching alternative. Keep 19:00 separate as a venue-level result. If the filters cannot be checked, the requested combination remains unknown.
+## Repeat with your own branch
 
-If 20:00 works, check the course terms and the [last train back](check-japan-itinerary.md). Allow for dinner and the walk to the station. A missing time on one channel cannot establish that every seat is sold out.
+Copy the exact branch link from [Tabelog](https://tabelog.com/en/). Replace both dates and specify the earliest time everyone can arrive.
 
-## A request you can reuse
+> Does this restaurant have a table for two between 6:30 and 8 pm this Saturday or Sunday?
 
-[Install the relevant restaurant skill](installation.md) and paste the public listing with your dates.
+If a calendar only suggests a phone inquiry, leave availability unresolved. If a request fails, record the check as incomplete. Even a successful empty response covers only that channel, date and party.
 
-> Check this branch for two adults on [date] from 18:30 to 20:00 Japan time. We need counter seats and the named course. Show only verified matches first, list alternatives separately and include the observation time, original link and any unverified conditions. Do not reserve anything.
+## What if the counter is essential?
 
-Availability can change. Recheck the exact offer and cancellation terms on the original site before booking yourself. The tools do not hold a table or send a request.
+Keep any time that lacks a seat check as a lead. If the branch links to TableCheck, ask for a supported counter and course check there. This project's TableCheck tool checks adult-only parties. The restaurant publishes its own child policy.
+
+For another nearby option, use the [Tabelog search guide](tabelog.md). Recheck the specific offer on the restaurant page before making your own reservation.

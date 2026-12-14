@@ -1,10 +1,11 @@
 # Product site
 
-The GitHub Pages build combines a product homepage, the task guides in `docs/`, the Hokuriku case study, and
-the public Kyoto–Nara example rendered with the planner's existing helper. The homepage walks through
-planning, review and delivery using a curated excerpt from the sample. The map and downloadable
-Markdown presentation brief are generated from the same demo plan. Site build dependencies are
-separate from the plugin.
+The GitHub Pages build combines a travel guide homepage, the task guides in `docs/`, the Hokuriku case study, and
+the public Kyoto–Nara example rendered with the `japan-travel-visuals` helper. The homepage groups copyable requests into
+individual lookups, itinerary planning and review, and maps and presentations. The two trip summaries link directly to the
+Kyoto–Nara map, daily plan, slide preview and editable PowerPoint, and to the Hokuriku review and fare comparison.
+Keep the full examples on their own pages. The map, daily plan and brief use the same localized plan.
+Site build dependencies are separate from the plugin.
 
 ## Build and review
 
@@ -16,18 +17,39 @@ python scripts/build_docs_site.py --output /absolute/new/path/outside-the-checko
 ```
 
 Open `index.html` from the output directory or serve the directory with a local HTTP server.
-Check each language's navigation, all guides, the Hokuriku case study, the three demo stages, the presentation brief
-download, the embedded and standalone maps, and the mobile layout.
+Check each language's navigation, all guides, the Hokuriku case study, demo links, search, the nine slide previews, the PowerPoint
+download, the map and daily plan, and the mobile layout.
 The build scans the output for private data. Keep previews and generated artifacts outside the
 repository. The plugin ZIP does not include the site build or its dependencies.
 
-The JR Pass calculator runs locally with user-supplied yen amounts. Its worked example uses
-hypothetical prices. Keep the example in all languages in sync with the example button.
+The primary navigation links to Home, Get started, Skills, Maps and slides, and Best practices. Keep example trips within the
+homepage and related guides. Define new example questions in `INDIVIDUAL`, `ITINERARY` or `OUTPUTS` with
+links to the relevant guides, then translate the question and prompt in each `home.json`.
+Add a matching `ink-<key>` drawing in `templates/motifs.html` for the question.
+Search runs locally against translated questions, prompts, titles, descriptions, headings and skill entries. Each directory
+entry must start with a linked skill name so that the build can generate a stable search target. Keep the historical `jr-pass-calculator.html` address for the Hokuriku fare comparison.
+The page uses the dated itinerary and operator conditions. It performs no live fare lookup.
+
+## Writing a skill guide
+
+- Start with a decision, the inputs needed and the source scope. Write for travelers. Link the
+  technical instructions separately. Keep the directory in sync with the available skills.
+- Pair a reusable request with a worked decision. Mark travel assumptions separately from dated
+  results. Preserve the date, channel, place, time zone and checks that remain open. Respect
+  source reuse terms. Keep raw responses and review records outside the repository.
+- Add each page to `ARTICLES`, choose related pages in `RELATED` and translate its metadata and
+  Markdown. Use one short, natural question per blockquote, including one per skill in the directory.
+  Put required context such as a restaurant link or itinerary in nearby text. Use concrete examples
+  instead of placeholders, and leave technical checks to the skill.
+  Readers can select the text directly without JavaScript.
+- Recheck the guide and its worked example when a tool or source changes.
+
+## Verification
+
 Run the optional [headless site checks](../tests/browser/README.md) against the generated directory.
 
 Canonical URLs, language alternates, Open Graph metadata and JSON-LD use the same public
-base URL. The homepage describes the project, guides describe articles and the calculator
-describes a web application. Social previews use the public-domain Nara Park photo with
+base URL. The homepage describes the project and the guides use article markup. Social previews use the public-domain Nara Park photo with
 localized alternative text. The map and daily demos remain outside the sitemap.
 
 ## Translations
@@ -38,10 +60,19 @@ and Japanese articles live beside their locale catalogs. Links between articles 
 language. Links to installation and other repository material
 lead to the original documents.
 
-The public demo uses the planner's Kyoto–Nara sample as the source of truth. Each locale catalog
+The public demo uses the Kyoto–Nara sample in `japan-travel-visuals` as the source of truth. Each locale catalog
 translates display text. IDs, dates, links, coordinates and evidence fields stay in the original
 record. Review the locale text alongside any edits to the sample, especially changed source scope.
-A map and a presentation brief are built from the same localized records in each language.
+The map, daily guide and Markdown authoring brief are built from the localized records.
+All three sites link to one Chinese PowerPoint and its rendered pages. The preview is a
+standalone document outside the sitemap. The slide photos retain their individual licenses.
+
+When the public sample changes, compare it with `assets/kyoto-nara/kyoto-nara.pptx`.
+Update the slides, source links and photo credits in the notes before rendering new
+1440 × 810 WebP previews. Match each page to its text and photo credits in `slides.json`.
+Check the deck package for private data, embedded media metadata and external relationships.
+Review the previews, then update only the exact reviewed hashes in `scripts/check_privacy.py`.
+Keep the source deck and previews out of the plugin ZIP.
 
 ## Publish
 
@@ -50,7 +81,7 @@ source and manually run **Publish documentation to GitHub Pages** on `main` with
 reviewed commit SHA. The workflow checks this SHA before building; a normal push does not deploy.
 The workflow uses the Pages base URL for canonical links and the sitemap.
 
-Check that the 21 canonical URLs and `sitemap.xml` return successful public responses.
+Check that the 36 canonical URLs and `sitemap.xml` return successful public responses.
 The English pages retain their original URLs. Simplified Chinese uses `zh/`, and Japanese uses
 `ja/`. Each page links to its equivalents with `hreflang`, with English as the default.
 Interactive maps and daily plans are supplemental assets with `noindex`. Verify crawler access using the host's effective `robots.txt` at the origin root.
@@ -64,7 +95,7 @@ After the task pages appear in the index, repeat the original queries without a 
 - `Japan itinerary checker Codex`
 - `Japan itinerary map PowerPoint agent skill`
 - `日本自由行 行程校验 AI skill`
-- `JR Pass calculator extra fees`
+- `Hokuriku JR Pass Toyama Takaoka`
 - `河口湖 富士山能见度 预报`
 - `食べログ TableCheck カウンター 空席 確認`
 
@@ -82,12 +113,14 @@ webfont under the [SIL Open Font License](assets/manrope-OFL.txt). The original 
 is distributed with its license. The privacy checker accepts only the reviewed bytes at the
 source and Pages asset paths. The font and website are separate from the skill bundle.
 
-## Destination photographs
+## Travel illustrations and photographs
 
-- `assets/kyoto-kiyomizu.jpg` comes from [Kyoto from Kiyomizu-Dera](https://commons.wikimedia.org/wiki/File:Kyoto_from_Kiyomizu-Dera.jpg)
-  by Ray in Manila, licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
-- `assets/nara-park.jpg` comes from [DeerNaraJapan](https://commons.wikimedia.org/wiki/File:DeerNaraJapan.jpg)
-  by Taiko, released into the public domain by its author.
+The homepage uses original inline SVGs in `templates/landscape.html`,
+`templates/route-map.html` and `templates/showcase.html`. The scenery, railway and route are illustrative.
+The train moves and the route draws as the reader scrolls. With reduced motion or
+JavaScript disabled, the landscape stays still and the route is visible in full.
 
-The homepage uses resized copies with metadata removed and crops them to fit the layout.
-The privacy checker accepts the reviewed bytes at the source and Pages asset paths.
+Social previews and the illustrated slide on the homepage use [DeerNaraJapan](https://commons.wikimedia.org/wiki/File:DeerNaraJapan.jpg)
+by Taiko, released into the public domain. The archived `assets/kyoto-kiyomizu.jpg` comes from
+[Kyoto from Kiyomizu-Dera](https://commons.wikimedia.org/wiki/File:Kyoto_from_Kiyomizu-Dera.jpg)
+by Ray in Manila, licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).

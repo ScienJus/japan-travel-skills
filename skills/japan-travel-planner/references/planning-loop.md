@@ -98,7 +98,7 @@ movements, key dated connections, local food and meal options, lodging choices w
 remaining decisions. A review usually needs findings and the corrected affected days; do not rewrite
 unaffected days unnecessarily. Where a meeting or boarding point could be confused, put its exact local name or exit
 beside the relevant stop. Include a short phrase in Japanese there when the traveler needs staff help.
-Use [the deliverable guide](deliverables.md) only for requested maps, mobile daily plans, slides or coordinated files.
+For requested maps, daily guides or slides, pass this revision to `japan-travel-visuals` when available.
 Plain text/Markdown can be the complete deliverable.
 
 Before finishing, reconcile dates and nights, forward connections, fixed commitments and source

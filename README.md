@@ -1,8 +1,8 @@
 # Japan Travel Skills
 
-[Travel guides and demos](https://www.scienjus.com/japan-travel-skills/) · [简体中文](https://www.scienjus.com/japan-travel-skills/zh/) · [日本語](https://www.scienjus.com/japan-travel-skills/ja/)
+[Get started](https://www.scienjus.com/japan-travel-skills/getting-started.html) · [Skill directory](https://www.scienjus.com/japan-travel-skills/skills.html) · [Maps and PowerPoint](https://www.scienjus.com/japan-travel-skills/japan-itinerary-map-and-powerpoint.html) · [Best practices](https://www.scienjus.com/japan-travel-skills/best-practices.html) · [Travel guides and demos](https://www.scienjus.com/japan-travel-skills/) · [简体中文](https://www.scienjus.com/japan-travel-skills/zh/) · [日本語](https://www.scienjus.com/japan-travel-skills/ja/)
 
-**Japan Travel Skills** is an open-source set of Agent Skills for planning and reviewing trips to Japan. Use it to plan a trip, check the feasibility of an existing itinerary, or turn a plan into an interactive travel map, a mobile daily plan or a companion PowerPoint. The project includes fifteen skills, with independent tools for dated train and bus routes, weather, hotels, restaurants and seasonal travel research. Results retain original source links and what still needs checking.
+**Japan Travel Skills** is an open-source set of Agent Skills for planning and reviewing trips to Japan. Use it to plan a trip, check the feasibility of an existing itinerary, or turn a plan into an interactive travel map, a mobile daily plan or a companion PowerPoint. The project includes sixteen skills, with independent tools for dated train and bus routes, weather, hotels, restaurants and seasonal travel research. Results retain original source links and what still needs checking.
 
 The project supports discovery, introductions, prices, availability, conditions and original booking links. Users complete reservations and purchases manually or with another agent. Transactions, holds, waitlists and payments are outside the project scope. Source uncertainty is preserved in planning results.
 
@@ -10,22 +10,28 @@ The project supports discovery, introductions, prices, availability, conditions 
 
 | I want to… | Start here |
 | --- | --- |
-| Compare a JR Pass with individual tickets | Enter your fares in the [JR Pass calculator](https://www.scienjus.com/japan-travel-skills/jr-pass-calculator.html) to compare totals and extra fees. |
+| Compare a JR Pass with individual tickets | See [which tickets a pass could replace in Hokuriku](https://www.scienjus.com/japan-travel-skills/jr-pass-calculator.html) and how the start date affects savings. |
 | Choose a day to see Mount Fuji | [Read the visibility forecast](https://www.scienjus.com/japan-travel-skills/mount-fuji-visibility.html) and check cameras near your viewpoint. |
-| Find a restaurant with seats for my party | [Check times, courses and seat types](https://www.scienjus.com/japan-travel-skills/japan-restaurant-availability.html) across four Japanese dining platforms. |
+| Find a restaurant with seats for my party | [Compare two Tabelog checks in Toyama](https://www.scienjus.com/japan-travel-skills/japan-restaurant-availability.html) to see how the arrival time affects the shortlist. |
 | Plan a Japan trip with trains, hotels and local food | [Build a sourced itinerary](skills/japan-travel-planner/examples/hokuriku-six-days.md) from a dated worked example. |
 | Check an existing Japan itinerary for closures, last entry and tight connections | [Check a Japan travel itinerary](docs/check-japan-itinerary.md), with an example request and the evidence to retain. |
 | Follow my trip on my phone | Try the Kyoto–Nara [interactive map](https://www.scienjus.com/japan-travel-skills/assets/kyoto-nara-demo.html) and [daily plan](https://www.scienjus.com/japan-travel-skills/assets/kyoto-nara-daily.html). |
-| Walk my companions through the trip before we leave | Ask for an illustrated PowerPoint with the route, food and choices to discuss. [See example requests and PPTX requirements](docs/japan-itinerary-map-and-powerpoint.md). |
+| Walk my companions through the trip before we leave | [Preview the Kyoto–Nara slides](https://www.scienjus.com/japan-travel-skills/kyoto-nara-slides.html) or [download the editable PowerPoint in Chinese](https://www.scienjus.com/japan-travel-skills/assets/kyoto-nara/kyoto-nara.pptx). |
 | Use one tool, such as Japanese rail timetables or hotel discovery | Choose the relevant specialist below. |
 
-See [installation](docs/installation.md) to install the full plugin in Claude Code or Codex, or choose individual skills for a compatible host.
+To install, send this message to Claude Code or Codex.
+
+> Please install Japan Travel Skills for me using this guide.\
+> `https://raw.githubusercontent.com/ScienJus/japan-travel-skills/main/docs/installation.md`
+
+For manual setup or individual skills, see the [installation guide](docs/installation.md).
 
 ## Available capabilities
 
 | Skill | Capability and source scope |
 | --- | --- |
-| [Travel planning and visual guides](skills/japan-travel-planner/SKILL.md) | Build, review or revise itineraries; create requested travel maps and mobile daily plans, and coordinate PPTX handoffs using host authoring tools |
+| [Travel maps and companion presentations](skills/japan-travel-visuals/SKILL.md) | Turn a supplied itinerary into an interactive map, a phone-friendly daily plan or a companion PPTX using the host's slide tools |
+| [Travel planning](skills/japan-travel-planner/SKILL.md) | Build, review and revise itineraries, including connections and admission times |
 | [City guides](skills/japan-city-guide/SKILL.md) | Official attraction, event, food and route sources for selected cities and towns across Japan, including [nine Hokkaido destinations](skills/japan-city-guide/references/hokkaido.md). Includes prefectural portals and facility operators. |
 | [Tabelog](skills/tabelog/SKILL.md) | Restaurant search, details/courses, reviews, awards and anonymous date/party/time availability |
 | [Hot Pepper Gourmet](skills/hot-pepper/SKILL.md) | Area directories, shop profiles, course prices and terms, and seat checks by course, date, time and party |
@@ -45,11 +51,13 @@ Each linked skill documents its workflow, supported locations, source policy and
 
 Weathernews sakura forecast output still awaits in-season live validation; the seasonal skill retains this qualification separately from JMC and foliage coverage.
 
-## Turn a plan into a travel guide
+## Make a travel map or companion PowerPoint
 
-Ask for the format you want when planning a trip or bring an itinerary you already have.
+Use [japan-travel-visuals](skills/japan-travel-visuals/SKILL.md) directly with an itinerary in
+chat, a file or your own notes. It can be installed on its own. For a new trip, ask for planning
+and the files together. See the [map and PowerPoint guide](docs/japan-itinerary-map-and-powerpoint.md).
 
-> Make me a map I can open on my phone. Show each day’s sights, restaurants and hotel.
+> Make a map for my phone showing each day’s sights, restaurants and hotel.
 
 > Make an illustrated PowerPoint for my travel companions. Show where we’ll stay, what we’ll eat and which decisions we still need to make.
 
@@ -60,14 +68,14 @@ Ask for the format you want when planning a trip or bring an itinerary you alrea
 | Companion presentation/PPTX | An illustrated guide to cities, lodging, sights and food, with dates, connections and decisions. Includes photo-page patterns and source/credit guidance; actual slide creation uses the host's authoring tools. |
 | Shared plan records | Keep dates, choices, conditions and sources consistent across outputs and subsequent revisions. |
 
-The [delivery guide](skills/japan-travel-planner/references/deliverables.md) links to reusable
+The [delivery guide](skills/japan-travel-visuals/references/deliverables.md) links to reusable
 dependency-free HTML templates and a presentation handoff brief. Both pages open locally. The map
 automatically requests visible official GSI basemap tiles at supported zoom levels.
 Unknown coordinates stay in the list. Neither plotted locations nor schematic connections are
 walking routes or live navigation. Hosting is separate and requires the user's request covering it.
 
-Try the public [Kyoto–Nara demo records](skills/japan-travel-planner/examples/kyoto-nara-demo.json)
-using the [generation instructions](skills/japan-travel-planner/references/plan-data.md).
+Try the public [Kyoto–Nara demo records](skills/japan-travel-visuals/examples/kyoto-nara-demo.json)
+using the [generation instructions](skills/japan-travel-visuals/references/plan-data.md).
 It shows a Kyoto overnight base and Nara day trip, two named hotel candidates, local-food and
 restaurant candidates, scoped source checks and unresolved decisions. Static introductions were
 researched for this dated example; its future dates, activity times and transport remain planning
@@ -121,17 +129,12 @@ bin/japan-passes list --provider all
 
 The `bin/` commands assume the checkout root. For a standalone or installed CLI-backed skill, use `python3 /absolute/path/to/skill/scripts/<entrypoint>.py ...` as documented in its `SKILL.md`. Copy the complete skill folder, including its LICENSE and runtime data. For city guidance, read `SKILL.md` and only the relevant regional reference; there is no `bin/japan-city-guide` or `doctor` command.
 
-For travel questions spanning specialist capabilities, invoke `japan-travel-planner`; when one specialist can answer the request, use it directly. The planner loads only the needed specialists and their relevant references. It has no mandatory all-tools workflow and does not rely on this checkout's `AGENTS.md` being loaded after installation. Ordinary answers focus on travel results, sources and material limits; execution details are included for tool-use, reproducibility, efficiency or technical-failure questions.
+For new itineraries and reviews spanning specialist capabilities, invoke `japan-travel-planner`; when one specialist can answer the request, use it directly. The planner loads only the needed specialists and their relevant references. It has no mandatory all-tools workflow and does not rely on this checkout's `AGENTS.md` being loaded after installation. Ordinary answers focus on travel results, sources and material limits; execution details are included for tool-use, reproducibility, efficiency or technical-failure questions.
 
 Two starting points for the planner:
 
-- **Build a plan:** "Use the Japan travel planner to plan six days around Kanazawa, Takaoka, Toyama and
-  Nagano in late November. I enjoy gardens and local food, prefer a relaxed pace and will use public
-  transport. Start with the city order, overnight bases and daily areas so we can refine the details."
-- **Review a plan:** "Use the Japan travel planner to check the itinerary below for my specified dates.
-  My hotels and departure flight are fixed. Check opening conditions, transport connections and
-  realistic time allowances; distinguish confirmed conflicts, suggested adjustments and unknowns.
-  Preserve my choices and suggest the smallest changes needed. [Paste the itinerary here.]"
+- **Build a plan** — “How would you spend six days visiting gardens and trying local food around Kanazawa and Toyama by public transport in late November?”
+- **Review a plan** — “Keeping my hotel and return flight fixed, can you check this itinerary for closures and tight transfers?”
 
 For local changes, such as replacing an outdoor afternoon, ask the planner to revise that portion
 and check affected connections. A review states its verification scope; it does not certify every
@@ -149,7 +152,7 @@ Commands emit JSON with source metadata and measured request usage. Inspect stat
 
 Follow [installation and runtime compatibility](docs/installation.md) for complete-plugin or single-skill installation, Python dependencies, updates and validation boundaries. That guide is the maintained source for host-specific install commands.
 
-Claude Code and Codex each expose the same fifteen skills as one `japan-travel` plugin. CLI-backed skills need a local Python interpreter. Restaurant skills also need their declared Python packages.
+Claude Code and Codex each expose the same sixteen skills as one `japan-travel` plugin. CLI-backed skills need a local Python interpreter. Restaurant skills also need their declared Python packages.
 
 For publication, follow the [release preparation guide](docs/releasing.md). It covers source checks,
 bundle inspection, checksums and the separate repository/release and plugin-directory steps.
@@ -188,7 +191,7 @@ Use a source checkout for these commands. The shareable ZIP omits tests, develop
 
 For fresh-agent behavior checks, use `scripts/prepare_behavior_check.py` and the procedure in `tests/behavior/README.md` from a source checkout. Reusable tasks cover routing, source interpretation and stopping rules. Run records and scores stay outside the repository; these optional checks are separate from offline CI.
 
-Tests are offline, including distribution relocation and independent-skill checks. `requirements-dev.txt` adds only the YAML parser for developer metadata/link checks and behavior-test preparation; installed skills do not depend on it. GitHub Actions runs the full suite on Python 3.11/3.12 on Ubuntu and 3.12 on macOS, with separate jobs for Pocket Concierge on Python 3.10 and dependency-free travel tools on Python 3.9. CI does not query providers or publish artifacts. Source refresh and request policies are documented in the relevant skills; for weather metadata maintenance, see [JMA](skills/japan-weather/references/jma.md) and [Weathernews](skills/japan-weather/references/weathernews.md). Store captures, investigations and acceptance records outside the repository, even when ignored. Keep version metadata stable during unpublished development.
+Tests are offline, including distribution relocation and independent-skill checks. `requirements-dev.txt` adds only the YAML parser for developer metadata/link checks and behavior-test preparation; installed skills do not depend on it. GitHub Actions runs the full suite on Python 3.11/3.12 on Ubuntu and 3.12 on macOS, with separate jobs for Pocket Concierge on Python 3.10 and dependency-free travel tools on Python 3.9. CI does not query providers or publish artifacts. Source refresh and request policies are documented in the relevant skills; for weather metadata maintenance, see [JMA](skills/japan-weather/references/jma.md) and [Weathernews](skills/japan-weather/references/weathernews.md). Store captures, investigations and acceptance records outside the repository, even when ignored. Keep version metadata stable between releases.
 
 From a source checkout, `tests/browser/README.md` describes optional headless checks for filters,
 date/transport synchronization, JSON export, offline fallback and phone layouts. Node and

@@ -4,6 +4,37 @@ Read this only when a requested map, mobile daily plan or presentation needs str
 planning and reviews do not require JSON, this reference or the assets. See
 [deliverables](deliverables.md) for research, content and verification requirements.
 
+## Locate the stops
+
+For a map request, resolve locations before rendering. Skip this work for a daily guide
+or deck alone unless it includes a map. Keep the supplied itinerary and visit order intact.
+
+1. Group repeated stops by city, native name, branch and address. Reuse one place ID for the
+   same stop on several days. Keep different entrances or branches distinct when they matter.
+2. Use coordinates supplied by the traveler directly. No link or separate lookup is needed
+   for a supplied pin. If only names are supplied and
+   lookup is allowed, use anonymous search/fetch for the operator's access page, the facility's
+   official listing or a public geographic source such as the Geospatial Information Authority
+   of Japan (GSI). Search one public name plus locality or one public address at a time.
+   Never submit a whole trip, private addresses, dates, booking details or private map links.
+   Respect source terms and limits. If offline, use supplied evidence only.
+3. Match the municipality, Japanese name, branch and address against the itinerary. For example,
+   松葉 本店 by 南座 and the 松葉 inside Kyoto Station are separate restaurants. A search result for
+   “松葉 京都” alone cannot choose between them. Ask for a branch or link only if needed.
+   Do not use the first hit, a nearby station or the center of the city as a substitute.
+4. For coordinates you look up, retain the public source URL, check date and precision when
+   available. Never invent missing metadata. A verified street block
+   may be labelled as an approximate reference for that address, never as a specific entrance.
+   GeoJSON positions use longitude first. Convert them to named `lon` and `lat` fields and
+   check the point against the expected city. Leave conflicting or unresolved points unplaced,
+   keep their records in the list and explain the gap in their notes.
+5. After generation, check `map_coverage` against the itinerary. It counts distinct places
+   with coordinates, including unscheduled alternatives. Check `days_without_points` for
+   one-based days with no plotted stops even when the overview has pins.
+   Review the individual day views and any missed hotels, stations or meeting points.
+   Report coverage and material gaps. With zero points the helper writes a usable list and
+   returns `status: list_only`. Do not claim a completed map or invent coordinates to fill gaps.
+
 ## Generate a local guide
 
 Resolve `<skill-dir>` from the installed skill catalog. Python 3.9+ standard library is sufficient;
@@ -34,7 +65,7 @@ HTML and JSON download contain the complete plan; visual filters do not remove o
 
 The HTML is a single file with embedded styles, code and plan records. Date selection synchronizes
 daily visits and connections. City/category filters affect only places and the map. The list
-retains places without sourced coordinates; shared coordinates remain individually selectable
+retains places without coordinates; shared coordinates remain individually selectable
 in the list. The default map is a coordinate-based location view, not road routing or navigation.
 Selecting a place recenters it; zoom and fit controls change the visible area.
 
@@ -84,9 +115,10 @@ Keep `role` (`fixed`, `selected`, `candidate`, `backup`) separate from `evidence
 Record publisher/query dates and consequential conditions in `notes`/`scope`, rather than treating
 a retrieved URL as proof that every property detail or proposed visit date has been checked.
 
-Optional `coordinates` are `{lat, lon, source_url, checked_on, precision}`. Use finite numeric
-latitude/longitude in that named order and a source-specific precision description. Omit or use
-null when unknown. Latitude is bounded to ±85 for Web Mercator; longitude to ±180. A sourced point
+Optional `coordinates` require only finite numeric `lat` and `lon`, for example
+`{"lat": 35.03, "lon": 135.73}`. Optional fields are `source_url` (HTTPS), `checked_on`
+(YYYY-MM-DD) and `precision` (text). Omit unknown fields. If the position is unknown, omit
+`coordinates` or use null. Latitude is bounded to ±85 for Web Mercator and longitude to ±180. A point
 does not establish an entrance or walking time. Do not copy coordinates from the illustrative
 example into an unrelated trip.
 

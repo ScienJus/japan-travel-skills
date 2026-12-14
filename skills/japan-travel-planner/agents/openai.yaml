@@ -1,4 +1,4 @@
 interface:
   display_name: "Japan Travel Planner"
-  short_description: "Plan, review and visualize Japan travel itineraries"
-  default_prompt: "Use $japan-travel-planner to plan or review my Japan trip, or create a travel map, daily plan or companion presentation when I request one."
+  short_description: "Plan Japan trips and check itinerary feasibility"
+  default_prompt: "Use $japan-travel-planner to plan my Japan trip or check the timing of my itinerary."

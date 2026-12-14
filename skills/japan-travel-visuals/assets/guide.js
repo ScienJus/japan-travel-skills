@@ -10,13 +10,13 @@
       city: "City", kind: "Category", hotel: "Hotels", attraction: "Attractions", restaurant: "Restaurants", transport: "Stations & stops",
       fixed: "Fixed commitment", selected: "Selected", candidate: "Candidate", backup: "Backup", verified: "Checked within source scope", unverified: "Unverified", illustrative: "Illustrative",
       overnight: "Overnight", noBase: "No overnight stay", hotelPending: "Hotel not selected", empty: "No places match these filters.",
-      missing: "No sourced coordinates; retained in the list", position: "Coordinate provenance", questions: "Open decisions", none: "No open decisions recorded; this does not certify the trip.",
+      missing: "No coordinates available. Listed only.", position: "Coordinates", source: "Coordinate source", questions: "Open decisions", none: "No open decisions recorded; this does not certify the trip.",
       map: "Location overview · not navigation", fit: "Fit", basemap: "Load GSI basemap", hideMap: "Hide basemap", zoomFirst: "Zoom in to load a basemap",
       mapOff: "Road map not loaded. Click ‘Load GSI basemap’ to show it. Markers show locations, not walking routes.", mapOn: "GSI basemap · zoom 9–16. Markers are reference points, not confirmed entrances.",
       mapFailed: "Basemap could not load; the network or browser may be blocking it. Place details and links remain usable; no automatic retry.", basemapUnavailable: "Basemap unavailable",
       network: "The basemap loads automatically from GSI. Requests send the visible tile area and normal network metadata, not the plan records. You can hide the basemap to stop further tile requests.",
       footer: "Read-only travel planning. This file contains the complete plan; filters do not remove records. Review private details before sharing.",
-      related: "Related places", pointCount: "with sourced coordinates", noPoints: "No sourced coordinates in this view", scope: "Scope", checked: "Checked",
+      related: "Related places", pointCount: "mapped", noPoints: "No coordinates in this view", scope: "Scope", checked: "Checked",
     },
     "zh-CN": {
       dailyPlan: "每日计划", cityMap: "地图", otherLegs: "交通清单 · 与游览的先后顺序待定",
@@ -26,13 +26,13 @@
       city: "城市", kind: "地点类型", hotel: "酒店", attraction: "景点", restaurant: "餐厅", transport: "车站与站点",
       fixed: "固定安排", selected: "已选方案", candidate: "候选", backup: "备选", verified: "已核对（见来源范围）", unverified: "待核对", illustrative: "示意信息",
       overnight: "住宿", noBase: "当天无住宿安排", hotelPending: "酒店待选", empty: "此筛选下没有地点。",
-      missing: "无可靠坐标，保留在清单中", position: "坐标来源与精度", questions: "出发前待确认", none: "未记录待办，不代表整段旅程已获核实。",
+      missing: "暂无坐标，仅列在清单中", position: "地点坐标", source: "坐标来源", questions: "出发前待确认", none: "未记录待办，不代表整段旅程已获核实。",
       map: "位置关系 · 非导航路线", fit: "适应范围", basemap: "加载地理院底图", hideMap: "关闭底图", zoomFirst: "放大到城市范围后可加载底图",
       mapOff: "尚未加载道路底图。点击「加载地理院底图」查看；圆点仅表示地点位置，不是步行路线。", mapOn: "地理院底图 · 缩放 9–16 级。坐标是参考点，不保证是入口。",
       mapFailed: "底图加载失败，可能受网络或浏览器限制。地点与链接仍可查看，不自动重试。", basemapUnavailable: "底图不可用",
       network: "默认从国土地理院加载底图，仅发送可见区域的瓦片请求和常规网络信息，不上传行程记录。关闭底图后不再请求新的瓦片。",
       footer: "只读旅行规划。此文件包含完整行程，筛选不会删除或脱敏记录；分享前请检查私人信息。",
-      related: "相关地点", pointCount: "个有来源坐标", noPoints: "当前视图没有可靠坐标", scope: "核对范围", checked: "核对日期",
+      related: "相关地点", pointCount: "个已标在地图上", noPoints: "当前视图没有坐标", scope: "核对范围", checked: "核对日期",
     },
     ja: {
       dailyPlan: "日別の予定", cityMap: "地図", otherLegs: "移動一覧（訪問との順序は未指定）",
@@ -42,13 +42,13 @@
       city: "都市", kind: "種類", hotel: "ホテル", attraction: "観光", restaurant: "飲食店", transport: "駅・停留所",
       fixed: "確定済み", selected: "選択済み", candidate: "候補", backup: "代替案", verified: "確認済み（出典の範囲内）", unverified: "未確認", illustrative: "参考情報",
       overnight: "宿泊", noBase: "宿泊なし", hotelPending: "ホテル未定", empty: "条件に合う訪問先がありません。",
-      missing: "出典のある座標は未取得。一覧に掲載しています。", position: "座標の出典と精度", questions: "出発前の確認事項", none: "未確認事項の記録はありません。旅程全体の確認を示すものではありません。",
+      missing: "座標がないため一覧のみ表示しています。", position: "座標", source: "座標の出典", questions: "出発前の確認事項", none: "未確認事項の記録はありません。旅程全体の確認を示すものではありません。",
       map: "位置の目安 · 経路案内とは異なります", fit: "全体表示", basemap: "地理院地図を表示", hideMap: "背景地図を閉じる", zoomFirst: "拡大すると背景地図を表示できます",
       mapOff: "背景地図は未表示です。「地理院地図を表示」を押すと道路を確認できます。マーカーは地点の位置で、徒歩ルートではありません。", mapOn: "地理院地図 · ズーム9〜16。マーカーは位置の目安で、入口の位置は要確認です。",
       mapFailed: "背景地図を取得できません。通信やブラウザーで制限されている可能性があります。訪問先やリンクは引き続き表示でき、自動再試行はしません。", basemapUnavailable: "背景地図を取得できません",
       network: "背景地図は地理院から自動取得します。表示範囲のタイルと通常の通信情報のみを送信し、旅程データは送信しません。背景地図を閉じると、新たなタイルの取得を停止します。",
       footer: "読み取り専用の旅行計画です。ファイルには旅程全体が含まれます。共有する前に個人情報をご確認ください。",
-      related: "関連する訪問先", pointCount: "か所に出典付きの座標あり", noPoints: "この表示範囲に出典付きの座標がありません", scope: "確認範囲", checked: "確認日",
+      related: "関連する訪問先", pointCount: "か所を地図に表示", noPoints: "この表示範囲に座標がありません", scope: "確認範囲", checked: "確認日",
     },
   };
   const t = words[plan.language];
@@ -245,7 +245,12 @@
       article.append(sourceLinks(place.sources));
       if (place.coordinates) {
         const point = place.coordinates, detail = make("details");
-        detail.append(make("summary", t.position), make("p", `${point.lat}, ${point.lon} · ${point.precision} · ${t.checked}: ${point.checked_on}`), link(t.position, point.source_url)); article.append(detail);
+        const fields = [`${point.lat}, ${point.lon}`];
+        if (point.precision) fields.push(point.precision);
+        if (point.checked_on) fields.push(`${t.checked}: ${point.checked_on}`);
+        detail.append(make("summary", t.position), make("p", fields.join(" · ")));
+        if (point.source_url) detail.append(link(t.source, point.source_url));
+        article.append(detail);
       } else article.append(make("p", t.missing));
       $("places").append(article);
     });

@@ -23,27 +23,68 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 REPOSITORY = "https://github.com/ScienJus/japan-travel-skills"
 DEFAULT_URL = "https://www.scienjus.com/japan-travel-skills/"
-PLANNER = ROOT / "skills/japan-travel-planner"
+VISUALS = ROOT / "skills/japan-travel-visuals"
 DEMO = "assets/kyoto-nara-demo.html"
 DEMO_DAILY = "assets/kyoto-nara-daily.html"
 DEMO_BRIEF = "assets/kyoto-nara-presentation.md"
+DEMO_SLIDES = "kyoto-nara-slides.html"
+DEMO_PPTX = "kyoto-nara/kyoto-nara.pptx"
 LOCALES = {"en": "", "zh-CN": "zh/", "ja": "ja/"}
 LANGUAGE_NAMES = {"en": "English", "zh-CN": "简体中文", "ja": "日本語"}
 OG_LOCALES = {"en": "en_US", "zh-CN": "zh_CN", "ja": "ja_JP"}
+VISUAL_GUIDE = "japan-itinerary-map-and-powerpoint.html"
 WORKED_CASE = "hokuriku-six-days.html"
-CALCULATOR = "jr-pass-calculator.html"
-TRAVEL_GUIDES = {
-    CALCULATOR: ("docs/jr-pass-calculator.md", "pass"),
+COOKBOOK = {
+    "jr-pass-calculator.html": ("docs/jr-pass-calculator.md", "pass"),
     "mount-fuji-visibility.html": ("docs/mount-fuji-visibility.md", "fuji"),
     "japan-restaurant-availability.html": ("docs/japan-restaurant-availability.md", "seats"),
+    "check-japan-itinerary.html": ("docs/check-japan-itinerary.md", "article0"),
 }
 ARTICLES = {
-    "check-japan-itinerary.html": ("docs/check-japan-itinerary.md", "article0"),
-    "japan-itinerary-map-and-powerpoint.html": ("docs/japan-itinerary-map-and-powerpoint.md", "article1"),
+    "getting-started.html": ("docs/getting-started.md", "intro"),
+    "skills.html": ("docs/skills.md", "catalog"),
+    VISUAL_GUIDE: ("docs/japan-itinerary-map-and-powerpoint.md", "visuals"),
+    "best-practices.html": ("docs/best-practices.md", "practices"),
+    "japan-fuji.html": ("docs/japan-fuji.md", "view"),
+    "tabelog.html": ("docs/tabelog.md", "dining"),
     WORKED_CASE: ("skills/japan-travel-planner/examples/hokuriku-six-days.md", "hokuriku"),
-    **TRAVEL_GUIDES,
+    **COOKBOOK,
 }
-NAVIGATION = ("example", "start", "tools", "install")
+NAVIGATION = {
+    "home_label": "index.html", "intro": "getting-started.html", "catalog": "skills.html",
+    "visuals": VISUAL_GUIDE, "practices": "best-practices.html",
+}
+# Each question has a localized example request and links to its supporting material.
+INDIVIDUAL = {
+    "fuji": [("japan-fuji.html", "home_fuji_visibility"), ("mount-fuji-visibility.html", "fuji_case")],
+    "food": [("tabelog.html", "home_restaurants"), ("japan-restaurant-availability.html", "food_case")],
+    "train": [("skills.html#skill-japan-transit", "train_link")],
+    "weather": [("skills.html#skill-japan-weather", "weather_link")],
+    "season": [("skills.html#skill-japan-seasons", "season_link")],
+}
+ITINERARY = {
+    "plan": [("skills.html#skill-japan-travel-planner", "plan_link"), (WORKED_CASE, "case_link")],
+    "hours": [("check-japan-itinerary.html", "check_link"), (WORKED_CASE, "case_link")],
+    "connections": [("skills.html#skill-japan-transit", "train_link"), (WORKED_CASE, "case_link")],
+}
+OUTPUTS = {
+    "map": [(DEMO, "home_open_the_interactive_map")],
+    "slides": [(DEMO_SLIDES, "preview_slides"), (DEMO_PPTX, "download_slides")],
+    "daily": [(DEMO_DAILY, "home_daily_open")],
+}
+RELATED = {
+    "intro": ("catalog", "visuals", "practices"),
+    "catalog": ("intro", "visuals", "practices"),
+    "practices": ("intro", "catalog", "hokuriku"),
+    "view": ("fuji", "article0"),
+    "dining": ("seats", "hokuriku"),
+    "fuji": ("view", "article0"),
+    "seats": ("dining", "hokuriku"),
+    "pass": ("hokuriku", "article0"),
+    "article0": ("hokuriku", "visuals"),
+    "visuals": ("article0", "hokuriku"),
+    "hokuriku": ("pass", "seats", "visuals"),
+}
 TRANSLATABLE_PLAN_FIELDS = {
     "title", "notice", "name", "summary", "notes", "mode", "time", "scope", "precision",
     "open_questions",
@@ -62,14 +103,15 @@ def route(lang, page):
     return LOCALES[lang] + ("" if page == "index.html" else page)
 
 
-def language_links(lang, page, label):
+def language_links(lang, page, label, *, compact=False):
     current_directory = (LOCALES[lang] + page).rpartition("/")[0] or "."
     links = []
+    names = {"en": "EN", "zh-CN": "中文", "ja": "日本語"} if compact else LANGUAGE_NAMES
     for locale, prefix in LOCALES.items():
         relative = relpath(prefix + page, current_directory)
         current = ' aria-current="page"' if locale == lang else ""
         links.append('<a href="{}" hreflang="{}" lang="{}"{}>{}</a>'.format(
-            relative, locale, locale, current, LANGUAGE_NAMES[locale]))
+            relative, locale, locale, current, names[locale]))
     return '<nav class="language-nav" aria-label="{}">{}</nav>'.format(escape(label), " ".join(links))
 
 
@@ -100,6 +142,9 @@ def article_link(href, source):
     if ROOT not in path.parents or not path.is_file():
         raise ValueError("Unresolved article link in {}".format(source.name))
     relative = path.relative_to(ROOT).as_posix()
+    # Packaged guides link to the bundled manual. The site has its own localized setup page.
+    if relative == "docs/installation.md" and not target.fragment:
+        return NAVIGATION["intro"]
     for page, (filename, _) in ARTICLES.items():
         if relative == filename:
             return urlunsplit(("", "", page, target.query, target.fragment))
@@ -108,22 +153,64 @@ def article_link(href, source):
     )
 
 
-def render_article(source, translated):
+def render_article(source, translated, key, labels, skill_entries):
     md = MarkdownIt("commonmark", {"html": False}).enable("table")
     tokens = md.parse(translated.read_text(encoding="utf-8"))
     if len(tokens) < 3 or tokens[0].type != "heading_open" or tokens[0].tag != "h1":
         raise ValueError("Article needs an opening H1: {}".format(source.name))
     title = tokens[1].content
     sections = []
+    columns = []
+    current_skill = None
+    # Keep the cell intact beside its mobile label, including inline links and emphasis.
+    def open_cell(tokens, index, options, env):
+        return md.renderer.renderToken(tokens, index, options, env) + "<span>"
+
+    md.renderer.rules["td_open"] = open_cell
+    md.renderer.rules["td_close"] = lambda *_: "</span></td>\n"
     for index, token in enumerate(tokens[3:], start=3):
         if token.type == "heading_open" and token.tag == "h2":
             anchor = "section-{}".format(len(sections) + 1)
             token.attrSet("id", anchor)
             sections.append((anchor, tokens[index + 1].content))
+        if token.type == "blockquote_open":
+            install = key == "intro" and len(sections) == 1
+            token.attrSet("class", "install-prompt" if install else "request")
+            token.attrSet("data-copy", labels["copy_install" if install else "copy_short"])
+            token.attrSet("data-copied", labels["copied"])
+        if current_skill and token.type == "inline":
+            skill_entries[current_skill].extend(child.content for child in token.children if child.type == "text")
+        if key == "catalog" and token.type == "list_item_close":
+            current_skill = None
+        if key == "catalog" and token.type == "list_item_open":
+            children = tokens[index + 2].children or []
+            if len(children) < 3 or children[0].type != "link_open" or children[1].type != "text":
+                raise ValueError("Each skill entry must start with a linked skill name")
+            current_skill = children[1].content
+            token.attrSet("id", "skill-" + current_skill)
+            if len(children) > 3 and children[3].type == "text":
+                children[3].content = children[3].content.removeprefix(" — ")
+            skill_entries[current_skill] = []
+        if token.type == "table_open":
+            columns = []
+        elif token.type == "th_open":
+            columns.append(tokens[index + 1].content)
+        elif token.type == "tr_open":
+            column = 0
+        elif token.type == "td_open":
+            token.attrSet("data-label", columns[column])
+            column += 1
         for child in token.children or ():
             if child.type == "link_open":
                 child.attrSet("href", article_link(child.attrGet("href"), source))
-    return title, md.renderer.render(tokens[3:], md.options, {}), sections
+    body = tokens[3:]
+    lead = ""
+    if key in NAVIGATION:
+        if not body or body[0].type != "paragraph_open":
+            raise ValueError(f"{translated.name} needs an introductory paragraph")
+        lead = md.renderer.render(body[:3], md.options, {})
+        body = body[3:]
+    return title, lead, md.renderer.render(body, md.options, {}), sections
 
 
 def structured_data(lang, page, title, description, base):
@@ -135,10 +222,7 @@ def structured_data(lang, page, title, description, base):
         "name": title,
         "description": description,
     }
-    if page == CALCULATOR:
-        data.update({"@type": "WebApplication", "applicationCategory": "TravelApplication",
-                     "operatingSystem": "Any", "browserRequirements": "Requires JavaScript"})
-    elif page in ARTICLES:
+    if page in ARTICLES:
         data.update({"@type": "Article", "headline": title,
                      "author": {"@type": "Person", "name": "ScienJus", "url": "https://github.com/ScienJus"}})
     else:
@@ -148,14 +232,24 @@ def structured_data(lang, page, title, description, base):
     return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 
 
-def render_page(lang, page, title, description, base, content, labels, assets, image_alt):
+def navigation_section(page):
+    if page == "index.html":
+        return "home_label"
+    key = ARTICLES[page][1]
+    if key in NAVIGATION:
+        return key
+    return "practices" if page in COOKBOOK or page == WORKED_CASE else "catalog"
+
+
+def render_page(lang, page, title, description, base, content, labels, assets, image_alt, search_links):
     home = page == "index.html"
-    prefix = "" if home else "index.html"
-    navigation = "".join('<a href="{}#{}">{}</a>'.format(prefix, anchor, escape(labels[anchor]))
-                         for anchor in NAVIGATION)
-    scripts = {"index.html": "trip.js", CALCULATOR: "calculator.js"}
-    script = ('\n  <script src="{}/{}" defer></script>'.format(assets, scripts[page])
-              if page in scripts else "")
+    section = navigation_section(page)
+    current = ' aria-current="{}"'.format("page" if page == NAVIGATION[section] else "location")
+    navigation = "".join('<a href="{}"{}>{}</a>'.format(
+        "#top" if home and href == page else href,
+        current if key == section else "", escape(labels[key]))
+        for key, href in NAVIGATION.items())
+    script = '\n  <script src="{}/trip.js" defer></script>'.format(assets) if home else ""
     alternates = [
         '<link rel="alternate" hreflang="{}" href="{}">'.format(locale, escape(base + route(locale, page)))
         for locale in LOCALES
@@ -165,13 +259,14 @@ def render_page(lang, page, title, description, base, content, labels, assets, i
     return template("page.html").substitute(
         title=escape(title if home else title + " | Japan Travel Skills"),
         description=escape(description), canonical=escape(base + route(lang, page)),
-        page_type="website" if home or page == CALCULATOR else "article",
+        page_type="website" if home else "article",
         og_locale=OG_LOCALES[lang], image_url=escape(base + "assets/nara-park.jpg"), image_alt=image_alt,
         structured_data=structured_data(lang, page, title, description, base),
         repository=REPOSITORY, navigation=navigation, content=content, script=script, lang=lang,
-        brand_href="#top" if home else "index.html",
+        brand_href="#top" if home else "index.html", brand_tag="h1" if home else "div",
         assets=assets, alternates="\n  ".join(alternates),
-        language_nav=language_links(lang, page, labels["language_label"]),
+        language_nav=language_links(lang, page, labels["language_label"], compact=True),
+        search_links=search_links,
         **{key: escape(value) for key, value in labels.items()},
     )
 
@@ -217,7 +312,7 @@ def make_demo(output, example, lang, labels):
     for kind, page, peer in (("html", DEMO, DEMO_DAILY), ("daily", DEMO_DAILY, DEMO),
                               ("brief", DEMO_BRIEF, None)):
         target = output / page
-        command = [sys.executable, str(PLANNER / "scripts/render_plan.py"),
+        command = [sys.executable, str(VISUALS / "scripts/render_plan.py"),
                    "--input", str(example), "--output", str(target), "--format", kind]
         if peer:
             command.extend(["--peer", Path(peer).name])
@@ -245,7 +340,27 @@ def make_demo(output, example, lang, labels):
                          encoding="utf-8")
 
 
-def build_locale(output, base, lang, plan, example_path):
+def slide_preview(lang, home, assets, slides):
+    figures = []
+    for number, slide in enumerate(slides, 1):
+        credits = []
+        for photo in slide["photos"]:
+            license_name = escape(photo["license"])
+            if photo.get("license_url"):
+                license_name = '<a href="{}">{}</a>'.format(escape(photo["license_url"]), license_name)
+            credits.append('<a href="{}">{}</a> · {}'.format(
+                escape(photo["source_url"]), escape(photo["creator"]), license_name))
+        url = f"{assets}/kyoto-nara/slide-{number}.webp"
+        figures.append(
+            f'<figure id="slide-{number}"><a href="{url}"><img lang="zh-CN" src="{url}" '
+            f'width="1440" height="810" loading="lazy" alt="{escape(slide["alt"])}"></a>'
+            f'<figcaption>{number} / {len(slides)}　{"　·　".join(credits)}</figcaption></figure>')
+    return template("slides.html").substitute(
+        lang=lang, assets=assets, download=f"{assets}/{DEMO_PPTX}", guide=VISUAL_GUIDE,
+        figures="\n".join(figures), **home)
+
+
+def build_locale(output, base, lang, plan, example_path, slides):
     destination = output / LOCALES[lang]
     destination.mkdir(parents=True, exist_ok=True)
     assets = "../assets" if LOCALES[lang] else "assets"
@@ -253,71 +368,116 @@ def build_locale(output, base, lang, plan, example_path):
     labels = {key: escape(value) for key, value in raw_labels.items()}
     home = {key: escape(value) for key, value in catalog(lang, "home.json").items()}
     image_alt = home["home_deer_walking_through_nara_park_among_a"]
+    (destination / DEMO_SLIDES).write_text(slide_preview(lang, home, assets, slides), encoding="utf-8")
     articles = {}
-    for page, (filename, _) in ARTICLES.items():
+    skill_entries = {}
+    for page, (filename, key) in ARTICLES.items():
         source = ROOT / filename
         translated = source if lang == "en" else SITE / "locales" / lang / source.name
-        articles[page] = render_article(source, translated)
+        articles[page] = render_article(source, translated, key, labels, skill_entries)
+
+    by_key = {key: page for page, (_, key) in ARTICLES.items()}
 
     def guide_links(pages):
         return "".join('<li><a href="{}">{}</a></li>'.format(page, escape(articles[page][0]))
                        for page in pages)
 
+    def resource_links(links):
+        items = []
+        for url, label in links:
+            if url == DEMO_PPTX:
+                items.append(f'<a href="{assets}/{url}" download>{home[label]}</a>')
+            else:
+                items.append(f'<a href="{url}">{home[label]}</a>')
+        return '<div class="links">' + "".join(items) + '</div>'
+
+    def questions(group):
+        rows = []
+        for key, links in group.items():
+            rows.append((
+                '<details id="ask-{0}"><summary>'
+                '<svg aria-hidden="true" viewBox="0 0 32 32"><use href="#ink-{0}"/></svg>'
+                '<span>{1}</span></summary>'
+                '<blockquote data-copy="{2}" data-copied="{3}"><p>{4}</p></blockquote>'
+                '{5}</details>'
+            ).format(key, home[key + "_question"], labels["copy"], labels["copied"],
+                     home[key + "_prompt"], resource_links(links)))
+        return "\n      ".join(rows)
+
+    search_links = '<li data-terms="{}"><a href="index.html#example">{}</a></li>'.format(
+        home["demo_search"] + " " + home["home_apr_10_12_2027_stay_near_kyoto_station"],
+        home["home_three_days_in_kansai"])
+    for key in (*INDIVIDUAL, *ITINERARY, *OUTPUTS):
+        terms = home[key + "_prompt"] + " " + home.get(key + "_search", "")
+        search_links += '<li data-terms="{}"><a href="index.html#ask-{}">{}</a></li>'.format(
+            terms, key, home[key + "_question"])
+    for page, (title, _, _, sections) in articles.items():
+        key = ARTICLES[page][1]
+        terms = [Path(page).stem, raw_labels[key + "_description"], raw_labels[key + "_kicker"],
+                 raw_labels.get(key + "_search", ""), *(name for _, name in sections)]
+        search_links += '<li data-terms="{}"><a href="{}">{}</a></li>'.format(
+            escape(" ".join(terms)), page, escape(title))
+
+    for name, description in skill_entries.items():
+        search_links += '<li data-terms="{}"><a href="skills.html#skill-{}">{}</a></li>'.format(
+            escape(" ".join(description)), quote(name, safe=""), escape(name))
+
+    demo_links = resource_links(OUTPUTS["map"] + OUTPUTS["daily"] + OUTPUTS["slides"])
+    localized = localized_plan(plan, lang)
     (destination / "index.html").write_text(render_page(
         lang, "index.html", raw_labels["home_title"], raw_labels["home_description"], base,
-        template("home.html").substitute(repository=REPOSITORY, assets=assets, demo=DEMO,
-                                         daily=DEMO_DAILY, brief=DEMO_BRIEF, worked_case=WORKED_CASE,
-                                         guides=guide_links(TRAVEL_GUIDES), **home),
-        raw_labels, assets, image_alt,
+        template("home.html").substitute(demo_links=demo_links,
+                                         motifs=template("motifs.html").substitute(),
+                                         landscape=template("landscape.html").substitute(),
+                                         route_map=template("route-map.html").substitute(),
+                                         individual_questions=questions(INDIVIDUAL),
+                                         itinerary_questions=questions(ITINERARY),
+                                         output_questions=questions(OUTPUTS), visual_guide=VISUAL_GUIDE,
+                                         showcase=template("showcase.html").substitute(assets=assets),
+                                         worked_case=WORKED_CASE,
+                                         **home),
+        raw_labels, assets, image_alt, search_links,
     ), encoding="utf-8")
 
-    for page, (title, body, sections) in articles.items():
+    for page, (title, lead, body, sections) in articles.items():
         key = ARTICLES[page][1]
-        if page == CALCULATOR:
-            intro, end, rest = body.partition("</p>")
-            if not end:
-                raise ValueError("Calculator needs an introductory paragraph")
-            body = intro + end + template("calculator.html").substitute(labels) + rest
-        demo = page == "japan-itinerary-map-and-powerpoint.html"
-        if page == WORKED_CASE:
+        if "<table>" in body:
             body = body.replace("<table>", '<div class="table-scroll" tabindex="0" role="region" '
-                                'aria-label="{}"><table>'.format(labels["hokuriku_table"]))
+                                'aria-label="{}"><table>'.format(labels["table_label"]))
             body = body.replace("</table>", "</table></div>")
-        button = ""
-        if demo:
-            sections.append(("demo", raw_labels["example_title"]))
-            button = '<a class="button primary" href="#demo">{}</a>'.format(labels["example_cta"])
+        examples = ""
+        if page == VISUAL_GUIDE:
+            examples = '<div id="demo"><p>{}</p>{}</div>'.format(home["home_three_days_in_kansai"], demo_links)
         links = "".join('<a href="#{}">{}</a>'.format(anchor, escape(label))
                         for anchor, label in sections)
+        if key == "hokuriku":
+            body = '<p class="trip-summary">{}</p>'.format(labels["hokuriku_summary"]) + body
+        if lead:
+            heading = '<h1>{}</h1>{}'.format(escape(title), lead)
+        else:
+            parent = navigation_section(page)
+            heading = (
+                '<p><a href="index.html">{}</a> / <a href="{}">{}</a> / {}</p><h1>{}</h1>'
+            ).format(labels["home_label"], NAVIGATION[parent], labels[parent],
+                     labels[key + "_kicker"], escape(title))
         content = (
-            '<header class="shell article-head"><p class="eyebrow">{}</p><h1>{}</h1>{}</header>'
-            '<div class="shell article-layout">'
-            '<aside class="article-index"><p class="eyebrow">{}</p>'
-            '<nav aria-label="{}">{}</nav></aside>'
-            '<article class="prose">{}</article></div>'
-        ).format(labels[key + "_kicker"], escape(title), button, labels["contents"],
-                 labels["sections"], links, body)
-        if demo:
-            content += (
-                '<section class="shell demo-section" id="demo" aria-labelledby="demo-title">'
-                '<p class="eyebrow">{example_kicker}</p><h2 id="demo-title">{example_title}</h2>'
-                '<p>{example_description}</p><a class="button" href="{url}">{example_full}</a>'
-                '<a class="button" href="{daily}">{example_daily}</a>'
-                '<a class="button" href="{brief}" download>{brief_label}</a>'
-                '<iframe class="demo-frame" src="{url}" loading="lazy" title="{example_frame}" '
-                'sandbox="allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe></section>'
-            ).format(url=DEMO, daily=DEMO_DAILY, brief=DEMO_BRIEF,
-                     brief_label=home["home_download_the_presentation_brief_md"], **labels)
+            '<div class="shell article-layout{}">'
+            '<header class="article-head">{}{}</header>'
+            '<details class="article-index"><summary>{}</summary>'
+            '<nav aria-label="{}">{}</nav></details>'
+            '<article class="prose {}">{}</article></div>'
+        ).format(" primary-guide" if key in NAVIGATION else "", heading, examples, labels["contents"],
+                 labels["sections"], links, key, body)
         content += (
             '<nav class="shell related" aria-labelledby="related-title">'
             '<h2 id="related-title">{}</h2><ul class="guide-links">{}</ul></nav>'
-        ).format(labels["guides_label"], guide_links(other for other in articles if other != page))
+        ).format(labels["guides_label"], guide_links(by_key[item] for item in RELATED[key]))
         (destination / page).write_text(render_page(
             lang, page, title, raw_labels[key + "_description"],
-            base, content, raw_labels, assets, image_alt,
+            base, content, raw_labels, assets, image_alt, search_links,
         ), encoding="utf-8")
 
-    example_path.write_text(json.dumps(localized_plan(plan, lang), ensure_ascii=False), encoding="utf-8")
+    example_path.write_text(json.dumps(localized, ensure_ascii=False), encoding="utf-8")
     make_demo(destination, example_path, lang, raw_labels)
 
 
@@ -329,18 +489,22 @@ def build(output, site_url):
     output.mkdir(parents=True, exist_ok=False)
     (output / "assets").mkdir()
     assets = (
-        "field-guide.css", "navigation.js", "trip.js", "kyoto-kiyomizu.jpg", "nara-park.jpg",
-        "manrope.woff2", "manrope-OFL.txt", "calculator.js",
+        "field-guide.css", "navigation.js", "trip.js", "nara-park.jpg",
+        "manrope.woff2", "manrope-OFL.txt", "flight.svg",
     )
     for asset in assets:
         shutil.copyfile(SITE / "assets" / asset, output / "assets" / asset)
-    plan = json.loads((PLANNER / "examples/kyoto-nara-demo.json").read_text(encoding="utf-8"))
+    slides = json.loads((SITE / "slides.json").read_text(encoding="utf-8"))
+    (output / "assets/kyoto-nara").mkdir()
+    for asset in [DEMO_PPTX, *(f"kyoto-nara/slide-{i}.webp" for i in range(1, len(slides) + 1))]:
+        shutil.copyfile(SITE / "assets" / asset, output / "assets" / asset)
+    plan = json.loads((VISUALS / "examples/kyoto-nara-demo.json").read_text(encoding="utf-8"))
     if plan.get("demo") is not True:
         raise ValueError("The public plan must be marked as a demo")
     with TemporaryDirectory() as directory:
         example_path = Path(directory) / "sample.json"
         for lang in LOCALES:
-            build_locale(output, base, lang, plan, example_path)
+            build_locale(output, base, lang, plan, example_path, slides)
 
     sitemap = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for lang in LOCALES:

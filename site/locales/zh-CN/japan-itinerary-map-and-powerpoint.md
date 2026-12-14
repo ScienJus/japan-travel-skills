@@ -1,22 +1,34 @@
-# 把日本行程做成交互地图和 PowerPoint
+# 旅行地图与同行者 PPT
 
-Japan Travel Skills 可以从同一份行程生成旅行地图、适合手机查看的每日计划和同行人演示提纲。指南按日期展示对应地点和交通，可筛选酒店、景点与餐厅。没有可靠坐标的地点仍保留在清单中。生成实际 PowerPoint 文件需要宿主提供的幻灯片制作工具。
+已有行程？直接发给 Claude Code 或 Codex，也可以在刚才规划旅行的对话里继续说。地图、PPT 和逐日计划可以单独做，也可以一起做。
 
-## 请智能体把旅程可视化
+## 把每天的路线放到地图上
 
-[安装 Japan Travel Skills（英文）](installation.md)，再给智能体一份旅行需求或现成行程。说明要继续查询并完善行程，还是只重新呈现你提供的内容。
+[一句话安装](getting-started.md)后，按日期列出想去的地方就行。如果只想制作地图和 PPT，也可以只装 [`japan-travel-visuals`](../skills/japan-travel-visuals/SKILL.md)。同名分店最好写清地址。手头已有经纬度的话，直接发给 Agent 就行。
 
-可以单独要一种，也可以一次要几种。例如：
+> 把这份行程做成互动地图，能按天查看景点、餐厅和酒店。
 
-**旅途中用手机看**
+切换日期时，地图会同时显示当天的地点和交通。Agent 会按城市、店名和地址核对位置，并告诉你有多少地点标在了地图上。缺少可靠坐标的地点会留在清单里。所有地点都无法定位时，只能生成清单。想知道实际走多久，需要另外查步行路线。
 
-> 把这份行程做成手机上能打开的旅行地图，按天标出景点、餐厅和酒店。再给我一份每日计划，方便按顺序看下一站去哪儿、怎么换乘。
+## 给同行的朋友做一份 PPT
 
-**出发前和同伴商量**
+> 帮我做一份给同行朋友看的旅行 PPT，配图介绍每天去哪儿、吃什么、住哪里。
 
-> 把这份行程做成一份图文并茂的 PPT，给同行的朋友看。讲清楚一路怎么玩、住在哪儿、有什么好吃的，最后列出还需要大家一起决定的事。
+还可以告诉 Agent，大家最关心什么。比如从京都去奈良玩一天，朋友可能想知道晚上回哪儿住、午饭有哪些备选、走累了可以跳过哪一站。
 
-如果草案可能有时间冲突，请先[校验行程](check-japan-itinerary.md)，再生成不同形式的交付。
+导出 PPTX 需要 Agent 有幻灯片制作工具。缺少工具时可以先拿到逐页提纲。上方可以预览京都与奈良的 9 页示例，下载后可在 PowerPoint 里修改文字和照片。
+
+## 手机上的逐日计划
+
+> 把同一份行程做成手机上看的逐日计划，写清每站结束后怎么去下一站。
+
+逐日计划可以离线打开。和地图一起生成时，把两个 HTML 文件放在同一目录，就能从当天的计划跳到地图。
+
+## 行程改了，几份文件一起更新
+
+> 把参观庭园改到上午，同步更新地图、逐日计划和 PPT。
+
+如果还要核实能不能赶上车，可以顺便请 Agent [检查行程](check-japan-itinerary.md)。分享前移除预订号和联系方式。地图文件可以直接打开，无需公开发布。
 
 ## 在本地生成京都与奈良样例
 
@@ -24,14 +36,14 @@ Japan Travel Skills 可以从同一份行程生成旅行地图、适合手机查
 
 ```bash
 demo_dir="$(mktemp -d)"
-python3 skills/japan-travel-planner/scripts/render_plan.py --peer daily.html \
-  --input skills/japan-travel-planner/examples/kyoto-nara-demo.json \
+python3 skills/japan-travel-visuals/scripts/render_plan.py --peer daily.html \
+  --input skills/japan-travel-visuals/examples/kyoto-nara-demo.json \
   --output "$demo_dir/guide.html"
-python3 skills/japan-travel-planner/scripts/render_plan.py --format daily --peer guide.html \
-  --input skills/japan-travel-planner/examples/kyoto-nara-demo.json \
+python3 skills/japan-travel-visuals/scripts/render_plan.py --format daily --peer guide.html \
+  --input skills/japan-travel-visuals/examples/kyoto-nara-demo.json \
   --output "$demo_dir/daily.html"
-python3 skills/japan-travel-planner/scripts/render_plan.py --format brief \
-  --input skills/japan-travel-planner/examples/kyoto-nara-demo.json \
+python3 skills/japan-travel-visuals/scripts/render_plan.py --format brief \
+  --input skills/japan-travel-visuals/examples/kyoto-nara-demo.json \
   --output "$demo_dir/presentation.md"
 printf 'Example files: %s\n' "$demo_dir"
 ```
@@ -42,11 +54,9 @@ printf 'Example files: %s\n' "$demo_dir"
 Markdown 提纲提供可编辑的行程记录和页面布局建议，可交给幻灯片工具生成 PPTX。
 命令使用仓库中的原始中文样例，本站的英文和日文版本由同一份记录翻译生成。
 
-## 让地图和演示文稿保持一致
+## 分享前的检查
 
-三份交付应保持日期、住宿城市、交通提示和场所条件一致。
-幻灯片应使用有适当授权的图片，保留署名，并把核查范围写在对应选项旁边。
-修改行程后，重新生成或更新受影响的页面。
+给同行者分享 PPT 前，确认图片允许转载，并保留署名。
 
 打开指南后，会在支持的缩放范围内自动加载国土地理院底图。可以关闭底图；加载失败时仍保留地点标记和清单。地图上的点用于参考位置，步行路线和时间须另外核查。
-HTML 中嵌入了完整行程，分享前请检查所有记录。详见[数据规范（英文）](../skills/japan-travel-planner/references/plan-data.md)和[交付流程（英文）](../skills/japan-travel-planner/references/deliverables.md)。
+HTML 中嵌入了完整行程，分享前请检查所有记录。详见[数据规范（英文）](../skills/japan-travel-visuals/references/plan-data.md)和[交付流程（英文）](../skills/japan-travel-visuals/references/deliverables.md)。

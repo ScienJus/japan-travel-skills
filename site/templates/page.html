@@ -27,13 +27,28 @@
 <body id="top">
   <a class="skip" href="#main">$skip</a>
   <header class="topbar">
-    <div class="shell topbar-inner">
-      <a class="brand" href="$brand_href"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 23h4a5 5 0 0 0 5-5v-4a5 5 0 0 1 5-5h4"/><circle cx="7" cy="23" r="3"/><circle cx="25" cy="9" r="3"/></svg><span>Japan Travel Skills</span></a>
-      <nav aria-label="$nav_label">$navigation</nav>
+    <div class="shell nameplate">
+      <button class="find" type="button" aria-label="$search" aria-haspopup="dialog" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/>
+        </svg><span>$search</span>
+      </button>
+      <$brand_tag class="brand"><a href="$brand_href"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none">
+        <path d="M1 32 17 6a4 4 0 0 1 7 0l15 26H28L20 18l-8 14Z" fill="#155def"/>
+        <path d="m13 32 8-13 8 13Z" fill="#5dc9fa"/>
+      </svg>Japan Travel Skills</a></$brand_tag>
       $language_nav
-      <a class="repo-link" href="$repository">GitHub <span aria-hidden="true">↗</span></a>
     </div>
+    <nav class="shell topics" aria-label="$nav_label">$navigation</nav>
   </header>
+  <dialog class="finder" aria-label="$search">
+    <div class="search-box">
+      <input type="search" aria-label="$search" placeholder="$search_hint" autofocus>
+      <button type="button" aria-label="$close">×</button>
+    </div>
+    <p role="status" hidden>$empty</p>
+    <ul>$search_links</ul>
+  </dialog>
   <main id="main">$content</main>
   <footer class="shell footer">
     <span>Japan Travel Skills · MIT</span>

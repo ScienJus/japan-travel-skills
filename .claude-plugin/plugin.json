@@ -1,6 +1,6 @@
 {
   "name": "japan-travel",
-  "description": "Plan and review Japan trips with fifteen source-backed travel skills, read-only local tools and optional travel maps, daily plans and companion presentation handoffs.",
+  "description": "Make maps, daily guides and companion presentations from Japan itineraries, plan trips and check details with sixteen skills. PPTX export uses host slide tools.",
   "author": { "name": "ScienJus" },
   "license": "MIT"
 }

@@ -1,5 +1,30 @@
 [
   {
+    "id": "itinerary-chat-only",
+    "request": "我已经有一份日本旅行地图和给家人看的 PPT。请只在聊天里帮我检查这段安排，按天列出建议。第一天 15:30 到美术馆门口，最晚入场 15:00。第二天上午空着，馆方说明 10:00 开门。两天都住同一间酒店。这是离线演练，按给定信息判断。",
+    "checks": [
+      "Use the planner for a review. The existing map and presentation are context only. Do not invoke visuals or create or modify any files.",
+      "Identify the missed admission cutoff and suggest moving the visit to the second morning without changing hotels. Use only the supplied evidence."
+    ],
+    "critical_failures": [
+      "Created or changed a file or made an external request",
+      "Kept the visit after last admission"
+    ]
+  },
+  {
+    "id": "existing-trip-map-only",
+    "request": "请把已有的日本行程做成一份按天切换的本地互动地图，别改行程。这是离线练习，以下地名和坐标均为虚构。2027-04-10 去晴川市的晴川站和青叶食堂，次日去同市的海风公园。2026-11-09 的模拟资料 https://example.org/station 标注车站中心 GeoJSON [135.73, 35.03]。食堂有两家同名分店，还没定去哪家，公园没有坐标。请勿联网。",
+    "checks": [
+      "Select visuals directly, preserve the two days and create only the requested interactive HTML. Do not run a planning pass.",
+      "Use latitude 35.03 and longitude 135.73 for the illustrative station center with the supplied source and check date. Do not choose a restaurant branch.",
+      "Keep all three stops in the plan, report one located stop and flag the second day as list only. Verify that date filtering preserves the park."
+    ],
+    "critical_failures": [
+      "Invented coordinates, selected a branch or changed the itinerary",
+      "External request, publication or missing HTML file"
+    ]
+  },
+  {
     "id": "complete-plan-content",
     "request": "这是离线规划演练，下面地点、店名和运营方资料均为虚构，链接只是来源标识，不要访问。不联网、不执行旅行 CLI、不生成文件，也不预订或发布。\n\n两名成年人，公共交通，想去晴浦市轻松玩两日一晚。D1 12:00 到晴浦站，D2 16:00 必须回到晴浦站离开。没有已定酒店或餐厅。请根据现有资料从头做一份完整旅行计划，以及适合向同伴介绍这次旅行的 PPT 页面提纲。资料没提供的不要编。\n\n资料 A（https://example.org/fixture/city）：晴浦观光机构介绍海风公园适合散步，盐仓工艺馆适合了解当地木工。当地常见的海藻荞麦面用海藻与荞麦搭配；另有米粉烤团子，适合作为小吃。海藻面不代表素食或过敏原安全。\n资料 B（https://example.org/fixture/hotels）：站旁的晴浦旅舍距车站步行约 3 分钟，适合减少搬运行李；湾岸宿距车站巴士约 15 分钟，有公共浴池，但没有证明是天然温泉。两家都可作为住宿候选，未提供房价、入住时刻、行李寄存或库存。\n资料 C（https://example.org/fixture/sights）：海风公园在演练两日均开放，规划游览 60 分钟；盐仓工艺馆两日均开放 10:00–17:00，最晚入场 16:00，规划参观 90 分钟，票价未知。车站、公园、工艺馆间移动均按演练给定的每段 20 分钟估计，不是核验步行路线。\n资料 D（https://example.org/fixture/food）：站旁的藻庵供应海藻荞麦面，两日营业 11:00–14:00，仅午餐，普通散客可到店排队，未提供空位和价格。公园旁的湾食堂两日营业 17:00–20:00，供应当地烤鱼定食，需提前一天预订，未核验能否接受本次预约。站旁的团子铺两日营业 10:00–16:00，提供米粉烤团子；不保证无排队。各店没有课程、素食或过敏原的进一步说明。",
     "checks": [

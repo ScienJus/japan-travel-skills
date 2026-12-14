@@ -1,8 +1,24 @@
 # Installation and runtime compatibility
 
-Choose the complete plugin for combined travel planning, or copy individual skill directories for
-selected capabilities. Both contain the same specialist implementations. For directory-based installation,
-use a source checkout or extract the shareable ZIP into a stable directory, including its hidden manifest directories.
+## Installing Japan Travel Skills for a user
+
+When a user asks you to install Japan Travel Skills, follow these steps in the agent they are using.
+
+1. Identify the host and check for an existing installation. Use the full plugin unless the user
+   names a specific skill to install on its own. Avoid duplicate copies and preserve local changes.
+2. Use the [ScienJus/japan-travel-skills repository](https://github.com/ScienJus/japan-travel-skills).
+   For a local marketplace or the dependency files, reuse a suitable checkout or clone the repository
+   into a stable user directory. Keep the hidden manifest directories if using an extracted ZIP.
+3. Follow only the matching procedure below for Claude Code, Codex or a single skill. Use actual
+   absolute paths in place of the examples. If the host lacks plugin support, explain the available
+   options before switching installation methods.
+4. For the full plugin, set up the restaurant dependencies from the checkout's `requirements.lock`
+   in a dedicated virtual environment. For a single skill, install only its own dependencies.
+5. Verify the installed plugin or skill. For the full plugin, check that all 16 skill directories
+   are present and run the offline weather and Tabelog checks below using the installed paths.
+   For a single skill, run its own offline `doctor` if provided. No live travel query is needed.
+6. Report what was installed, which checks passed, the interpreter path, any remaining setup and
+   whether the user needs to start a new session. Report blocked or unverified steps explicitly.
 
 ## Runtime requirements
 
@@ -13,7 +29,8 @@ use a source checkout or extract the shareable ZIP into a stable directory, incl
 | Pocket Concierge | Python 3.10+ and its pinned `scripts/requirements.txt` |
 | Nationwide JAPAN RAIL PASS source | System `curl` in addition to Python |
 | City guide | An available anonymous web search/fetch tool; no Python or CLI |
-| Travel planner | Relevant specialists/source-reading tools; Python 3.9+ standard library only for the optional local HTML/presentation-brief helper; actual PPTX creation needs host authoring tools |
+| Travel planner | Relevant specialists or source-reading tools for itinerary planning and review |
+| Travel maps and presentations | `japan-travel-visuals` works directly with supplied itineraries. Python 3.9+ standard library for the HTML and brief helper. PPTX export uses host slide tools. |
 
 No provider API key, login, Node.js, GUI browser or background service is required. Python packages
 must be installed into the interpreter used to run restaurant commands; installing the plugin does
@@ -30,7 +47,7 @@ python3.12 -m venv /absolute/path/to/japan-travel-venv
 
 ## Complete plugin in Claude Code
 
-In a terminal, register the project’s GitHub marketplace and install all fifteen skills:
+In a terminal, register the project’s GitHub marketplace and install all sixteen skills:
 
 ```bash
 claude plugin marketplace add ScienJus/japan-travel-skills
@@ -47,7 +64,8 @@ choose a skill explicitly. For example:
 
 ```text
 /japan-travel:japan-weather Check the next seven days in Kanazawa.
-/japan-travel:japan-travel-planner Review this itinerary for tight transfers: [paste itinerary]
+/japan-travel:japan-travel-planner Check this itinerary for tight transfers.
+/japan-travel:japan-travel-visuals Make an interactive map and a companion PowerPoint from this trip.
 ```
 
 The public GitHub repository supplies the marketplace. To refresh a GitHub installation, run
@@ -67,12 +85,12 @@ codex plugin list --marketplace japan-travel-local --json
 
 These commands change Codex's marketplace/plugin configuration. Start a new session after
 installation if the host has not refreshed its skills. Verify that the installed package contains
-all fifteen skills; `japan-travel-planner` handles combined questions and specialists can be used
+all sixteen skills; `japan-travel-planner` handles combined questions and specialists can be used
 directly. The package is a managed copy: source changes do not update installed files by themselves.
 
-Once a source repository and release tag are published, a Git-backed marketplace can use
-`codex plugin marketplace add OWNER/REPO --ref RELEASE_TAG`, followed by the same plugin install
-command. Replace both placeholders with the actual repository and tag. An extracted ZIP can use
+To pin a Git-backed marketplace to a [published release](https://github.com/ScienJus/japan-travel-skills/releases), use
+`codex plugin marketplace add ScienJus/japan-travel-skills --ref RELEASE_TAG`, followed by the same plugin install
+command. Replace `RELEASE_TAG` with the chosen tag. An extracted plugin ZIP can use
 the local-directory procedure above; retain its hidden `.agents/` marketplace directory. Adding a
 Git source or sharing a ZIP does not create a public plugin-directory listing.
 
@@ -98,6 +116,23 @@ ambiguous.
 <a id="one-skill-in-codex-or-another-compatible-host"></a>
 
 ## Install one skill
+
+For maps, daily guides or PowerPoint from an existing itinerary, choose `japan-travel-visuals`.
+This skill includes the renderer and templates formerly bundled with `japan-travel-planner`.
+If you installed the planner alone, add visuals for those outputs. A full plugin update includes
+both. Update the planner too if its old description still claims these outputs.
+
+The visual helper has no `doctor`. After copying the skill, set `skill_dir` to its **installed**
+directory and run this offline check from any working directory. The public sample should report
+`status: ok`, six plotted places out of eleven and zero network requests. This checks the map
+renderer. PPTX export requires separate slide tools.
+
+```bash
+skill_dir="/absolute/path/to/installed/japan-travel-visuals"
+demo_dir="$(mktemp -d)"
+python3 "$skill_dir/scripts/render_plan.py" \
+  --input "$skill_dir/examples/kyoto-nara-demo.json" --output "$demo_dir/map.html"
+```
 
 Copy the complete `skills/<name>/` directory, including `SKILL.md`, `LICENSE`, `agents/`, references,
 scripts and runtime data that are present. Do not copy only `SKILL.md` or only its entry script.

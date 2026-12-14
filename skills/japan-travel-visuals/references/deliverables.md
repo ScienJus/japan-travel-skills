@@ -26,8 +26,8 @@ Keep useful pending decisions visible. A reviewed plan retains unresolved findin
 ## Check content before styling
 
 First determine whether the task is to build a plan and deliver it, or only to visualize supplied
-content. For the first, apply [the planning loop's coverage guidance](planning-loop.md) before
-authoring; for the second, retain the supplied choices and disclose material gaps without silently
+content. For planning work, use `japan-travel-planner` when available before authoring.
+For an existing plan, retain the supplied choices and disclose material gaps without silently
 expanding the research scope. A new output format does not make an incomplete plan complete.
 
 Make a compact content outline against the brief, using actual place/choice IDs when structured
@@ -148,15 +148,15 @@ do not leave another day's schedule beside the selected markers. Explain narrowe
 filters. For overlapping markers, keep each place discoverable through grouping, selection or the
 list without implying greater coordinate precision.
 
-Use sourced coordinates, recording their provenance, precision and check date. A building or area
-point is not necessarily its entrance. Keep locations without verified coordinates in the list
-rather than inventing pins. Never turn straight-line distance into walking distance/time or draw
+Use supplied pins directly without requiring a link. For positions you look up, preserve the
+source, precision and check date when known. A building or area point may differ from its entrance.
+Keep unresolved places in the list without inventing pins. Never turn straight-line distance into walking distance/time or draw
 an inferred route as a navigable path. Label schematic connectors; use sourced routes for actual
 walking/transit guidance and retain their date, mode and verification scope.
 
 For custom maps, maintain place records once and derive views/exports from them. A lightweight
 record can carry an ID, city/area, kind, name, plan role, relevant dates, sources and optional
-coordinates with provenance. GeoJSON or KML may provide portable point exports when useful;
+coordinates with any available provenance. GeoJSON or KML may provide portable point exports when useful;
 their availability does not imply compatibility with every map host or a routing capability.
 Retain map-library, tile and coordinate-source attribution and applicable licenses.
 

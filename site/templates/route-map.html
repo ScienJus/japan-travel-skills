@@ -1,0 +1,48 @@
+<figure class="route-map" aria-hidden="true">
+  <svg viewBox="0 0 740 550" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="map-edge" cx=".44" cy=".50" r=".5" gradientTransform="translate(-.062 0) scale(1.14 1)">
+        <stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+      <mask id="map-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="740" height="550">
+        <rect width="740" height="550" fill="url(#map-edge)"/>
+      </mask>
+      <pattern id="blocks" width="124" height="105" patternUnits="userSpaceOnUse">
+        <path fill="#edf2fa" d="M0 0h124v105H0z"/>
+        <path fill="#dfe9f5" d="M8 9h20v39H8zm26 0h25v39H34zm32 0h45v19H66zm0 25h45v14H66zM8 57h52v35H8zm60 0h43v35H68z"/>
+        <path d="M0 0h124M0 0v105M62 0v105M0 53h124m-62-22h62" fill="none" stroke="white" stroke-width="5"/>
+      </pattern>
+      <g id="waypoint">
+        <circle r="14" fill="#fff" stroke="#135fec" stroke-width="5"/>
+        <circle r="5" fill="#135fec"/>
+      </g>
+      <path id="itinerary" d="M0 444 155 354Q172 344 186 346L307 358Q322 360 328 345L362 260Q368 246 354 238L257 185Q244 178 251 164L278 114"/>
+    </defs>
+    <g mask="url(#map-fade)">
+      <g transform="rotate(-19 360 250)">
+        <path fill="url(#blocks)" d="M-100-110h930v850h-930z"/>
+        <path fill="#b4efdd" d="M-30 5h274v90l-68 38-70-37H-30Zm467 153h118v154H437Zm-320 267h57l34 70-94 83L0 525v-95Z"/>
+        <path fill="none" stroke="white" stroke-width="14" d="M-60 103h699M370-60v395l49 85v140M0 414l313-105h429M182 105v190"/>
+        <path fill="none" stroke="#94deff" stroke-width="44" d="M548-50c-54 250-312 214-233 318C430 420 521 298 525 622"/>
+        <path stroke="white" fill="none" stroke-width="9" d="M240 205h183M373 317v89m98-342v68"/>
+        <path stroke="#c4d6ec" fill="none" stroke-width="5" d="m39 25 77 226q19 57 76 57h71l206 203"/>
+      </g>
+      <use href="#itinerary" stroke="#fff" fill="none" stroke-width="17" stroke-linecap="round"/>
+      <use class="directions" href="#itinerary" stroke="#135fec" fill="none" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <use href="#waypoint" x="177" y="346"/><use href="#waypoint" x="357" y="273"/>
+    <g class="pin">
+      <ellipse cx="278" cy="116" rx="19" ry="6" fill="#12337b" opacity=".16"/>
+      <path fill="#135fec" d="M278 117C268 106 238 81 238 56a40 40 0 1 1 80 0c0 25-30 50-40 61Z"/>
+      <circle cx="278" cy="56" r="15" fill="#fff"/>
+    </g>
+    <g transform="translate(119 205)">
+      <circle r="23" fill="#fff"/><circle r="19" fill="#008d75"/>
+      <path d="M1 7v6M-9-6l9-8 10 8-6 1 9 12h-25l8-12Z" fill="#fff" transform="scale(.82)"/>
+    </g>
+    <g class="cafe" transform="translate(463 337)">
+      <circle r="23" fill="#fff"/><circle r="19" fill="#ff8045"/>
+      <path d="M-10-6H5v8a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6ZM5-4h3a4 4 0 0 1 0 8H4M-9 11H6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </svg>
+</figure>

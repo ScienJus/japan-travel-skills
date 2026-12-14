@@ -163,7 +163,8 @@ async function main() {
     hostile.title = '</script><script>globalThis.fixtureExecuted=true</script>';
     for (const place of hostile.places) delete place.coordinates;
     hostile.places[0].coordinates = structuredClone(plan.places[0].coordinates);
-    hostile.places[1].coordinates = structuredClone(hostile.places[0].coordinates);
+    const {lat, lon} = hostile.places[0].coordinates;
+    hostile.places[1].coordinates = {lat, lon};
     const firstCity = hostile.cities[0].id, firstDay = hostile.days[0].id;
     hostile.cities[0].id = "all";
     hostile.days[0].id = "all";
@@ -183,6 +184,10 @@ async function main() {
     assert.equal(await page.locator("#title").textContent(), hostile.title);
     assert.equal(await page.locator("#schedule-heading").textContent(), "Daily itinerary");
     assert.equal(await page.evaluate(() => globalThis.fixtureExecuted), undefined);
+    const details = page.locator(".place-card details");
+    assert.equal(await details.nth(0).locator("a").getAttribute("href"), hostile.places[0].coordinates.source_url);
+    assert.equal(await details.nth(1).locator("p").textContent(), `${lat}, ${lon}`);
+    assert.equal(await details.nth(1).locator("a").count(), 0);
     await page.locator('#days button[data-day-id="all"]').click();
     assert.equal(await page.locator(".day-plan").count(), 1, "A day named all must be independently selectable");
     assert.equal(await page.locator(".day-plan").getAttribute("data-day-id"), "all");

@@ -1,27 +1,34 @@
-# Turn a Japan itinerary into an interactive map and PowerPoint
+# Travel maps and companion slides
 
-Japan Travel Skills can turn a shared itinerary into a local travel map, a separate mobile daily plan and a companion presentation
-brief. The guide switches dates to show the corresponding stops and transport. It filters hotels,
-attractions and restaurants, and keeps places without sourced coordinates in the list. An actual
-PowerPoint file requires presentation tools available in the agent's host.
+Already have an itinerary? Send it to Claude Code or Codex, or stay in the chat where you planned the trip. Ask for a single file or combine formats.
 
-## Ask your agent to visualize a trip
+## Make an interactive map
 
-[Set up the Japan Travel Skills](installation.md) and give the planner a trip brief or an existing
-itinerary. Say whether to research the trip or only reformat your supplied content.
+[Install Japan Travel Skills](installation.md) or ask for just [`japan-travel-visuals`](../skills/japan-travel-visuals/SKILL.md). List stops by date and include exact branch names where needed. If you have coordinates, latitude and longitude are enough.
 
-Ask for the format that fits the moment. For example:
+> Put my trip on an interactive map with sights, restaurants and hotels I can filter by day.
 
-**During the trip**
+Choose a date to see the stops and connections together. Your agent can look up public locations by name and address. Check how many stops were plotted. Unresolved locations stay in the list, and a trip without any coordinates yields a list only. Check walking routes separately.
 
-> Make a phone-friendly map of my itinerary. Group sights, restaurants and hotels by day. Give me a separate daily plan so I can follow the stops and transfers in order.
+## Make a PowerPoint for your companions
 
-**Before departure**
+> Make an illustrated PowerPoint for my friends showing where we’ll go, eat and stay each day.
 
-> Make an illustrated PowerPoint for my travel companions. Show the route, where we’ll stay and what we’ll eat. End with the choices we still need to make together.
+Tell your agent who is coming and what they still need to decide. A day trip to Nara might show the return to Kyoto, a possible lunch and a stop to skip if everyone gets tired.
 
-For a draft that may contain scheduling conflicts, [check the itinerary](check-japan-itinerary.md)
-before producing several views of it.
+PPTX export needs a slide tool in your agent. Without one, you can still get a slide-by-slide outline. The nine-slide Kyoto–Nara example is in Chinese. The downloadable PowerPoint includes editable text, photos and source links.
+
+## Follow a daily plan on your phone
+
+> Turn the same trip into a daily guide for my phone with each stop and the next connection.
+
+Open the offline HTML on your phone. If you request both the guide and the map, keep them in the same folder so their links work.
+
+## Keep changes in sync
+
+> Move the garden visit to the morning and update the map, daily guide and slides together.
+
+Ask for an [itinerary review](check-japan-itinerary.md) if you also want to verify feasibility. Remove booking codes and contact details before sharing. A local map file can be opened without publishing the trip.
 
 ## Generate the Kyoto–Nara example locally
 
@@ -30,14 +37,14 @@ records and need no network access to generate. Use an output directory outside 
 
 ```bash
 demo_dir="$(mktemp -d)"
-python3 skills/japan-travel-planner/scripts/render_plan.py --peer daily.html \
-  --input skills/japan-travel-planner/examples/kyoto-nara-demo.json \
+python3 skills/japan-travel-visuals/scripts/render_plan.py --peer daily.html \
+  --input skills/japan-travel-visuals/examples/kyoto-nara-demo.json \
   --output "$demo_dir/guide.html"
-python3 skills/japan-travel-planner/scripts/render_plan.py --format daily --peer guide.html \
-  --input skills/japan-travel-planner/examples/kyoto-nara-demo.json \
+python3 skills/japan-travel-visuals/scripts/render_plan.py --format daily --peer guide.html \
+  --input skills/japan-travel-visuals/examples/kyoto-nara-demo.json \
   --output "$demo_dir/daily.html"
-python3 skills/japan-travel-planner/scripts/render_plan.py --format brief \
-  --input skills/japan-travel-planner/examples/kyoto-nara-demo.json \
+python3 skills/japan-travel-visuals/scripts/render_plan.py --format brief \
+  --input skills/japan-travel-visuals/examples/kyoto-nara-demo.json \
   --output "$demo_dir/presentation.md"
 printf 'Example files: %s\n' "$demo_dir"
 ```
@@ -48,14 +55,11 @@ it is not a verified future itinerary. The Markdown brief contains editable plan
 page patterns for a presentation tool. The commands use the repository's Chinese sample. The
 product site also offers English and Japanese versions of the same example.
 
-## Keep the map and presentation in agreement
+## Sharing the files
 
-The three views should carry the same dates, overnight bases, transport notes and venue conditions.
-For a deck, use illustrations with suitable reuse rights, retain their credits and keep the checked
-scope beside the relevant choice. After a change to the itinerary, regenerate or revise the affected
-views.
+Use images with suitable reuse rights and keep their credits on the slides.
 
 The local guide automatically loads GSI basemap tiles for the visible area at supported zoom levels.
 You can hide the basemap; if loading fails, places remain visible. Mapped points do not establish routes or walking times. The HTML embeds
-the full plan, so review all records before sharing. See the [data contract](../skills/japan-travel-planner/references/plan-data.md)
-and [delivery workflow](../skills/japan-travel-planner/references/deliverables.md) for details.
+the full plan, so review all records before sharing. See the [data contract](../skills/japan-travel-visuals/references/plan-data.md)
+and [delivery workflow](../skills/japan-travel-visuals/references/deliverables.md) for details.

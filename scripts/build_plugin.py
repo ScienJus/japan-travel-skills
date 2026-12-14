@@ -16,14 +16,16 @@ ROOT_FILES = ("plugin.json", "README.md", "AGENTS.md", "CONTRIBUTING.md", "SECUR
               "requirements.lock", "docs/http-client.md",
               "docs/installation.md", "docs/releasing.md", "docs/sources.md",
               "docs/check-japan-itinerary.md", "docs/japan-itinerary-map-and-powerpoint.md")
-GUIDANCE_ONLY_SKILLS = {"japan-city-guide", "japan-travel-planner"}
+GUIDANCE_ONLY_SKILLS = {"japan-city-guide", "japan-travel-planner", "japan-travel-visuals"}
 
 # Exact release contents. Adding a runtime resource requires an explicit entry;
 # local files remain excluded regardless of their extension or Git availability.
 SKILL_FILES = {
     "japan-travel-planner": (
+        "SKILL.md", "LICENSE", "agents/openai.yaml", "references/planning-loop.md",
+        "examples/hokuriku-six-days.md"),
+    "japan-travel-visuals": (
         "SKILL.md", "LICENSE", "agents/openai.yaml", "references/deliverables.md",
-        "references/planning-loop.md", "examples/hokuriku-six-days.md",
         "references/plan-data.md", "examples/kyoto-nara-demo.json", "scripts/render_plan.py",
         "assets/daily.html", "assets/guide.html", "assets/guide.css", "assets/guide.js", "assets/presentation.md"),
     "japan-city-guide": (

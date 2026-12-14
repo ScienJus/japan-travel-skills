@@ -36,9 +36,19 @@ EXAMPLE_USERS = {"user", "runner", "username", "example"}
 SKIP_DIRS = {".git", ".venv", "venv", "env", "__pycache__", ".pytest_cache",
              ".mypy_cache", ".ruff_cache", ".tox", ".nox", "node_modules"}
 MAX_FILE_BYTES = 8 * 1024 * 1024
-# Reviewed Pages photographs and font, served unchanged from the source assets.
+# Reviewed Pages images, slide deck and font, served unchanged from the source assets.
 # Each entry covers the build path and the same path under site/. See site/README.md.
 REVIEWED_SITE_MEDIA = {
+    "assets/kyoto-nara/kyoto-nara.pptx": "20a38dfc9205d57364188cc609a511cbe36343e069f8178e2caabfeaa458e173",
+    "assets/kyoto-nara/slide-1.webp": "0bd26100a772e663a28e847fdf6fc1757aa8e9eade6180b8b41ada206f965a7f",
+    "assets/kyoto-nara/slide-2.webp": "44899858579de9a7afa30b352d2246d727270e525fb3941490d2a097175ec7ec",
+    "assets/kyoto-nara/slide-3.webp": "d5ddfcea280c2e3c739e1f929fdef33d18bf9115ec4a0ef78c15bbb3983b7b14",
+    "assets/kyoto-nara/slide-4.webp": "c148ec9d104f5ab8d33b55600ccfcf04ebc06d7f5316d018bca127100c9fe327",
+    "assets/kyoto-nara/slide-5.webp": "5000403572f283b83f8ebd786d88bd05362e1d0fa31f4f6ccfed563dad46f080",
+    "assets/kyoto-nara/slide-6.webp": "992ff65230eb59fd41a4e2c41027d437937f724e6ff870f9bde76b1f694e3f7a",
+    "assets/kyoto-nara/slide-7.webp": "8890dc59bdd99c2efc517a174f96b6bfb60b736627c840c8658bae41551e6208",
+    "assets/kyoto-nara/slide-8.webp": "496f6be6ca4c87e0995451ea504d6f96d428e7e916678e5609a37762e3aa6470",
+    "assets/kyoto-nara/slide-9.webp": "aa3b48de8365e02fb20361d4d9b914d0165666c7a5d12222f2bd9a2c162902f7",
     "assets/manrope.woff2": "8bd97e6bbbc1f602a8f791530eed1064c9a357d5731bbc76e3fc587fb068728f",
     "assets/kyoto-kiyomizu.jpg": "523562554735076d26b79244ad22e258d64c43da5c7d6ffd3e77c6dddee2bdec",
     "assets/nara-park.jpg": "c9f1183a723248ad24c44843b0aa7fa1aed34b4e58f82f24c6e628bf182a6532",

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Japan Travel Maps & Presentations"
+  short_description: "Create travel maps, mobile guides and companion PowerPoints"
+  default_prompt: "Use $japan-travel-visuals to turn my Japan itinerary into an interactive map and a PowerPoint for my travel companions."

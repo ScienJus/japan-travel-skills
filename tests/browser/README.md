@@ -1,6 +1,6 @@
 # Optional visual-guide browser checks
 
-Generate paired map and daily HTML files with reciprocal `--peer` filenames from the planner's public `kyoto-nara-demo.json`, then run the headless check below.
+Generate paired map and daily HTML files with reciprocal `--peer` filenames from the public `japan-travel-visuals` example `kyoto-nara-demo.json`, then run the headless check below.
 It uses a fresh browser profile, blocks external requests and saves screenshots/downloads outside
 the checkout. It does not inspect a desktop browser or use personal profiles. The basemap-failure
 and automatic-basemap checks are mocked; a passing result does not establish upstream availability or itinerary feasibility.
@@ -32,5 +32,6 @@ node tests/browser/check_site.cjs /absolute/path/to/built-site /absolute/path/to
 ```
 
 The headless check blocks HTTP requests, checks the sitemap, canonical and language links,
-JSON-LD, sharing metadata, demo indexing rules, article discovery and layout widths, and exercises the JR Pass calculator
-in each language. It does not measure public indexing or rankings.
+JSON-LD, sharing metadata, demo indexing rules, article discovery and layout widths. It verifies
+primary navigation, scrolling and reduced motion, all three question groups, slide previews, the downloaded PPTX bytes, direct links from both trip summaries, mobile contents, local search, skill coverage and copying requests
+in each language using a mock clipboard. It does not measure public indexing or rankings.

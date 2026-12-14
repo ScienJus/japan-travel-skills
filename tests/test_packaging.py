@@ -23,7 +23,7 @@ COMMANDS = {"japan-weather": "weather.py", "japan-transit": "transit.py",
             "japan-scenic-forecast": "scenic.py",
             "japan-fuji": "fuji.py", "japan-hotels": "hotels.py", "japan-passes": "passes.py",
             "hot-pepper": "hot_pepper.py", "tabelog": "tabelog.py", "tablecheck": "tablecheck.py", "pocket-concierge": "pocket_concierge.py"}
-GUIDANCE_SKILLS = {"japan-city-guide", "japan-travel-planner"}
+GUIDANCE_SKILLS = {"japan-city-guide", "japan-travel-planner", "japan-travel-visuals"}
 SKILLS = set(COMMANDS) | GUIDANCE_SKILLS
 
 
@@ -162,7 +162,7 @@ class PackagingTests(unittest.TestCase):
                             target.write_bytes(archive.read(member))
                     self.assertEqual((isolated / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
                     self.assertTrue((isolated / "SKILL.md").is_file())
-                    if name == "japan-travel-planner":
+                    if name == "japan-travel-visuals":
                         for format, suffix in (("html", ".html"), ("daily", "-daily.html"), ("brief", ".md")):
                             output = temporary / ("guide" + suffix)
                             result = subprocess.run([sys.executable, str(isolated / "scripts/render_plan.py"),
@@ -170,6 +170,9 @@ class PackagingTests(unittest.TestCase):
                                                      "--output", str(output), "--format", format],
                                                     cwd=temporary, capture_output=True, text=True, timeout=10)
                             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                            if format == "html":
+                                self.assertEqual(json.loads(result.stdout)["map_coverage"],
+                                                 {"located": 6, "total": 11, "days_without_points": []})
                             self.assertTrue(output.is_file())
                             self.assertNotIn(str(ROOT), output.read_text(encoding="utf-8"))
                     for document in isolated.rglob("*.md"):

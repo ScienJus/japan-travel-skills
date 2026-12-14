@@ -1,25 +1,34 @@
-# 日本の旅程をインタラクティブマップとPowerPointにまとめる
+# 旅行マップと同行者向けスライド
 
-Japan Travel Skillsは、一つの旅程から旅行地図、スマートフォン用の日別の予定、同行者向けスライドの制作資料を生成できます。
-日付を切り替えると立ち寄り先と交通が連動し、ホテル、観光地、飲食店で絞り込めます。
-出典のある座標が得られなかった場所は一覧に残ります。PowerPointファイルの作成には、実行環境のスライド作成ツールを使います。
+手元の旅程を Claude Code や Codex に送るか、旅行を計画したチャットで続けて依頼します。地図、スライド、日程表は一つずつでもまとめてでも作れます。
 
-## エージェントに旅の可視化を頼む
+## 日付で切り替えられる旅行マップ
 
-[Japan Travel Skillsを導入（英語）](installation.md)し、旅行の希望や既存の旅程を渡します。
-旅程の調査も依頼するか、渡した内容をそのまま別の形式にするかを伝えてください。
+[導入後](getting-started.md)、日付ごとに行き先を伝えます。資料作りだけなら [`japan-travel-visuals`](../skills/japan-travel-visuals/SKILL.md) 単体でも使えます。同名の支店は住所も添えましょう。座標が分かる場合は緯度と経度だけで使えます。
 
-使う場面に合わせて、必要なものだけ頼めます。
+> この旅程の観光地、食事処、宿を日付で切り替えられる地図にして。
 
-**旅先でスマートフォンを使うとき**
+日付を変えると、その日の立ち寄り先と移動も切り替わります。エージェントが地名や住所を照合し、地図に表示できた件数を伝えます。座標が一つも確認できない場合は一覧のみになります。徒歩経路は別途確認してください。
 
-> この旅程をスマートフォンで開ける地図にしてください。観光地、飲食店、宿を日ごとにまとめてください。立ち寄る順番と乗り換えが分かる日別の予定表もお願いします。
+## 同行者に見せるパワーポイント
 
-**出発前に同行者と相談するとき**
+> 毎日の見どころ、食事、宿を同行者に紹介する写真入りのパワーポイントを作って。
 
-> 同行者に見せる写真入りのPowerPointを作ってください。旅のルート、宿泊先、現地で食べたいものを紹介し、最後にみんなで決めたいことをまとめてください。
+誰と行くのか、何を相談したいのかも伝えられます。京都から奈良へ日帰りする場合、夜に戻る宿や昼食の候補、疲れたら省ける立ち寄り先も紹介できます。
 
-時間が合わない可能性がある下書きは、複数の形式で共有する前に[旅程を確認](check-japan-itinerary.md)しましょう。
+PPTXの書き出しにはエージェント側のスライド作成ツールが必要です。使えない場合はページごとの構成案を受け取れます。上のリンクから京都・奈良の全9ページの作例（中国語）をプレビューし、編集可能なPPTXをダウンロードできます。
+
+## スマホで見る日程表
+
+> 同じ旅程から、次の移動が分かるスマホ用の日程表を作って。
+
+日程表はオフラインでも開けます。地図と一緒に作った場合は、両方のHTMLファイルを同じフォルダに置くと行き来できます。
+
+## 変更をまとめて反映する
+
+> 庭園の見学を午前に移して、地図、日程表、スライドをまとめて更新して。
+
+乗り継ぎも確認するなら[旅程のチェック](check-japan-itinerary.md)を依頼します。共有前に予約番号や連絡先を取り除きましょう。地図は公開せずにファイルのまま開けます。
 
 ## 京都・奈良の実例をローカルで生成する
 
@@ -27,14 +36,14 @@ Japan Travel Skillsは、一つの旅程から旅行地図、スマートフォ�
 
 ```bash
 demo_dir="$(mktemp -d)"
-python3 skills/japan-travel-planner/scripts/render_plan.py --peer daily.html \
-  --input skills/japan-travel-planner/examples/kyoto-nara-demo.json \
+python3 skills/japan-travel-visuals/scripts/render_plan.py --peer daily.html \
+  --input skills/japan-travel-visuals/examples/kyoto-nara-demo.json \
   --output "$demo_dir/guide.html"
-python3 skills/japan-travel-planner/scripts/render_plan.py --format daily --peer guide.html \
-  --input skills/japan-travel-planner/examples/kyoto-nara-demo.json \
+python3 skills/japan-travel-visuals/scripts/render_plan.py --format daily --peer guide.html \
+  --input skills/japan-travel-visuals/examples/kyoto-nara-demo.json \
   --output "$demo_dir/daily.html"
-python3 skills/japan-travel-planner/scripts/render_plan.py --format brief \
-  --input skills/japan-travel-planner/examples/kyoto-nara-demo.json \
+python3 skills/japan-travel-visuals/scripts/render_plan.py --format brief \
+  --input skills/japan-travel-visuals/examples/kyoto-nara-demo.json \
   --output "$demo_dir/presentation.md"
 printf 'Example files: %s\n' "$demo_dir"
 ```
@@ -45,13 +54,11 @@ printf 'Example files: %s\n' "$demo_dir"
 Markdownには編集可能な旅程データとページ構成案が入り、スライド作成ツールに渡せます。
 このコマンドはリポジトリ内の中国語サンプルを使用します。サイトの英語版・日本語版も同じ記録をもとにしています。
 
-## 地図とスライドの内容をそろえる
+## 共有前に確認すること
 
-日付、宿泊する街、交通の注意点、施設の利用条件を三つの資料に反映します。
-スライドには再利用可能な画像を使い、クレジットと確認した範囲を、関係する選択肢のそばに記載します。
-旅程を変更したら、影響する地図やスライドを更新してください。
+スライドには再利用可能な画像を使い、クレジットを記載してください。
 
 ガイドを開くと、対応するズーム範囲で地理院の背景地図を自動取得します。背景地図は閉じることができ、取得できない場合も地点のマーカーと一覧は表示されます。
 地点のマーカーは位置の目安です。実際の徒歩ルートや所要時間は別途確認してください。
 HTMLには旅程全体が入るため、共有前に全記録を確認します。
-詳しくは[データ仕様（英語）](../skills/japan-travel-planner/references/plan-data.md)と[制作手順（英語）](../skills/japan-travel-planner/references/deliverables.md)をご覧ください。
+詳しくは[データ仕様（英語）](../skills/japan-travel-visuals/references/plan-data.md)と[制作手順（英語）](../skills/japan-travel-visuals/references/deliverables.md)をご覧ください。

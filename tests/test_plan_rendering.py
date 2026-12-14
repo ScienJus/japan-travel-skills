@@ -12,7 +12,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills/japan-travel-planner"
+SKILL = ROOT / "skills/japan-travel-visuals"
 SPEC = importlib.util.spec_from_file_location("render_plan", SKILL / "scripts/render_plan.py")
 RENDERER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(RENDERER)
@@ -102,6 +102,48 @@ class PlanRenderingTests(unittest.TestCase):
         for place in plan["places"]:
             place.pop("coordinates", None)
         self.assertEqual(EmbeddedData(RENDERER.render_html(plan)).plan(), plan)
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "input.json"
+            source.write_text(json.dumps(plan), encoding="utf-8")
+            result = subprocess.run([sys.executable, str(SKILL / "scripts/render_plan.py"),
+                                     "--input", str(source), "--output", str(source.with_suffix(".html"))],
+                                    capture_output=True, text=True, check=True, timeout=10)
+            self.assertEqual(json.loads(result.stdout), {
+                "status": "list_only", "format": "html", "network_requests": 0,
+                "map_coverage": {"located": 0, "total": 11, "days_without_points": [1, 2, 3]},
+            })
+
+    def test_map_coverage_counts_distinct_stops_including_legs_and_bases(self):
+        plan = fixture()
+        # On day two the hotel is only the overnight base and Kyoto Station
+        # appears only as a leg endpoint. Neither is a scheduled visit.
+        day = plan["days"][1]
+        base = day["base_place_id"]
+        station = "kyoto-station"
+        self.assertTrue({base, station}.isdisjoint(v["place_id"] for v in day["visits"]))
+        by_id = {place["id"]: place for place in plan["places"]}
+        station_point = by_id[station]["coordinates"]
+        for place in plan["places"]:
+            place.pop("coordinates", None)
+        for place_id, point in ((base, {"lat": 34.985, "lon": 135.759}), (station, station_point)):
+            with self.subTest(place_id=place_id):
+                by_id[place_id]["coordinates"] = point
+                RENDERER.validate(plan)
+                coverage = RENDERER.map_coverage(plan)
+                self.assertNotIn(2, coverage["days_without_points"])
+                self.assertEqual(coverage["located"], 1)
+                del by_id[place_id]["coordinates"]
+
+    def test_supplied_coordinates_need_only_latitude_and_longitude(self):
+        plan = fixture()
+        place = plan["places"][0]
+        place.update(evidence="unverified", sources=[], coordinates={"lat": 35.03, "lon": 135.73})
+        self.assertEqual(EmbeddedData(RENDERER.render_html(plan)).plan(), plan)
+        for axis in ("lat", "lon"):
+            invalid = copy.deepcopy(plan)
+            del invalid["places"][0]["coordinates"][axis]
+            with self.subTest(axis=axis), self.assertRaises(RENDERER.PlanError):
+                RENDERER.validate(invalid)
 
     def test_text_limits_include_surrounding_whitespace(self):
         plan = fixture()
@@ -112,7 +154,7 @@ class PlanRenderingTests(unittest.TestCase):
             with self.subTest(length=len(value)), self.assertRaises(RENDERER.PlanError):
                 RENDERER.validate(plan)
 
-    def test_coordinate_bounds_types_and_provenance_are_required(self):
+    def test_coordinate_bounds_types_and_optional_metadata_are_validated(self):
         for field, value in (("lat", True), ("lat", float("nan")), ("lat", 135),
                              ("lon", -181), ("lat", 10 ** 400), ("checked_on", "not-a-date"),
                              ("source_url", "javascript:fixture"), ("precision", "")):

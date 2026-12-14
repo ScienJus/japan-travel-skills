@@ -9,11 +9,7 @@ hotels, fixed departures and must-visit places in the plan unless the user asks 
 [Set up the Japan Travel Skills](installation.md) for a review that combines multiple sources.
 For a single train, restaurant or hotel question, use the relevant specialist directly.
 
-> Use the japan-travel-planner skill to check my Japan itinerary below. Keep my booked hotels and fixed
-> departure times. Check the attraction's last entry for the actual visit date and whether I can
-> get from the preceding stop to the platform in time. Keep the original links. Separate confirmed
-> conflicts, suggested changes and things you could not check. Show the revised days if needed.
-> [Paste my dates, daily stops, stations and fixed commitments.]
+> Keeping my booked hotels and trains, can you flag missed admission times and tight connections in this itinerary?
 
 Exact dates, station names, reserved services and intended exhibitions or meal courses help
 distinguish sources with similar names or different hours. Booking references and account details

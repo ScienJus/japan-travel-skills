@@ -1,0 +1,52 @@
+<figure class="showcase" aria-hidden="true">
+  <svg viewBox="0 0 680 490" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="slide-shade" x2="1" y2=".16">
+        <stop stop-color="#071e3c" stop-opacity=".78"/><stop offset=".8" stop-color="#071e3c" stop-opacity="0"/>
+      </linearGradient>
+      <clipPath id="slide-window"><rect width="448" height="252" rx="6"/></clipPath>
+      <clipPath id="phone-window"><rect width="164" height="332" rx="26"/></clipPath>
+      <pattern id="street-grid" width="52" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+        <rect width="52" height="44" fill="#e7f1fc"/>
+        <path d="M0 2H52M4 0V44M34 0V44M4 24H34" stroke="white" stroke-width="4"/>
+      </pattern>
+    </defs>
+    <g transform="translate(166 78) rotate(7 224 126)">
+      <rect x="21" y="-18" width="438" height="250" rx="9" fill="#a2dcff" transform="rotate(5 224 126)"/>
+      <rect x="9" y="-8" width="442" height="251" rx="7" fill="#3065e4" transform="rotate(2 224 126)"/>
+      <g clip-path="url(#slide-window)">
+        <image href="$assets/nara-park.jpg" width="448" height="252" preserveAspectRatio="xMidYMid slice"/>
+        <rect width="448" height="252" fill="url(#slide-shade)"/>
+        <g fill="white" font-family="Manrope, sans-serif" font-weight="800">
+          <text x="108" y="92" font-size="14" letter-spacing="3">DAY 02</text>
+          <text x="104" y="161" font-size="72" letter-spacing="-4">Nara</text>
+          <path d="M110 182h35v4h-35z" fill="#70dfff"/>
+        </g>
+      </g>
+    </g>
+    <g class="handset">
+      <g transform="translate(74 106) rotate(-9 82 166)">
+        <rect x="-6" y="-6" width="176" height="344" rx="32" fill="#102b55"/>
+        <g clip-path="url(#phone-window)">
+          <rect width="164" height="332" fill="white"/>
+          <rect width="164" height="249" fill="url(#street-grid)"/>
+          <path d="M67 0H164V115Q117 126 89 104T67 0M0 170L41 162L53 211L0 223" fill="#a5e6cd"/>
+          <path d="M-2 115C40 117 89 148 83 250" stroke="#70cfff" stroke-width="13" fill="none"/>
+          <path d="M25 76L74 65L84 109L131 98L148 172L109 181L115 204L50 219" fill="none" stroke="#1463eb" stroke-width="5" stroke-linejoin="round"/>
+          <g stroke="white" stroke-width="3" fill="#1463eb">
+            <circle cx="25" cy="76" r="9"/><circle cx="131" cy="98" r="9"/><circle cx="50" cy="219" r="9"/>
+          </g>
+          <path d="M109 181q-18-17-18-30a18 18 0 0 1 36 0q0 13-18 30" fill="#fc664f"/>
+          <circle cx="109" cy="151" r="6" fill="white"/>
+          <rect x="56" y="8" width="52" height="12" rx="6" fill="#102b55"/>
+          <g font-family="Manrope, sans-serif" font-weight="800" font-size="15">
+            <text x="17" y="276" fill="#102b55">Kyoto</text><text x="105" y="276" fill="#1463eb">Nara</text>
+          </g>
+          <path d="M70 270h20m-5-5 5 5-5 5" stroke="#1463eb" stroke-width="2" fill="none"/>
+          <path d="M18 294h125m-125 9h83" stroke="#d2e3f8" stroke-width="5" stroke-linecap="round"/>
+          <rect x="52" y="322" width="60" height="4" rx="2" fill="#102b55"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+</figure>

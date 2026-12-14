@@ -1,6 +1,6 @@
 ---
 name: japan-travel-planner
-description: Build, review or revise Japan itineraries and create requested travel maps, mobile daily plans or companion presentations. Coordinate sightseeing, food, transport and other available specialists; use the relevant specialist directly when one skill can answer the request. Visual outputs are on demand; PPTX creation uses the host's authoring tools.
+description: Build, review or revise Japan itineraries, including those supplied by the user or already in chat. Check overnight bases, travel feasibility, sightseeing, food and connections. Coordinate available specialists across decisions. Answer in chat unless the user requests a separate deliverable.
 ---
 
 # Japan travel planning
@@ -10,7 +10,11 @@ description: Build, review or revise Japan itineraries and create requested trav
 Coordinate the specialists available in the host's skill catalog. Read their actual installed
 `SKILL.md` paths and only the mode references needed for the question. This skill has no travel
 data feed or `doctor`, and needs neither all specialists nor the checkout's root `AGENTS.md`.
-Its offline visual-handoff helper is needed only for a requested output.
+Discussing a map, reviewing a slide or asking for a day-by-day reply in chat does not require a file.
+If both planning and a new or updated travel map, mobile guide or presentation are requested, first settle the affected choices,
+then use the installed `japan-travel-visuals` skill with the same itinerary, sources and pending
+decisions. Reuse the conversation. Do not ask the user to retype the plan. If that skill is
+absent, use available authoring tools within scope and identify unavailable outputs.
 
 ## Select the work
 
@@ -80,11 +84,6 @@ prerequisites for a supported query.
   unavailable sources remain explicit gaps and do not permit bypassing denied access.
 
 ## Present the decision
-
-When the user requests a travel map, a separate mobile daily plan, a companion PPTX or a combination,
-read [travel-plan deliverables](references/deliverables.md). Produce the requested views from the
-same plan revision. Load the data contract or presentation brief only for the relevant output.
-Use the host's presentation tools to create and inspect an actual deck when requested.
 
 Answer in the user's language and requested length. Lead with the itinerary or decision and why
 it fits. Put original external links beside key recommendations and dated connections; local notes
