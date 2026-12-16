@@ -12,7 +12,7 @@ def network_reason(error, *, timeout_types=(), protocol_types=()):
         if not isinstance(error, BaseException) or id(error) in seen:
             break
         seen.add(id(error))
-        if isinstance(error, (TimeoutError,) + timeout_types):
+        if isinstance(error, (TimeoutError, socket.timeout) + timeout_types):
             return "timeout"
         if isinstance(error, socket.gaierror):
             return "dns"

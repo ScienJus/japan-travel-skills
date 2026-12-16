@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded anonymous Yahoo! 路線情報 rail, bus and mixed-route reader."""
+"""Anonymous Yahoo! 路線情報 and JR West マイ・ダイヤ timetable queries."""
 import argparse
 import datetime as dt
 import json
@@ -8,6 +8,7 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mydia
 from transit_source import (BASE, JST, MODES, STATION_LOOKUP_QUERIES, TransitError,
                             bus_name_parts, bus_operator, calendar_time, changed, decode, json_value,
                             native_url, normalize_route, page_props, source_info, text_key)
@@ -99,6 +100,12 @@ def check_requested_times(mode, requested, start, end):
 
 
 def search_route(client, args):
+    if args.source == "jr-west":
+        args.seat = args.seat or "reserved"
+        args.transfer_pace = args.transfer_pace or "standard"
+        return mydia.search_route(client, args)
+    args.seat = args.seat or "non-reserved"
+    args.sort = args.sort or "fast"
     kind = {"rail": "station", "bus": "bus", "mixed": "all"}[args.transport]
     origin = resolve(client, args.origin, args.from_code, args.from_kind or kind)
     destination = resolve(client, args.destination, args.to_code, args.to_kind or kind)
@@ -178,6 +185,16 @@ def search_route(client, args):
             "embedded_routes": len(features), "filtered_routes": len(parsed) - len(matching), "warnings": warnings}
 
 
+class SingleSource(argparse.Action):
+    """Reject repeated options instead of letting the last provider silently win."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, "_source_given", False):
+            raise argparse.ArgumentError(self, "choose one source and specify --source only once")
+        namespace._source_given = True
+        setattr(namespace, self.dest, values)
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="command", required=True)
@@ -189,14 +206,33 @@ def build_parser():
     operations.add_argument("--line", action="append", required=True, help="Exact supported native line name; repeat up to ten times")
     operations.add_argument("--operator", choices=["jr-west", "ir-ishikawa"], required=True,
                             help="Explicit supported operator scope; no automatic operator fallback")
-    station = subs.add_parser("stations", help="Look up native station candidates")
-    station.add_argument("query")
+    station = subs.add_parser(
+        "stations", help="Look up native station candidates",
+        description="""JR West accepts Japanese kanji (金沢), hiragana (かなざわ),
+katakana (カナザワ) and romaji (Kanazawa). The CLI sends names as written.
+Chinese spellings, pinyin and English translations may not match.""",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""Examples
+  %(prog)s --source yahoo 京都
+  %(prog)s --source jr-west --from Tokyo --to かなざわ
+
+For “东京到金泽的新干线”, confirm the intended candidates before using
+their native names in route, for example --from 東京 --to 金沢.""")
+    station.add_argument("query", nargs="?", help="Single station query for Yahoo")
+    station.add_argument("--source", choices=["yahoo", "jr-west"], action=SingleSource, default="yahoo",
+                         help="Choose one source. Yahoo (default) or JR West's paired station lookup.")
+    station.add_argument("--from", dest="origin", help="Origin name or fragment (JR West only)")
+    station.add_argument("--to", dest="destination", help="Destination name or fragment (JR West only)")
     stop = subs.add_parser("stops", help="Look up native rail/bus-stop candidates")
     stop.add_argument("query")
     stop.add_argument("--kind", choices=["station", "bus", "all"], default="all")
     route = subs.add_parser("route", help="Query published rail, bus or mixed routes")
-    route.add_argument("--from", dest="origin", required=True)
-    route.add_argument("--to", dest="destination", required=True)
+    route.add_argument("--source", choices=["yahoo", "jr-west"], action=SingleSource, default="yahoo",
+                       help="Choose one source. Yahoo! 路線情報 (default) or JR West マイ・ダイヤ (rail departures only).")
+    route.add_argument("--from", dest="origin", required=True,
+                       help="Exact native departure name (e.g. 東京). Use stations if uncertain.")
+    route.add_argument("--to", dest="destination", required=True,
+                       help="Exact native arrival name (e.g. 金沢). Use stations if uncertain.")
     route.add_argument("--from-code", help="Reuse a previously resolved native name/code pair")
     route.add_argument("--to-code", help="Reuse a previously resolved native name/code pair")
     route.add_argument("--from-kind", choices=["station", "bus"], help="Required with a reused code in mixed mode")
@@ -206,23 +242,48 @@ def build_parser():
     route.add_argument("--time", help="HH:MM, JST; required for departure/arrival")
     route.add_argument("--mode", choices=list(MODES), default="departure")
     route.add_argument("--ticket", choices=["normal", "ic"], default="normal")
-    route.add_argument("--seat", choices=["non-reserved", "reserved", "green"], default="non-reserved")
-    route.add_argument("--sort", choices=["fast", "cheap", "transfers"], default="fast")
+    route.add_argument("--seat", choices=["non-reserved", "reserved", "green", "gran-class"],
+                       help="Seat preference (Yahoo default non-reserved, JR West reserved). Gran Class is JR West only.")
+    route.add_argument("--sort", choices=["fast", "cheap", "transfers"], help="Yahoo only (default fast)")
     route.add_argument("--no-shinkansen", action="store_true")
     route.add_argument("--no-limited-express", action="store_true")
+    route.add_argument("--exclude-nozomi-mizuho", action="store_true", help="JR West only, exclude のぞみ and みずほ")
+    route.add_argument("--transfer-pace", choices=["standard", "slow", "slower"],
+                       help="JR West only, 標準 (default), ゆっくり or もっとゆっくり")
     route.add_argument("--limit", type=int, choices=range(1, 4), default=3)
-    route.add_argument("--detail", action="store_true", help="Include source fare display groups and intermediate stops")
+    route.add_argument("--detail", action="store_true",
+                       help="Include source fare display groups. Yahoo also includes intermediate stops.")
     return parser
 
 
 def validate_args(parser, args):
     if args.command in ("doctor", "lines", "operations"):
         return
-    for value in ([args.query] if args.command in ("stations", "stops") else [args.origin, args.destination]):
-        if not value.strip() or len(value) > 100 or any(ord(c) < 32 for c in value):
-            parser.error("Station query must contain 1–100 printable characters.")
+    jr_west = getattr(args, "source", None) == "jr-west"
+    if args.command == "stations":
+        if jr_west:
+            if args.query is not None or args.origin is None or args.destination is None:
+                parser.error("JR West stations requires --from and --to, without a positional query.")
+        elif args.query is None or args.origin is not None or args.destination is not None:
+            parser.error("Yahoo stations requires one positional query. Use --source jr-west for --from and --to.")
+    names = [args.origin, args.destination] if args.command == "route" or jr_west else [args.query]
+    max_length = 30 if jr_west else 100
+    for value in names:
+        if not value.strip() or len(value) > max_length or any(ord(c) < 32 for c in value):
+            parser.error(f"Station query must contain 1–{max_length} printable characters.")
     if args.command in ("stations", "stops"):
         return
+    if args.source == "jr-west":
+        if args.mode != "departure" or args.transport != "rail" or args.ticket != "normal":
+            parser.error("JR West supports only rail departures with normal paper fares.")
+        if any(v is not None for v in (args.sort, args.from_code, args.to_code, args.from_kind, args.to_kind)):
+            parser.error("JR West uses native station names and source order. Codes, kinds and --sort are Yahoo only.")
+        if args.no_shinkansen and args.exclude_nozomi_mizuho:
+            parser.error("--exclude-nozomi-mizuho requires Shinkansen enabled.")
+    elif args.seat == "gran-class":
+        parser.error("--seat gran-class requires --source jr-west.")
+    elif args.exclude_nozomi_mizuho or args.transfer_pace:
+        parser.error("--exclude-nozomi-mizuho and --transfer-pace require --source jr-west.")
     for code, kind in [(args.from_code, args.from_kind), (args.to_code, args.to_kind)]:
         if args.transport == "mixed" and code is not None and kind is None:
             parser.error("Reusing a code in mixed mode requires its --from-kind/--to-kind station|bus.")
@@ -256,8 +317,11 @@ def main(argv=None):
     try:
         if args.command == "doctor":
             result = {"status": "ok", "python": sys.version.split()[0], "runtime": "Python 3.9+ standard library",
+                      "route_sources": ["Yahoo! 路線情報", mydia.SOURCE["name"]],
                       "source": "Yahoo! 路線情報", "operations_sources": ["JR西日本", "IRいしかわ鉄道"], "network_checked": False,
                       "account_required": False, "browser_required": False, "api_key_required": False}
+        elif args.command == "stations" and args.source == "jr-west":
+            result = mydia.search_stations(client, args)
         elif args.command in ("stations", "stops"):
             kind = "station" if args.command == "stations" else args.kind
             candidates, url = stops(client, args.query, kind)
@@ -270,15 +334,17 @@ def main(argv=None):
         print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
         return 0
     except TransitError as exc:
-        result = {"status": "error", "error": {"code": exc.code, "message": str(exc), **exc.details}, "usage": client.usage()}
-        if exc.code == "timetable_unavailable":
-            result["state"] = "unknown"
-        print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
-        return 2
+        error = {"code": exc.code, "message": str(exc), **exc.details}
     except (KeyError, TypeError, AttributeError, ValueError, OverflowError):
-        print(json.dumps({"status": "error", "error": {"code": "source_schema_changed", "message": "Unexpected source structure; no route was guessed."},
-                          "usage": client.usage()}, separators=(",", ":")))
-        return 2
+        error = {"code": "source_schema_changed", "message": "Unexpected source structure; no route was guessed."}
+    result = {"status": "error", "error": error, "usage": client.usage()}
+    if getattr(args, "source", None) == "jr-west":
+        result["state"] = "unknown"
+        result["source"] = mydia.SOURCE
+    elif error["code"] == "timetable_unavailable":
+        result["state"] = "unknown"
+    print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
+    return 2
 
 
 if __name__ == "__main__":

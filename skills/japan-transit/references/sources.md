@@ -53,4 +53,27 @@ The verified web form has no ordinary-train exclusion. `--transport bus` disable
 
 Bus timetable version is unknown (`source.bus_timetable_version=null`). Dates/modes must still echo the requested JST conditions, and calendar timestamps must agree with the route. Scheduled bus times and fares are not a guarantee of actual arrival, operating-day exceptions, seats or booking conditions. The tool preserves source notices; check the operator when those details matter. No reservation, live bus-location query or ticket purchase is performed.
 
-Jorudan route data and automatic provider fallback are not supported.
+## Supplementing a JR West result
+
+Follow the [agent decision rules](../SKILL.md#when-to-check-yahoo-after-jr-west) before a
+separate Yahoo query. Use Yahoo's own station lookup through `route --source yahoo`. Pass
+the same station names with their qualifiers, date, time and applicable train exclusions.
+Set `--seat` explicitly when checking fares because Yahoo defaults to non-reserved and JR
+West defaults to reserved. Verify the actual priced labels.
+
+Yahoo rail searches can include private railways. Check the operator, service, excluded trains
+and transfer windows yourself, especially for conditions without a matching Yahoo flag.
+If a constraint cannot be verified, leave it unresolved. Never attach a different train's fare
+or platform to the original itinerary. State what Yahoo supplied and keep its link separate
+from the JR West search form. Stop after this check. The CLI does not chain providers.
+
+For example, suppose the traveler wants a direct JR Shinkansen after 09:00 with a reserved
+seat, but all MyDia options involve a transfer. To look for fewer transfers, use the same
+date and departure threshold. Check for zero transfers and a Shinkansen before recommending
+a result. Sorting alone guarantees neither condition.
+
+```bash
+python3 "<skill-dir>/scripts/transit.py" route --source yahoo --from 東京 --to 金沢 --date YYYY-MM-DD --time 09:00 --seat reserved --sort transfers
+```
+
+Jorudan route data is not supported.

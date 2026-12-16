@@ -7,12 +7,24 @@ feed. Source identity is separate from accuracy, freshness, geographic fit and u
 | Class | Integrated sources and use | Boundary |
 | --- | --- | --- |
 | Public institutions | JMA forecasts, warnings and climate; Cabinet Office holidays; NAOJ daylight; GSI geocoding and guide basemaps | Preserve each product's scope and dates; official status does not extend forecasts or turn a basemap into routing/live travel evidence |
-| Responsible operators and official tourism bodies | JR/IR reports and pass catalogs; municipal/prefectural tourism portals and linked facility operators | A tourism listing is discovery evidence, not proof of dated opening, admission or a particular train's operation |
+| Responsible operators and official tourism bodies | JR West マイ・ダイヤ rail routes, JR/IR reports and pass catalogs, municipal/prefectural tourism portals and linked facility operators | A tourism listing is discovery evidence, not proof of dated opening, admission or a particular train's operation |
 | Commercial first-party products | Weathernews and JMC seasons/weather, AMECS foothill and Weathernews summit Fuji indices, Yahoo transit, Jalan hotels, Hot Pepper Gourmet, Tabelog, TableCheck and Pocket Concierge | These are their publishers' own products or platform records, not government or independent facility verification; platform reviews remain user opinions |
 | Community data | Photon geocoding using OpenStreetMap | Explicit `--provider photon` only; retain attribution and candidate ambiguity; never call it official or entrance-accurate |
 | Third-party local calculations | `jpholiday` in Tabelog's regular-hours filter | Offline library rules, not a read of the Cabinet Office feed; temporary changes and actual opening remain unverified |
 
 ## Defaults and independent use
+
+The agent selects one source for each transit `route` or `stations` command. Pass `--source yahoo`
+for general routing. Choose [JR West マイ・ダイヤ](../skills/japan-transit/references/jr-west-routes.md)
+with `--source jr-west` for supported departures when the traveler wants JR, the plan specifies
+a JR train or the question concerns JR services or fares, including conventional lines.
+Older commands that omit the flag still use Yahoo! 路線情報. The CLI never switches providers.
+After inspecting JR West evidence, the agent may make a separate Yahoo lookup under the
+[transit follow-up rules](../skills/japan-transit/SKILL.md#when-to-check-yahoo-after-jr-west).
+Respect source restrictions, stop on technical failures and keep each result attributed.
+The operator's search can include non-JR legs.
+Both sources use JR timetable information from 交通新聞社. Agreement on a scheduled time
+does not independently confirm a connection, live operation or a fare.
 
 Tabelog `geocode` defaults to GSI, particularly for Japanese addresses. Photon is an explicit option
 for name/address discovery when appropriate; choosing it does not certify a result. Neither an

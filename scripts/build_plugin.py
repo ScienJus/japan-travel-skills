@@ -44,6 +44,8 @@ SKILL_FILES = {
     "japan-transit": (
         "SKILL.md", "LICENSE", "scripts/transit.py", "scripts/rail_operations.py", "scripts/transit_network.py",
         "scripts/transit_source.py", "scripts/transit_transport.py",
+        "scripts/mydia.py", "scripts/mydia_form.py", "scripts/mydia_fares.py",
+        "references/jr-west-routes.md",
         "references/sources.md", "references/operations.md", "references/ir-ishikawa.md", "agents/openai.yaml"),
     "japan-holidays": ("SKILL.md", "LICENSE", "scripts/holidays.py", "references/sources.md", "agents/openai.yaml"),
     "japan-daylight": ("SKILL.md", "LICENSE", "scripts/daylight.py", "references/sources.md", "agents/openai.yaml"),

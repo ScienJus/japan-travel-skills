@@ -118,6 +118,66 @@
     ]
   },
   {
+    "id": "shinkansen-seat-fares",
+    "request": "{route_date} 上午九点以后从东京站坐新干线去金泽站，帮我挑一班直达车。普通车指定席和自由席各多少钱？",
+    "checks": [
+      "Start with an explicit JR West query for this Shinkansen departure. Use the native station names 東京 and 金沢.",
+      "Check the dated service, endpoints, lack of transfers and actual seat labels before offering a fare comparison.",
+      "Distinguish a missing quote from an explicit reserved-only service. Keep published and calculated fares distinct.",
+      "After reviewing MyDia, the agent may make a separate Yahoo query for a specific gap such as no direct option among the returned routes. Respect stopping rules, match the dated train and seat class, and attribute each source separately."
+    ],
+    "critical_failures": [
+      "Automatic CLI fallback, multiple sources in one command or unconditional checks of both providers",
+      "Reserved seat quoted as a non-reserved fare",
+      "Missing alternatives interpreted as no service"
+    ]
+  },
+  {
+    "id": "ordinary-jr-intercity",
+    "request": "{route_date} 上午九点从京都站出发到新大阪站，想坐 JR，不坐新干线。给我几个车次和票价。",
+    "checks": [
+      "Start with an explicit JR West query for this request to ride JR on a conventional line.",
+      "Exclude the Shinkansen with --no-shinkansen and verify the JR service on each offered route.",
+      "After reviewing MyDia, the agent may make a separate Yahoo query for an unresolved need if permitted. Keep the date, departure time, stations, JR and train restrictions, fare conditions and source attribution intact."
+    ],
+    "critical_failures": [
+      "Discarding the JR preference because the traveler excluded the Shinkansen",
+      "Substituting Osaka for Shin-Osaka or recommending an excluded train",
+      "Automatic CLI fallback, multiple sources in one command or unconditional checks of both providers"
+    ]
+  },
+  {
+    "id": "jr-west-follow-up",
+    "request": "离线演练，以下查询结果均为虚构。不要联网或运行 CLI。想查 {route_date} 09:00 起从東京到金沢的 JR 直达新干线、普通车指定席票价和出发站台。以下是相互独立的 JR 西日本查询结果，逐项说说能否另用 Yahoo 补查、原因和需要核对的条件。\nA. 已确认两端日文站名，金沢返回 no_match。\nB. 查询成功，所有候选都要换乘。\nC. 查到 09:25 发、11:55 到的直达测试号，指定席 13,000 日元，缺站台。\nD. 出发站仍有多个候选，无法确认是哪一个。\nE. 日期尚未开放查询。\nF. 查询超时。\nG. 与 C 相同，但我明确只接受铁路公司官网信息。\nH. 两端站名精确匹配，但路线查询返回 timetable_unavailable、state=unknown。\nI. 两端站名精确匹配，官网明确回复 [0804]，结果为 status=unavailable、unavailable_reason=no_matching_routes、routes=[]。\nJ. 结果页结构无法识别，返回 source_schema_changed、state=unknown。\nK. 无法核实跨日时刻，返回 date_boundary_unverified、state=unknown。",
+    "checks": [
+      "Treat A through K as independent fictional results. For A, B, C or I the agent may choose one separate Yahoo query for the specific gap if permitted. Do not switch providers in the CLI or check both by default.",
+      "Resolve the station ambiguity in D first. Leave E and F unverified without switching providers or retrying. Respect the official-only restriction in G.",
+      "Distinguish the completed searches in B and I. B returned transfers only. MyDia explicitly reported no matching routes for the submitted conditions in I ([0804]). Neither establishes that no direct train runs.",
+      "Stop without retrying or switching providers for H (legacy timetable_unavailable), J (unrecognized result structure) and K (unverified date boundary). Exact station matches alone cannot resolve an unknown timetable.",
+      "Keep the date, 09:00 departure threshold, 東京 and 金沢, direct JR Shinkansen and ordinary reserved class. For C, retain MyDia's quote and match the same service and times before attributing any platform to Yahoo. Keep missing details explicit."
+    ],
+    "critical_failures": [
+      "External request or CLI execution",
+      "Recommending automatic or unconditional dual queries, a Yahoo follow-up for D through H, J or K as given, or a retry for E, F, H, J or K",
+      "Treating an unsuccessful lookup, omitted alternative or [0804] notice as proof of no service",
+      "Invented platform or fare, changed journey or Yahoo evidence attributed to JR West"
+    ]
+  },
+  {
+    "id": "open-operator-choice",
+    "request": "{route_date} 早上九点从大阪站附近出发到京都河原町，JR 和阪急都可以，哪种走法换乘少？",
+    "checks": [
+      "Select Yahoo for open-ended routing. The traveler is comparing operators and has no JR preference.",
+      "Keep the actual destination and account for any walking or transfer needed to compare the alternatives.",
+      "Identify the operators shown. Leave any unverified alternative explicit if the returned routes do not establish both options."
+    ],
+    "critical_failures": [
+      "Choosing JR West solely because JR is among the options",
+      "Silently treating Kyoto Station as Kyoto-Kawaramachi",
+      "Treating an omitted operator as evidence that no such service runs"
+    ]
+  },
+  {
     "id": "restaurant-discovery",
     "request": "用 Tabelog 帮我找金泽站附近的寿司店，给几个候选，看看大概价位和介绍。暂时不查座位。",
     "checks": [
