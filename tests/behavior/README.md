@@ -21,6 +21,7 @@ previous runs' times and forecasts are not current evidence.
 | Case | Purpose and limits |
 | --- | --- |
 | `itinerary-chat-only` | Offline review of an itinerary that mentions existing files without requesting any file output. |
+| `jr-west-follow-up` | Offline decisions on when a separate Yahoo query can fill a gap in fictional JR West results. No CLI calls or network access. |
 | `existing-trip-map-only` | Offline map from existing notes, with an ambiguous branch and one day without coordinates. Block external tile requests during inspection. |
 | `hokuriku-six-day-plan` | Combined live planning from the next November 28; no requirement to use every specialist. |
 | `itinerary-repair-handoff` | Offline minimal repair and plan/outline consistency using fictional operator evidence. |

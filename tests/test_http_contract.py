@@ -53,6 +53,17 @@ class UrllibAdapter:
         return hasattr(client, 'cache')
 
 
+class MydiaAdapter(UrllibAdapter):
+    def read(self, client):
+        return client.post_mydia({'MODE': '2', 'FUNC': '0', 'dep_moji': 'テスト発', 'arv_moji': 'テスト着'})
+
+    def exhaust(self, client):
+        client.mydia_requests = self.budget
+
+    def caching(self, client):
+        return False
+
+
 def urllib_adapters():
     sys.path.insert(0, str(ROOT / 'skills/hot-pepper/scripts'))
     from hotpepper_client import source as hp
@@ -73,6 +84,7 @@ def urllib_adapters():
         UrllibAdapter('hot-pepper', hp, hp.BASE + '/strJ000000001/', hp.LIMIT, 1, hp.SourceError),
         UrllibAdapter('forecast', w, 'https://www.jma.go.jp/bosai/forecast/data/forecast/170000.json', w.MAX_BYTES, 30, w.WeatherError),
         UrllibAdapter('transit', t, t.BASE, t.MAX_BYTES, 6, t.TransitError),
+        MydiaAdapter('mydia', t, t.MYDIA_URL, t.MAX_BYTES, 2, t.TransitError),
         UrllibAdapter('operations', o, o.WEST_DATA, o.MAX_BYTES, 1, o.OperationsError),
         UrllibAdapter('holidays', h, h.SOURCE_URL, h.MAX_BYTES, 1, h.HolidayError, body=csv),
         UrllibAdapter('daylight', d, d.BASE, d.MAX_BYTES, 2, d.DaylightError),

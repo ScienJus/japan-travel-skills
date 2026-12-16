@@ -34,7 +34,7 @@ targeted verification, repairs, and trade-offs in route, pace and meal choices. 
 | Weather during the trip | `japan-weather`: use its itinerary report guidance for trip-wide forecasts and daily updates, hourly forecasts for timed activities, and monthly climate normals for typical conditions |
 | Whether to detour for Tateyama views or a sea of clouds at Fuefuki | `japan-scenic-forecast`: daily Toyama City outlook or three-hour FUJIYAMA Twin Terrace probabilities |
 | When outdoor light or Fuji views matter | `japan-daylight` for astronomical daylight; `japan-fuji` for AMECS foothill indices or Weathernews summit grades |
-| How to connect selected places | `japan-transit`: dated timetable routes; official operation reports have separate, limited operator/section coverage |
+| How to connect selected places | `japan-transit` for dated routes. Pass along any planned JR legs and specific train or fare questions. Official line reports have separate, limited coverage. |
 | Calendar constraints | `japan-holidays`: official holidays and weekend blocks, not proof of crowding or business closures |
 | Where to stay | `japan-hotels`: candidate properties and practical requirements; dates are optional for discovery |
 | Which restaurants or published courses fit | Use the requested platform or one matching the question. `hot-pepper` has area listings, course terms and exact seat checks; `tabelog` has ratings and reviews; `tablecheck` and `pocket-concierge` can check supported course-linked times |
@@ -62,6 +62,12 @@ Reuse loaded instructions and successful results; other skills or source-code in
 prerequisites for a supported query.
 
 - **Build feasible connections.** Sketch dates, overnight cities and required chains before queries.
+  Follow `japan-transit` to choose one source per lookup. Use Yahoo for general routing if
+  permitted. Prefer JR West for supported departures when the traveler wants JR, the plan
+  identifies a JR service or the question concerns a JR train or fare. This includes ordinary
+  JR trains. Keep comparisons across operators on Yahoo when permitted. If JR West leaves a
+  specific gap, apply the `japan-transit` follow-up rules before a separate Yahoo lookup.
+  Preserve the traveler's train and source restrictions and label any supplemental evidence.
   Include attraction-to-onward-boarding legs. Allow for arrival processing, walking, visits and
   luggage before selecting departures; flight landing is not readiness at a stop. Separate source
   visit estimates from your allowances. Exact schedules need dated routes and applicable opening
@@ -69,7 +75,7 @@ prerequisites for a supported query.
   or identify the unresolved leg; a warning alone does not complete the requested chain.
 - **Keep evidence bound to its query.** Preserve place, date and relevant seat/meal conditions.
   If plans change, recheck affected results while available or mark them unverified. Copy actual
-  query links; editing a link's date does not verify another day's service.
+  query links. For form-only sources such as JR West, give the form link and the search conditions.
 - **Carry venue conditions.** Retain closures, last entry, meal/course times, minimum party sizes
   and advance-booking/order requirements, including tentative and supplementary web candidates.
   A lunch course does not establish dinner suitability. Flag confirmed conflicts and propose
