@@ -1,6 +1,6 @@
-# Dinner for two in Toyama — why an open date can still fail
+# Why Tabelog shows an open date but no table for two
 
-You can reach the restaurant at 18:30. Its listing shows dinner from 18:00 to 22:00. Can you start at 19:00? We checked [海老亭別館 in Toyama](https://tabelog.com/en/toyama/A1601/A160101/16010357/) for two people on two dates and found two different reasons to keep looking.
+An open date can mean the only start for two is 18:00. If you arrive at 18:30, even a restaurant serving dinner until 22:00 may be out of reach. Here’s what we found for two dates at [海老亭別館 in Toyama](https://tabelog.com/en/toyama/A1601/A160101/16010357/).
 
 ## What the two checks showed
 
@@ -25,4 +25,10 @@ If a calendar only suggests a phone inquiry, leave availability unresolved. If a
 
 Keep any time that lacks a seat check as a lead. If the branch links to TableCheck, ask for a supported counter and course check there. This project's TableCheck tool checks adult-only parties. The restaurant publishes its own child policy.
 
-For another nearby option, use the [Tabelog search guide](tabelog.md). Recheck the specific offer on the restaurant page before making your own reservation.
+For a seat without a set menu on Hot Pepper, look for 席のみ and check the time for that plan. Availability may differ across sites.
+
+## If you can’t arrive earlier
+
+> Find another restaurant near Toyama Station where two of us can start dinner at 7 pm this Saturday.
+
+Keep the arrival time fixed and [compare nearby restaurants](tabelog.md). Recheck the offer on the restaurant page before booking yourself.

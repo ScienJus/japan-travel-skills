@@ -1,13 +1,13 @@
-# 日本旅行スキルの導入と使い方
+# Claude Code や Codex で日本旅行スキルを使うには
 
-次の一文をエージェントに送るか、ターミナルでインストールします。どちらか一方を選んでください。
+下の依頼文をエージェントに送り、導入が済んだら新しいチャットを開きます。OpenClaw や Hermes Agent などではターミナルのコマンドも使えます。どちらか一方を選んでください。
 
 ## 一文でインストールを依頼する
 
 > この手順に沿って Japan Travel Skills をインストールしてください。\
 > `https://raw.githubusercontent.com/ScienJus/japan-travel-skills/main/docs/installation.md`
 
-富士山の眺望だけを調べる場合は「japan-fuji だけを入れて」と添えます。導入後は新しいチャットを開きましょう。
+富士山の眺望だけを調べる場合は「japan-fuji だけを入れて」と添えます。
 
 ## ターミナルでインストールする
 
@@ -24,6 +24,8 @@ npx skills add ScienJus/japan-travel-skills
 > 河口湖から富士山を見るなら、明日と明後日の朝はどちらがよさそう？
 
 両日の朝の予報を比較できているか確認しましょう。結果が出なければ「導入に問題があるのか、予報を取得できないのか教えて」と聞けます。
+
+[食べログで夕食の店を探す](tabelog.md)ことも、[旅程から地図やスライドを作る](japan-itinerary-map-and-powerpoint.md)こともできます。
 
 ## 自分の旅程で試す
 

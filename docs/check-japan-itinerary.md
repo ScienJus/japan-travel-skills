@@ -1,13 +1,10 @@
-# How to check a Japan travel itinerary with an AI agent
+# Check your Japan itinerary with an AI agent
 
-Use the Japan Travel Planner skill to check an existing itinerary for opening and last-entry times,
-dated train and bus connections, and enough time for walking, luggage and transfers. Keep booked
-hotels, fixed departures and must-visit places in the plan unless the user asks to change them.
+Can you still enter Kenrokuen at 16:45 if it closes at 17:00? In our November example, last admission was **16:30**. Share your itinerary with Claude Code or Codex to catch cutoffs like this and check connections before moving any bookings.
 
-## Give the planner the itinerary and fixed dates
+## Give the planner your fixed dates
 
-[Set up the Japan Travel Skills](installation.md) for a review that combines multiple sources.
-For a single train, restaurant or hotel question, use the relevant specialist directly.
+[Install Japan Travel Skills](installation.md) and paste your itinerary with the question below. Include the time you need for walking, picking up luggage and changing trains if you know it.
 
 > Keeping my booked hotels and trains, can you flag missed admission times and tight connections in this itinerary?
 
@@ -15,20 +12,15 @@ Exact dates, station names, reserved services and intended exhibitions or meal c
 distinguish sources with similar names or different hours. Booking references and account details
 are unnecessary. The planner can retain a booking you report without accessing an account.
 
-## What a useful itinerary review shows
+## What changed on the six-day Hokuriku trip
 
-| Finding | Example |
-| --- | --- |
-| Confirmed conflict | The intended arrival is after the source's last admission. Move the visit and keep the hotel nights. |
-| Suggested adjustment | Add time for luggage, a bus connection and the walk to the platform. Label any estimated durations. |
-| Unresolved check | The venue publishes ordinary hours, but a temporary closure notice or future admission conditions have not been verified. |
+For this [sample itinerary](../skills/japan-travel-planner/examples/hokuriku-six-days.md), we checked sources on 7 November 2026. The dates and travel constraints are illustrative. Recheck them for your trip.
 
-In the [worked Hokuriku example](../skills/japan-travel-planner/examples/hokuriku-six-days.md),
-the draft arrives at Kenrokuen after last admission and places a Toyama Glass Art Museum
-exhibition on a scheduled closure day. The review moves the garden visit earlier and the named
-exhibition to another day while retaining the overnight bases. Luggage storage remains unknown.
-The example uses an invented brief and a dated source snapshot; recheck the actual visit dates
-for a real trip.
+| Draft | What the review found | Revised plan |
+| --- | --- | --- |
+| 30 Nov, Kenrokuen at 17:00 | Last ordinary admission was 16:30 | Go at 09:00 the same day |
+| 2 Dec, Toyama Glass Art Museum | The planned exhibition was closed that Wednesday | See it on 1 Dec and keep the same hotel nights |
+| 1 Dec, drop bags before the museum | Hotel storage was unconfirmed | Leave time to check in if you can’t store the bags |
 
 ## Could a feasible day work better?
 

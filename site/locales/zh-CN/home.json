@@ -1,6 +1,6 @@
 {
-  "overview": "Japan Travel Skills 是一套开源的 AI 旅行工具，让你的 Agent 帮你规划日本自由行、检查行程，制作旅行地图和同行人 PPT。",
-  "lead": "选一个问题，换上你的日期和地点。",
+  "overview": "Japan Travel Skills 是给 Claude Code、Codex 等 AI 助手用的开源工具，能查日本车次、核对行程，做旅行地图和同行人 PPT。",
+  "lead": "复制一个问题，换上自己的日期和地点，发给 Agent。",
   "combined_lead": "从想去的地方开始，也可以贴上已有行程，检查时间安排。",
   "single": "单独查询",
   "combined": "规划与检查行程",
@@ -56,7 +56,7 @@
   "plan_question": "只有几天假期，想去的地方怎么排？",
   "plan_prompt": "我有六天想去金泽、富山和长野，坐公共交通怎么安排比较轻松？",
   "visual_title": "旅行地图与同行者 PPT",
-  "visual_lead": "把现成的行程发给 Agent，选你需要的形式。",
+  "visual_lead": "发给 Agent 一份行程，选你需要的形式。也可以先看京都和奈良的示例。",
   "daily_question": "生成手机上看的逐日计划",
   "daily_prompt": "把这份行程做成手机上看的逐日计划，每站都写清楚下一步怎么走。",
   "plan_link": "行程规划"

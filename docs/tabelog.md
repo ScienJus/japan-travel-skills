@@ -1,33 +1,45 @@
-# Find restaurants and check times with Tabelog
+# How to use Tabelog in Japan to find a table for two
 
-Use `tabelog` to narrow a list, read one restaurant's conditions or check a specific time. If you already have the branch link, paste it directly and skip the search.
+For dinner near Kanazawa Station, start with the budget and distance. Then check which restaurants actually offer a start time for two. If you already have a [Tabelog](https://tabelog.com/en/) branch link, paste it into your AI agent and skip straight to the time check.
 
-## Start near a station
+## Find izakaya near Kanazawa Station
 
-> Find three izakaya on Tabelog within 800 metres of Kanazawa Station with dinner up to ¥5,000 per person.
+> Find izakaya within 1 km of Kanazawa Station rated at least 3.5 on Tabelog, with dinner at ¥8,000–12,000 per person.
 
-The station search uses straight-line distance. Check the walking route before a tight train connection. The whole published dinner band must fit the cap. A band that crosses ¥5,000 is uncertain even if its lower end fits. The budget is per person and does not predict the bill.
+On 4 November 2026 at 11:44 JST, our Tabelog search for izakaya in that radius and dinner budget returned three matches. All three cleared 3.5. We checked two pages of results, so other places may qualify. Each listed a dinner range of ¥8,000–9,999 per person.
 
-## Narrow the shortlist
+| Restaurant | Rating | Direct distance | Saturday opening |
+| --- | --- | --- | --- |
+| [とっくりや](https://tabelog.com/en/ishikawa/A1701/A170101/17000666/) | 3.64 | 486 m | 18:00 |
+| [駅前囲酒屋 狼煙](https://tabelog.com/en/ishikawa/A1701/A170101/17000416/) | 3.57 | 337 m | 18:00 |
+| [味村](https://tabelog.com/en/ishikawa/A1701/A170101/17003953/) | 3.57 | 230 m | 17:30 |
 
-- For a **specific meal**, ask for menu terms, tax and service notes, deadlines and any rules for children. Missing details need confirmation from the restaurant.
-- For **reviews**, specify lunch or dinner and a period. Ask how many reviews were read and which visit dates they cover. One review score describes one visit.
-- For **百名店**, use the award filter to find candidates, then check the individual award and year. A current search match alone does not establish either.
+**If you need to eat at 17:30 on Saturday, check 味村 first.** The highest-rated place opened half an hour later. Distances are straight lines from the station. Check the walking route and your date before making plans. These figures are a snapshot of listings, with no seats checked.
 
-## Ask for a time you can use
+Open the restaurant’s page to confirm the address and hours for your date. If it offers online booking, select your date and party size to see the available times.
 
-> Does Tabelog show a table for two here between 6:30 and 8 pm this Saturday?
+## Compare dinner reviews and costs
 
-| Evidence | What it answers | What remains open |
-| --- | --- | --- |
-| Regular hours | Could the restaurant serve dinner then? | Exceptions and seats |
-| Calendar or party-size hints | Is this date worth checking? | An actual start time |
-| A start returned for two | What could this party select when checked? | Counter, course and any later change |
+> Compare recent dinner reviews for the shortlisted restaurants and flag any extra charges listed on their menus.
 
-A party-size range describes supported group sizes. It cannot tell you how many seats remain. Compare the [two Toyama dinner checks](japan-restaurant-availability.md) before treating an empty result as sold out.
+Check how many reviews the agent read and when people visited. A review score reflects one visit. The search uses the restaurant’s overall rating and requires the whole published price band to fit. Check course prices, tax, service charges and order deadlines separately.
 
-## When you need a specific course
+If you prefer a 百名店 selection, ask for the category and year. A search match alone cannot establish the edition.
 
-Check the actual channel. On a supported [TableCheck](../skills/tablecheck/SKILL.md) page ask for the course and seat together. For a [Hot Pepper](../skills/hot-pepper/SKILL.md) seat-only plan, identify 席のみ. A result from another site needs its own source and timestamp.
+## Check a time for two
 
-[Ask your agent to install Japan Travel Skills](getting-started.md) before your first search. The [Tabelog reference](../skills/tabelog/SKILL.md) covers searches, reviews and availability. No account or booking details are required.
+> Check Tabelog for a table for two at 7 pm this Saturday and include a link to each branch you check.
+
+| What you see | What to do next |
+| --- | --- |
+| 予約可 | Check which channel the restaurant uses. It may take reservations by phone. |
+| An open date or a party-size range | Select the date and two people to see the actual start times. |
+| A time for two | Recheck the course and seat type on the branch page before booking yourself. |
+
+In [two dinner checks in Toyama](japan-restaurant-availability.md), one date looked open but the only start for two was 18:00. If you can’t arrive until 18:30, keep another option. English and Japanese listings can differ.
+
+## When the seat or course matters
+
+Follow the restaurant’s own link. On a supported [TableCheck](../skills/tablecheck/SKILL.md) page, check the course and counter seats together. On [Hot Pepper](../skills/hot-pepper/SKILL.md), look for 席のみ for a seat-only plan. Keep the platform and check time with each result.
+
+See the [Tabelog skill reference](../skills/tabelog/SKILL.md) for search options. You can [install Japan Travel Skills](getting-started.md) without sharing any booking details.

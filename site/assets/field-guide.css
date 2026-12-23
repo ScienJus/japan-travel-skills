@@ -270,6 +270,9 @@ details summary:hover { color: var(--active); }
 .install-prompt p { border-left: 3px solid var(--link); padding-left: 1.15rem; margin-bottom: 1.1rem; }
 .prose .install-prompt code { font: .9rem/1.65 var(--sans); color: var(--muted); word-break: break-all; }
 .install-prompt + p { font-size: .95rem; color: var(--muted); }
+.setup-help { margin: -.8rem 0 1.1rem; font-size: .93rem; }
+.setup-help summary { width: fit-content; }
+.setup-help .install-prompt { margin: .45rem 0 .6rem; }
 .agent-choice { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem; color: var(--muted); }
 .agent-choice select {
   color: var(--link); font: inherit; font-weight: 600; background: transparent;

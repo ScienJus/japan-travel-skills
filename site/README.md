@@ -42,6 +42,9 @@ The page uses the dated itinerary and operator conditions. It performs no live f
   Put required context such as a restaurant link or itinerary in nearby text. Use concrete examples
   instead of placeholders, and leave technical checks to the skill.
   Readers can select the text directly without JavaScript.
+- On the restaurant, Fuji, itinerary review and map guides, the first request is followed by
+  a collapsed installation hint. Edit the message once in each language's getting-started guide.
+  The builder reuses it for these hints, including its copy button and event type.
 - Recheck the guide and its worked example when a tool or source changes.
 
 ## Verification
@@ -160,7 +163,8 @@ Custom events carry no search input, copied text, or itinerary details. The map,
 guide, slide preview and files created by installed skills contain no analytics code.
 
 In GA4, compare page views with `copy_install_prompt`, `copy_install_command` and
-`copy_prompt`. The first two count successful copies on the installation page.
+`copy_prompt`. The first counts successful copies of the installation message on the setup
+page and in guides. The second counts terminal command copies on the setup page.
 The events `open_map`, `open_daily_plan`, `preview_slides` and `download_slides`
 count clicks from documentation pages. They cannot confirm completed downloads,
 installation or use. If enhanced measurement reports `file_download`, use only

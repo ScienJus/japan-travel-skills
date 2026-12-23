@@ -1,6 +1,6 @@
 {
-  "overview": "Japan Travel Skills is an open-source toolkit for AI agents. Plan a trip to Japan, check the timing and turn your itinerary into maps and slides.",
-  "lead": "Pick a question and add your dates and places.",
+  "overview": "Japan Travel Skills is an open-source toolkit for AI agents like Claude Code and Codex. Plan a trip, check connections and turn your itinerary into maps and slides.",
+  "lead": "Copy a question and send it to your agent with your dates.",
   "combined_lead": "Start with places you want to visit or share a draft to check the timing.",
   "single": "Individual lookups",
   "combined": "Plan and review",
@@ -55,8 +55,8 @@
   "demo_search": "Kansai",
   "plan_question": "How can I fit my favorite stops into a few days?",
   "plan_prompt": "How can I spend six relaxed days in Kanazawa, Toyama and Nagano by public transport?",
-  "visual_title": "Travel maps and slides",
-  "visual_lead": "Give your agent a trip you’ve already planned and choose what to make.",
+  "visual_title": "Travel maps and PowerPoint",
+  "visual_lead": "Choose a format for your existing itinerary or preview the Kyoto and Nara examples.",
   "daily_question": "Make a daily guide for my phone",
   "daily_prompt": "Make a daily guide for my phone showing where to go next at each stop.",
   "plan_link": "Itinerary planning"

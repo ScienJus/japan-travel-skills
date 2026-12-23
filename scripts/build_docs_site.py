@@ -84,9 +84,9 @@ RELATED = {
     "catalog": ("intro", "visuals", "practices"),
     "practices": ("intro", "catalog", "hokuriku"),
     "view": ("fuji", "article0"),
-    "dining": ("seats", "hokuriku"),
+    "dining": ("seats", "practices"),
     "fuji": ("view", "article0"),
-    "seats": ("dining", "hokuriku"),
+    "seats": ("dining", "article0"),
     "pass": ("hokuriku", "article0"),
     "article0": ("hokuriku", "visuals"),
     "visuals": ("article0", "hokuriku"),
@@ -412,6 +412,19 @@ def slide_preview(lang, home, assets, slides):
         figures="\n".join(figures), **home)
 
 
+def with_setup_help(body, intro, labels):
+    """Reuse the localized getting-started message beside the first example."""
+    start = intro.index('<blockquote class="install-prompt"')
+    end = intro.index("</blockquote>", start) + len("</blockquote>")
+    before, first, after = body.partition("</blockquote>")
+    if not first:
+        raise ValueError("A guide with setup help needs an example request")
+    return (
+        f'{before}{first}\n<details class="setup-help"><summary>{labels["setup_help"]}</summary>'
+        f'{intro[start:end]}<a href="{NAVIGATION["intro"]}">{labels["intro"]} →</a></details>{after}'
+    )
+
+
 def build_locale(output, base, lang, plan, example_path, slides):
     destination = output / LOCALES[lang]
     destination.mkdir(parents=True, exist_ok=True)
@@ -495,6 +508,8 @@ def build_locale(output, base, lang, plan, example_path, slides):
 
     for page, (title, lead, body, sections) in articles.items():
         key = ARTICLES[page][1]
+        if key in {"dining", "seats", "view", "fuji", "article0", "visuals"}:
+            body = with_setup_help(body, articles[NAVIGATION["intro"]][2], labels)
         if "<table>" in body:
             body = body.replace("<table>", '<div class="table-scroll" tabindex="0" role="region" '
                                 'aria-label="{}"><table>'.format(labels["table_label"]))

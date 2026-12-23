@@ -1,6 +1,6 @@
-# Which morning should I spend at Lake Kawaguchi?
+# Choosing a morning at Lake Kawaguchi with the Mount Fuji forecast
 
-If you can move just one stop, move the lakeside walk. Check the **north-side morning** forecast for both dates before changing a hotel or a train. On the day, the [town's north-shore camera](https://www.town.fujikawaguchiko.lg.jp/info/info.php?if_id=7) lets you check the view before setting out.
+Leaving at noon? Compare the two **north-side morning** forecasts, then check how long it takes to get back to the station. Keep the train and move the lakeside walk. Before heading out, check the [town’s north-shore live camera](https://www.town.fujikawaguchiko.lg.jp/info/info.php?if_id=7).
 
 ## A two-morning decision
 
@@ -10,7 +10,7 @@ On 13 December 2026 at 22:15 JST we used [japan-fuji](japan-fuji.md) to compare 
 
 The source initialization was 09:00 JST on the 13th. It covered 14–20 December. That timestamp identifies the model run. The 22:15 time records our check. We did not verify what anyone actually saw or a return timetable.
 
-> I leave Lake Kawaguchi at noon the day after tomorrow, so which morning should I go to the lake to see Fuji?
+> Which morning looks better for seeing Fuji if I leave Lake Kawaguchi at noon the day after tomorrow?
 
 ## Repeat the comparison without installing anything
 

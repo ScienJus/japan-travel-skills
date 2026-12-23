@@ -49,6 +49,11 @@ async function main() {
     await page.goto(visit + "?q=private-text");
     assert.equal(requests.length, 1);
     assert.equal(await page.evaluate(() => window.dataLayer), undefined);
+    await page.goto(base + "ja/tabelog.html");
+    await page.locator(".prose .request button").first().click();
+    await page.locator(".setup-help summary").click();
+    await page.locator(".setup-help .install-prompt button").click();
+    assert.deepEqual(await events(), ["copy_prompt", "copy_install_prompt"]);
     await page.goto(base + "ja/");
     await page.evaluate(() => {
       document.addEventListener("click", e => e.preventDefault());
@@ -59,7 +64,7 @@ async function main() {
     await Promise.all([page.waitForEvent("load"), page.locator('#stats [value="no"]').click()]);
     await page.goto(base);
     assert.deepEqual(await events(), []);
-    assert.equal(requests.length, 2);
+    assert.equal(requests.length, 3);
     assert.deepEqual(errors, []);
     console.log("Checked consent, revocation, copy outcomes, demo clicks and canonical URLs.");
   } finally {

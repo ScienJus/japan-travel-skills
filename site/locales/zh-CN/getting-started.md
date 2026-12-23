@@ -1,13 +1,13 @@
-# 安装和使用旅行技能
+# 在 Claude Code 或 Codex 里安装日本旅行技能
 
-把下面这句话发给你的 Agent，或者在项目目录里用终端安装。两种方式选一种就好。
+把下面这句话发给 Agent，装好后新开一个对话就能试用。用 OpenClaw、Hermes Agent 等工具，也可以直接选终端命令。两种方法选一种即可。
 
 ## 一句话安装
 
 > 请按这份说明帮我安装 Japan Travel Skills。\
 > `https://raw.githubusercontent.com/ScienJus/japan-travel-skills/main/docs/installation.md`
 
-只想查富士山？加一句「只安装 japan-fuji」即可。安装后新开一个对话。
+只想查富士山？加一句「只安装 japan-fuji」即可。
 
 ## 在终端安装
 
@@ -24,6 +24,8 @@ npx skills add ScienJus/japan-travel-skills
 > 明天和后天，哪天早上在河口湖更容易看到富士山？
 
 如果没查到，可以接着问「是技能没装好，还是暂时查不到预报？」
+
+也可以试试[在 Tabelog 上找晚餐](tabelog.md)，或是[把已有行程做成地图和 PPT](japan-itinerary-map-and-powerpoint.md)。
 
 ## 试试自己的行程
 

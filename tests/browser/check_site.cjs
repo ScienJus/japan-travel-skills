@@ -120,6 +120,7 @@ async function main() {
     assert.equal(urls.length, pages.length * Object.keys(languages).length);
     for (const [lang, prefix] of Object.entries(languages)) {
       const deck = (prefix ? "../" : "") + "assets/kyoto-nara/kyoto-nara.pptx";
+      let installMessage;
       for (const file of pages) {
         const canonical = base + prefix + file;
         assert(urls.includes(canonical), canonical);
@@ -167,7 +168,8 @@ async function main() {
           const install = page.locator(".intro > h2:first-child + blockquote[data-copy]");
           assert(await install.isVisible());
           assert.equal(await install.locator("p").count(), 1);
-          const [message, url, ...extra] = (await install.locator("p").innerText()).split("\n");
+          installMessage = await install.locator("p").innerText();
+          const [message, url, ...extra] = installMessage.split("\n");
           assert(message.includes("Japan Travel Skills"));
           assert.equal(url, "https://raw.githubusercontent.com/ScienJus/japan-travel-skills/main/docs/installation.md");
           assert.equal(extra.length, 0);
@@ -180,6 +182,16 @@ async function main() {
             await page.locator(".terminal button").click();
             assert.equal(await page.evaluate(() => window.lastCopy), baseCommand + (slug ? " -a " + slug : ""));
           }
+        }
+        if ([visualGuide, "check-japan-itinerary.html", "japan-fuji.html", "mount-fuji-visibility.html",
+          "tabelog.html", "japan-restaurant-availability.html"].includes(file)) {
+          const help = page.locator(".setup-help");
+          assert.equal(await help.count(), 1);
+          assert(await page.locator(".prose .request").first().evaluate(el =>
+            el.nextElementSibling.matches("details.setup-help:not([open])")));
+          assert.equal(await help.locator("a").getAttribute("href"), "getting-started.html");
+          await help.locator("summary").click();
+          assert.equal(await help.locator(".install-prompt p").innerText(), installMessage);
         }
         if (file === "best-practices.html") {
           for (const guide of [...guides, visualGuide]) assert(await page.locator('.prose a[href="' + guide + '"]').count(), guide);

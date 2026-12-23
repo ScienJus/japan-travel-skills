@@ -1,6 +1,6 @@
-# How to ask for a Mount Fuji view forecast
+# How to read a Mount Fuji visibility forecast
 
-Start with where you will stand. The `japan-fuji` skill can compare two mornings by Lake Kawaguchi or two mountain summits on the same day. Those questions use different forecasts.
+At Lake Kawaguchi, check the view **from the north** for the morning or afternoon you’ll be there. On a mountain hike, look up the summit by name. The `japan-fuji` skill can compare dates or peaks for you.
 
 ## Choose the viewpoint
 

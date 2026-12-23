@@ -1,13 +1,13 @@
-# Get started with Japan Travel Skills
+# Install the travel skills in Claude Code or Codex
 
-Ask your agent to install the skills, or choose a terminal command for your workspace. You only need one method.
+Copy the message below into your agent, then open a new chat after setup. For OpenClaw, Hermes Agent or another supported agent, you can also use the terminal command. Choose one method.
 
 ## Install with one message
 
 > Please install Japan Travel Skills for me using this guide.\
 > `https://raw.githubusercontent.com/ScienJus/japan-travel-skills/main/docs/installation.md`
 
-To try just one skill, add “Only install japan-fuji.” Start a new chat after installation.
+To try just one skill, add “Only install japan-fuji.”
 
 ## Install from the terminal
 
@@ -24,6 +24,8 @@ For maps and slides, choose `japan-travel-visuals`. For live queries, your agent
 > Which morning looks better for seeing Mount Fuji from Lake Kawaguchi, tomorrow or the day after?
 
 Look for a comparison of both mornings. If there’s no result, ask whether the skill is installed and the forecast is available.
+
+For a different trip, try [finding dinner on Tabelog](tabelog.md) or [making a map and PowerPoint](japan-itinerary-map-and-powerpoint.md).
 
 ## Try your own itinerary
 

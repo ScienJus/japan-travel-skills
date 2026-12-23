@@ -1,6 +1,6 @@
-# Travel maps and companion slides
+# Turn your Japan itinerary into a map and PowerPoint
 
-Already have an itinerary? Send it to Claude Code or Codex, or stay in the chat where you planned the trip. Ask for a single file or combine formats.
+Send your itinerary to Claude Code or Codex. Ask for an interactive map to explore each day, a mobile guide for the trip or an illustrated PowerPoint to share with friends. The Kyoto and Nara example shows the same three days in all three formats.
 
 ## Make an interactive map
 
