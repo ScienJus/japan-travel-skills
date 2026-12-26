@@ -66,7 +66,6 @@ def practical_info(doc, info, url):
             host = parsed.hostname
             platform = ('tablecheck' if host in ('tablecheck.com', 'www.tablecheck.com') and re.search(r'/reserve(?:/|$)', parsed.path)
                         else 'pocket_concierge' if host in ('pocket-concierge.jp', 'www.pocket-concierge.jp') and re.search(r'/restaurants/[0-9]+/?$', parsed.path)
-                        else 'gurunavi' if host == 'r.gnavi.co.jp' and '/plan-reserve/' in parsed.path
                         else None)
             if platform or website or reservation:
                 item = {'kind': 'booking_entry' if platform else 'reservation_reference' if reservation else 'website', 'platform': platform,

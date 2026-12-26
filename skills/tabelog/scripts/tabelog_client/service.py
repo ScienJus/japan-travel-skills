@@ -500,41 +500,23 @@ class Tabelog:
         return self.client.read(endpoint('/en/booking/calendar/find_vacancy_member_by_date/',
                                         {'rst_id': ident, 'svd': day.replace('-', '')}), 'json', parse)
 
-    def _listing_channels(self, target):
+    def _english_booking(self, target):
         detail = self.details.get(target) or self.detail(target)
         ref = self.ref(detail['url'])
         if ref['id'] != detail['id'] or detail['url'] != f'{BASE}/en/{ref["path"]}/':
             raise CliError('unexpected_response', 'English listing did not resolve to the requested restaurant.')
-        info = detail['practical_info']
-        accepted = info['reservation']['accepted']
-        english = {'status': detail['booking_entry'], 'url': detail['url']}
-        japanese = {'status': 'not_checked', 'url': f'{BASE}/{ref["path"]}/'}
-        links = list(info['links'])
-        result = {'restaurant_id': ref['id'], 'reservation_policy': detail['reservation_policy'],
-                  'reservation_accepted': accepted, 'tabelog_online': english['status'],
-                  'channels': {'en': english, 'ja': japanese},
-                  'evidence': 'Restaurant listing booking controls',
-                  'warning': 'Booking controls are specific to each site language. Seats have not been verified.'}
-        if english['status'] == 'not_offered' and accepted is not False:
-            try:
-                local = self.client.read(japanese['url'], 'html', lambda body, url: parse_detail(body, ref, url))
-                if local['url'] != japanese['url']:
-                    raise CliError('unexpected_response', 'Japanese listing redirected to a different page.')
-                japanese['status'] = local['booking_entry']
-                links.extend(local['practical_info']['links'])
-            except CliError as error:
-                japanese['status'] = 'unknown'
-                result['errors'] = [{'scope': 'japanese_listing', **error.as_dict()}]
-        result['alternative_links'] = list({link['url']: link for link in links
-                                            if link['kind'] in ('booking_entry', 'website')}.values())
-        return result
+        return {'restaurant_id': ref['id'], 'reservation_policy': detail['reservation_policy'],
+                'reservation_accepted': detail['practical_info']['reservation']['accepted'],
+                'tabelog_online': detail['booking_entry'],
+                'evidence': 'English listing booking controls',
+                'warning': 'Only the English booking channel was checked. Seats have not been verified.'}
 
     def channel(self, target):
-        result = self._listing_channels(target)
+        result = self._english_booking(target)
         if result['tabelog_online'] == 'unknown':
             try:
                 if self.calendar(result['restaurant_id']):
-                    result['tabelog_online'] = result['channels']['en']['status'] = 'confirmed'
+                    result['tabelog_online'] = 'confirmed'
                     result['evidence'] = 'Anonymous inbound booking calendar API'
             except CliError as error:
                 result['error'] = error.as_dict()
@@ -552,7 +534,7 @@ class Tabelog:
         ident = target if numeric else self.ref(target)['id']
         direct = numeric and ident not in self.details
         if not direct:
-            listing = self._listing_channels(target)
+            listing = self._english_booking(target)
             if listing['tabelog_online'] == 'not_offered':
                 return self._unchecked(listing)
         try:
@@ -560,7 +542,7 @@ class Tabelog:
         except CliError as error:
             if direct and error.code == 'http_error' and error.details.get('http_status') == 400:
                 try:
-                    listing = self._listing_channels(ident)
+                    listing = self._english_booking(ident)
                 except CliError as lookup_error:
                     lookup_error.details['inventory_error'] = error.as_dict()
                     raise

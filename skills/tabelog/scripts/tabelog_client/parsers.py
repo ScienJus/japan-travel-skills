@@ -175,16 +175,13 @@ def parse_hours(doc):
     return result
 
 
-def booking_entry(doc, restaurant, ref, url, accepted):
-    """Identify the current listing's booking UI, independently of its reservation policy."""
-    path = urlsplit(url).path
-    match = RESTAURANT_PATH.fullmatch(path)
-    lang = 'en' if path.startswith('/en/') else 'ja'
+def english_booking_entry(doc, restaurant, ref, url, accepted):
+    """Check the English listing's booking controls separately from its reservation policy."""
+    match = RESTAURANT_PATH.fullmatch(urlsplit(url).path)
     canonical = doc.select_one('link[rel="canonical"]')
-    if (not match or match[2] != ref['id'] or urlsplit(url).hostname != 'tabelog.com'
-            or path.strip('/') != ('en/' if lang == 'en' else '') + match[1]
-            or not doc.html or doc.html.get('lang') != lang
-            or not canonical or canonical.get('href') != BASE + path):
+    if (not match or match[2] != ref['id'] or url != f'{BASE}/en/{match[1]}/'
+            or not doc.html or doc.html.get('lang') != 'en'
+            or not canonical or canonical.get('href') != url):
         return 'unknown'
 
     widgets = doc.select('#js-booking-params')
@@ -203,18 +200,12 @@ def booking_entry(doc, restaurant, ref, url, accepted):
             return 'confirmed'
         return 'unknown'
 
-    # Only recognize the known empty/telephone layouts. Footer links and hidden
-    # telephone notices occur even on listings without a reservation widget.
+    # Only a recognized empty sidebar is evidence of a missing booking entry.
     if (not sidebar or reserve or accepted is None or not doc.select_one('.rstinfo-table__reserve-status')
             or doc.select_one('[data-booking-enabled], [data-fetch-url-initial-vacancy], '
                               '.rstdtl-side-yoyaku__booking, .rstdtl-side-yoyaku__calendar')):
         return 'unknown'
-    if lang == 'en' and not sidebar.find() and not text_of(sidebar):
-        return 'not_offered'
-    if (lang == 'ja' and sidebar.select_one('.rstdtl-side-yoyaku__action .rstdtl-side-yoyaku__tel')
-            and not sidebar.select_one('.is-yoyaku-booking, .js-rstdtl-side-yoyaku__reserve')):
-        return 'not_offered'
-    return 'unknown'
+    return 'not_offered' if not sidebar.find() and not text_of(sidebar) else 'unknown'
 
 
 def parse_detail(body, ref, url):
@@ -253,7 +244,7 @@ def parse_detail(body, ref, url):
               "practical_info": practical_info(doc, info, url),
               "data_source": "server-rendered HTML and Restaurant JSON-LD; no verified standalone detail API"}
     accepted = result['practical_info']['reservation']['accepted']
-    result['booking_entry'] = 'unknown' if errors else booking_entry(doc, ld, ref, url, accepted)
+    result['booking_entry'] = 'unknown' if errors else english_booking_entry(doc, ld, ref, url, accepted)
     try:
         geo = ld.get("geo", {})
         result.update(point_value([geo.get("latitude"), geo.get("longitude")]), coordinate_source=url)

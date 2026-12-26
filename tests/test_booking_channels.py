@@ -1,4 +1,4 @@
-"""Booking channels are specific to a listing language, independent of seats."""
+"""English booking controls guard inventory lookups without inferring seats from HTTP 400."""
 import restaurant_test_support
 import json
 import unittest
@@ -17,29 +17,27 @@ SLOTS = {'base_date': {'year': 2099, 'month': 12, 'day': 1}, 'members': 2,
          'selection': {'1': {'time': '19:00'}}}
 
 
-def listing(url=EN, enabled=False, policy=None, extra=''):
-    lang, label, default = ('en', 'Reservation availability', 'Reservations available') if url == EN else ('ja', '予約可否', '予約可')
-    controls = '' if lang == 'en' else '''
-        <div class="rstdtl-side-yoyaku__action"><span class="rstdtl-side-yoyaku__tel"></span></div>'''
+def listing(enabled=False, policy='Reservations available', extra=''):
+    controls = ''
     if enabled:
         controls = f'''
         <div id="js-booking-params" data-rst-id="{ID}" data-booking-enabled="1"></div>
         <div class="rstdtl-side-yoyaku__booking"><div class="rstdtl-side-yoyaku__calendar"></div></div>'''
-    return f'''<html lang="{lang}"><head><link rel="canonical" href="{url}"></head>
+    return f'''<html lang="en"><head><link rel="canonical" href="{EN}"></head>
     <body><h2 class="rdheader-rstname">Example</h2>
-    <table class="rstinfo-table"><tr><th>{label}</th>
-    <td><p class="rstinfo-table__reserve-status">{policy or default}</p></td></tr>{extra}</table>
+    <table class="rstinfo-table"><tr><th>Reservation availability</th>
+    <td><p class="rstinfo-table__reserve-status">{policy}</p></td></tr>{extra}</table>
     <div class="rstdtl-side-yoyaku"><div class="rstdtl-sidebar__wrap">{controls}</div></div>
     </body></html>'''
 
 
-def client_for(calls, en=listing(), ja=listing(JA), calendar=CALENDAR, slots=SLOTS):
+def client_for(calls, en=listing(), calendar=CALENDAR, slots=SLOTS):
     def read(url):
         calls.append(url)
         if '/en/rstdtl/' in url:
             url = EN
-        if url in (EN, JA):
-            body = en if url == EN else ja
+        if url == EN:
+            body = en
         elif 'date_with_status' in url:
             body = calendar
         elif 'find_vacancy/' in url:
@@ -65,11 +63,12 @@ class ChannelTests(unittest.TestCase):
                      ['availability', JA, '--from', DAY, '--to', '2099-12-03', '--people', '2']):
             with self.subTest(args=args):
                 output, calls = query(*args)
-                self.assertEqual(calls, [EN, JA])
+                self.assertEqual(calls, [EN])
+                self.assertEqual(output['status'], 'ok')
                 data = output['data']
                 self.assertTrue(data['reservation_accepted'])
                 self.assertEqual(data['reason'], 'english_booking_not_offered')
-                self.assertEqual(data['channels']['ja']['status'], 'not_offered')
+                self.assertEqual(data['tabelog_online'], 'not_offered')
                 self.assertFalse(data['availability_checked'])
                 self.assertEqual(data['coverage'], 'not_queried')
                 if args[0] == 'slots':
@@ -86,15 +85,14 @@ class ChannelTests(unittest.TestCase):
         self.assertEqual(calls, [EN])
         self.assertEqual(output['data']['reason'], 'reservations_not_accepted')
 
-    def test_japanese_only_and_listed_links_do_not_trigger_inventory_or_external_requests(self):
-        extra = '''<tr><th>Website</th><td><a href="https://www.tablecheck.com/shops/example/reserve">Reserve</a>
-          <a href="https://r.gnavi.co.jp/example/plan-reserve/001/">Plan</a></td></tr>'''
-        output, calls = query('channel', EN, en=listing(extra=extra), ja=listing(JA, enabled=True))
-        self.assertEqual(calls, [EN, JA])
+    def test_channel_checks_only_the_english_listing_even_for_a_japanese_url(self):
+        output, calls = query('channel', JA)
+        self.assertEqual(calls, [EN])
+        self.assertEqual(output['status'], 'ok')
         data = output['data']
         self.assertEqual(data['tabelog_online'], 'not_offered')
-        self.assertEqual(data['channels']['ja'], {'status': 'confirmed', 'url': JA})
-        self.assertEqual([link['platform'] for link in data['alternative_links']], ['tablecheck', 'gurunavi'])
+        self.assertNotIn('channels', data)
+        self.assertNotIn('alternative_links', data)
 
     def test_enabled_channel_still_checks_real_slots(self):
         output, calls = query('availability', EN, '--date', DAY, '--people', '2', en=listing(enabled=True))
@@ -111,6 +109,11 @@ class ChannelTests(unittest.TestCase):
                      listing(extra='<script type="application/ld+json">{"@type":"Restaurant","potentialAction":{"@type":"ReserveAction"}}</script>')):
             self.assertEqual(parse_detail(html, {'id': ID}, EN)['booking_entry'], 'unknown')
 
+    def test_non_english_listing_cannot_confirm_or_rule_out_english_booking(self):
+        for enabled in (False, True):
+            html = listing(enabled=enabled).replace(EN, JA).replace('lang="en"', 'lang="ja"')
+            self.assertEqual(parse_detail(html, {'id': ID}, JA)['booking_entry'], 'unknown')
+
     def test_unknown_listing_uses_calendar_evidence_and_keeps_errors(self):
         output, calls = query('channel', EN, en=listing(policy='Ask'))
         self.assertEqual(output['data']['tabelog_online'], 'confirmed')
@@ -125,7 +128,7 @@ class ChannelTests(unittest.TestCase):
         app = Tabelog(client_for(calls))
         app.detail(EN)
         self.assertFalse(app.availability(ID, DAY, people=2)['availability_checked'])
-        self.assertEqual(calls, [EN, JA])
+        self.assertEqual(calls, [EN])
 
     def test_numeric_id_diagnoses_400_once_without_daily_fanout(self):
         for args in (['availability', ID, '--from', DAY, '--to', '2099-12-03'],
@@ -134,7 +137,7 @@ class ChannelTests(unittest.TestCase):
             self.assertEqual(output['status'], 'partial')
             self.assertEqual(output['data']['error']['http_status'], 400)
             self.assertEqual(output['data']['tabelog_online'], 'not_offered')
-            self.assertEqual(calls[1:], [f'https://tabelog.com/en/rstdtl/{ID}/', JA])
+            self.assertEqual(calls[1:], [f'https://tabelog.com/en/rstdtl/{ID}/'])
 
     def test_400_alone_never_rules_out_booking(self):
         for html in (listing(policy='Ask'), listing(enabled=True)):
@@ -161,7 +164,7 @@ class ChannelTests(unittest.TestCase):
             output, calls = query('availability', ID, '--date', DAY, calendar=status)
             self.assertEqual(len(calls), 1)
             self.assertEqual(output['status'], 'partial')
-            output, calls = query('availability', EN, '--date', DAY, ja=status)
-            self.assertEqual(calls, [EN, JA])
-            self.assertEqual(output['status'], 'partial')
-            self.assertEqual(output['data']['channels']['ja']['status'], 'unknown')
+            output, calls = query('availability', EN, '--date', DAY, en=status)
+            self.assertEqual(calls, [EN])
+            self.assertEqual(output['status'], 'error')
+            self.assertEqual(output['error']['http_status'], status)
