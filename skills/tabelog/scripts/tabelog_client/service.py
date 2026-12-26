@@ -500,15 +500,115 @@ class Tabelog:
         return self.client.read(endpoint('/en/booking/calendar/find_vacancy_member_by_date/',
                                         {'rst_id': ident, 'svd': day.replace('-', '')}), 'json', parse)
 
+    def _listing_channels(self, target):
+        detail = self.details.get(target) or self.detail(target)
+        ref = self.ref(detail['url'])
+        if ref['id'] != detail['id'] or detail['url'] != f'{BASE}/en/{ref["path"]}/':
+            raise CliError('unexpected_response', 'English listing did not resolve to the requested restaurant.')
+        info = detail['practical_info']
+        accepted = info['reservation']['accepted']
+        english = {'status': detail['booking_entry'], 'url': detail['url']}
+        japanese = {'status': 'not_checked', 'url': f'{BASE}/{ref["path"]}/'}
+        links = list(info['links'])
+        result = {'restaurant_id': ref['id'], 'reservation_policy': detail['reservation_policy'],
+                  'reservation_accepted': accepted, 'tabelog_online': english['status'],
+                  'channels': {'en': english, 'ja': japanese},
+                  'evidence': 'Restaurant listing booking controls',
+                  'warning': 'Booking controls are specific to each site language. Seats have not been verified.'}
+        if english['status'] == 'not_offered' and accepted is not False:
+            try:
+                local = self.client.read(japanese['url'], 'html', lambda body, url: parse_detail(body, ref, url))
+                if local['url'] != japanese['url']:
+                    raise CliError('unexpected_response', 'Japanese listing redirected to a different page.')
+                japanese['status'] = local['booking_entry']
+                links.extend(local['practical_info']['links'])
+            except CliError as error:
+                japanese['status'] = 'unknown'
+                result['errors'] = [{'scope': 'japanese_listing', **error.as_dict()}]
+        result['alternative_links'] = list({link['url']: link for link in links
+                                            if link['kind'] in ('booking_entry', 'website')}.values())
+        return result
+
+    def channel(self, target):
+        result = self._listing_channels(target)
+        if result['tabelog_online'] == 'unknown':
+            try:
+                if self.calendar(result['restaurant_id']):
+                    result['tabelog_online'] = result['channels']['en']['status'] = 'confirmed'
+                    result['evidence'] = 'Anonymous inbound booking calendar API'
+            except CliError as error:
+                result['error'] = error.as_dict()
+        return result
+
+    @staticmethod
+    def _unchecked(listing):
+        reason = 'reservations_not_accepted' if listing['reservation_accepted'] is False else 'english_booking_not_offered'
+        return {**listing, 'reason': reason, 'coverage': 'not_queried', 'availability_checked': False}
+
+    def _inventory_start(self, target, request, *, allow_calendar_fallback=False):
+        # A bare ID can query inventory directly. Resolve it only if the API
+        # rejects the request, and never infer channel support from HTTP 400.
+        numeric = re.fullmatch(r'\d{1,12}', target)
+        ident = target if numeric else self.ref(target)['id']
+        direct = numeric and ident not in self.details
+        if not direct:
+            listing = self._listing_channels(target)
+            if listing['tabelog_online'] == 'not_offered':
+                return self._unchecked(listing)
+        try:
+            return request(ident)
+        except CliError as error:
+            if direct and error.code == 'http_error' and error.details.get('http_status') == 400:
+                try:
+                    listing = self._listing_channels(ident)
+                except CliError as lookup_error:
+                    lookup_error.details['inventory_error'] = error.as_dict()
+                    raise
+                if listing['tabelog_online'] == 'not_offered':
+                    return {**self._unchecked(listing), 'error': error.as_dict()}
+            if allow_calendar_fallback:
+                return {'restaurant_id': ident, 'calendar': [], 'calendar_error': error.as_dict()}
+            raise
+
+    def _start_calendar(self, target, days, people):
+        def fetch(ident):
+            return {'restaurant_id': ident, 'calendar': self.calendar(ident)}
+
+        result = self._inventory_start(target, fetch, allow_calendar_fallback=bool(days))
+        if result.get('availability_checked') is False:
+            result.update(people=people, calendar=None, member_coverage='not_queried',
+                           requested_range={'start': days[0], 'end': days[-1]} if days else None,
+                           dates=[{'date': day, 'status': 'unknown', 'verification': 'not_queried',
+                                   'selectable_people': None, 'selectable_people_ranges': None,
+                                   'offered_times': None, 'matching_times': None} for day in days or []],
+                           query_plan={'member_queries': 0, 'slot_queries': 0})
+        return result
+
+    def slots_query(self, target, day, people, time):
+        if day < today_japan():
+            raise CliError('invalid_argument', 'Use today or a future date.')
+
+        def fetch(ident):
+            slots = (self.all_party_slots(ident, day, time) if people is None else
+                     {'offered_times': self.slots(ident, day, people, time)})
+            return {'restaurant_id': ident, **slots}
+
+        result = self._inventory_start(target, fetch)
+        if result.get('availability_checked') is False:
+            result.update(offered_times=None, available_people=None)
+        return {'date': day, 'people': people, 'anchor_time': time, **result}
+
     def calendar_query(self, target, start=None, end=None, people=None):
         if end and not start:
             raise CliError('invalid_argument', 'An end date requires a start date.')
         days = date_range(start, end or start) if start else None
         if (start and start < today_japan()) or people is not None and (type(people) is not int or not 1 <= people <= 99):
             raise CliError('invalid_argument', 'Use today or a future date and, if specified, 1..99 guests.')
-        ident = target if re.fullmatch(r'\d{1,12}', target) else self.ref(target)['id']
+        result = self._start_calendar(target, days, people)
+        if result.get('availability_checked') is False:
+            return result
+        ident, overview = result['restaurant_id'], result['calendar']
         if days is None:
-            overview = self.calendar(ident)
             return {'restaurant_id': ident, 'people': people, 'requested_range': None, 'calendar': overview,
                     'dates': [{**r, 'calendar_hint': calendar_decision(r['raw_status'])['hint'],
                                'status': 'overview_only', 'selectable_people': None, 'selectable_people_ranges': None}
@@ -516,11 +616,8 @@ class Tabelog:
                     'coverage': 'returned_overview', 'member_coverage': 'not_queried',
                     'query_plan': {'member_queries': 0, 'slot_queries': 0},
                     'warning': 'Full upstream overview only; date coverage is controlled by the upstream. No party-size or time-slot verification. Specify a date/window to discover selectable people.'}
-        overview, error, stopped = [], None, False
-        try:
-            overview = self.calendar(ident)
-        except CliError as failure:
-            error, stopped = failure.as_dict(), failure.code in STOP_CODES
+        error = result.get('calendar_error')
+        stopped = bool(error and error['code'] in STOP_CODES)
         by_date = {r['date']: r['raw_status'] for r in overview}
         dates, queries, stop_error = [], 0, error if stopped else None
         for day in days:
@@ -614,12 +711,13 @@ class Tabelog:
             time_value(time)
         if (people is not None and (type(people) is not int or not 1 <= people <= 99)) or start < today_japan() or after > before:
             raise CliError("invalid_argument", "Use a future date range, 1..99 guests and after <= before.")
-        ident = target if re.fullmatch(r"\d{1,12}", target) else self.ref(target)["id"]
-        calendar, calendar_error, stopped = [], None, False
-        try:
-            calendar = self.calendar(ident)
-        except CliError as error:
-            calendar_error, stopped = error.as_dict(), error.code in STOP_CODES
+        result = self._start_calendar(target, days, people)
+        if result.get('availability_checked') is False:
+            result['requested_range'].update(after=after, before=before, anchor_time=time)
+            return result
+        ident, calendar = result['restaurant_id'], result['calendar']
+        calendar_error = result.get('calendar_error')
+        stopped = bool(calendar_error and calendar_error['code'] in STOP_CODES)
         by_date = {d["date"]: d["raw_status"] for d in calendar}
         dates = []
         for day in days:
@@ -682,12 +780,3 @@ class Tabelog:
                 + (["Calendar unavailable; safe daily fallback unless access/rate/request-budget limits stopped the query."] if calendar_error else [])
                 + (["Calendar/slot responses disagree: inventory changed or the calendar contract drifted. Do not rely on pruning until reviewed."] if contradictions else [])
                 + ["Responses are sequential snapshots, not atomic inventory. Inbound inventory may differ from Japanese-site courses; no reservation was submitted."]}
-
-    def channel(self, target):
-        ref, detail = self.ref(target), self.detail(target)
-        try:
-            days = self.calendar(ref["id"])
-            return {"restaurant_id": ref["id"], "tabelog_online": "confirmed" if days else "unknown", "reservation_policy": detail["reservation_policy"],
-                    "evidence": "Anonymous inbound booking calendar API", "warning": "A channel is not a confirmed date/time slot."}
-        except CliError as error:
-            return {"restaurant_id": ref["id"], "tabelog_online": "unknown", "reservation_policy": detail["reservation_policy"], "error": error.as_dict()}

@@ -1,6 +1,5 @@
 """Unified JSON command-line interface. No subprocess or browser backend."""
 import json
-import re
 import sys
 from importlib.metadata import version
 
@@ -75,14 +74,7 @@ def run(argv, create_client=Client):
             data = app.calendar_query(args.target, args.date or args.start,
                                       end=args.date or args.end, people=args.people)
         elif command == 'slots':
-            if args.date < today_japan():
-                raise CliError('invalid_argument', 'Use today or a future date.')
-            ident = args.target if re.fullmatch(r'\d{1,12}', args.target) else app.ref(args.target)['id']
-            data = {'restaurant_id': ident, 'date': args.date, 'people': args.people, 'anchor_time': args.time}
-            if args.people is None:
-                data.update(app.all_party_slots(ident, args.date, args.time))
-            else:
-                data.update(anchor_time=args.time, offered_times=app.slots(ident, args.date, args.people, args.time))
+            data = app.slots_query(args.target, args.date, args.people, args.time)
         elif command == 'availability':
             data = app.availability(args.target, start=args.date or args.start, end=args.date or args.end,
                                     people=args.people, time=args.time, after=args.after, before=args.before)
