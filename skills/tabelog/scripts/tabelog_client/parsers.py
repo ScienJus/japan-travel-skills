@@ -175,37 +175,23 @@ def parse_hours(doc):
     return result
 
 
-def english_booking_entry(doc, restaurant, ref, url, accepted):
-    """Check the English listing's booking controls separately from its reservation policy."""
+def _empty_booking_sidebar(doc, restaurant, ref, url):
+    """Only the known empty English layout warrants skipping the inventory API."""
     match = RESTAURANT_PATH.fullmatch(urlsplit(url).path)
-    canonical = doc.select_one('link[rel="canonical"]')
     if (not match or match[2] != ref['id'] or url != f'{BASE}/en/{match[1]}/'
-            or not doc.html or doc.html.get('lang') != 'en'
-            or not canonical or canonical.get('href') != url):
-        return 'unknown'
-
-    widgets = doc.select('#js-booking-params')
-    if len(widgets) > 1:
-        return 'unknown'
+            or not doc.select_one('html[lang="en"]')
+            or not doc.select_one('.rstinfo-table__reserve-status')):
+        return False
+    canonical = doc.select_one('link[rel="canonical"]')
     sidebar = doc.select_one('.rstdtl-side-yoyaku .rstdtl-sidebar__wrap')
+    if not canonical or canonical.get('href') != url or not sidebar or sidebar.find() or text_of(sidebar):
+        return False
     actions = restaurant.get('potentialAction') or []
     if not isinstance(actions, list):
         actions = [actions]
-    reserve = any(isinstance(a, dict) and a.get('@type') == 'ReserveAction' for a in actions)
-    if widgets:
-        params = widgets[0]
-        if (params.get('data-rst-id') == ref['id'] and params.get('data-booking-enabled') == '1'
-                and sidebar and sidebar.select_one('.rstdtl-side-yoyaku__booking .rstdtl-side-yoyaku__calendar')
-                and accepted is not False):
-            return 'confirmed'
-        return 'unknown'
-
-    # Only a recognized empty sidebar is evidence of a missing booking entry.
-    if (not sidebar or reserve or accepted is None or not doc.select_one('.rstinfo-table__reserve-status')
-            or doc.select_one('[data-booking-enabled], [data-fetch-url-initial-vacancy], '
-                              '.rstdtl-side-yoyaku__booking, .rstdtl-side-yoyaku__calendar')):
-        return 'unknown'
-    return 'not_offered' if not sidebar.find() and not text_of(sidebar) else 'unknown'
+    return (not any(isinstance(a, dict) and a.get('@type') == 'ReserveAction' for a in actions)
+            and not doc.select_one('#js-booking-params, [data-booking-enabled], [data-fetch-url-initial-vacancy], '
+                                   '.rstdtl-side-yoyaku__booking, .rstdtl-side-yoyaku__calendar'))
 
 
 def parse_detail(body, ref, url):
@@ -243,8 +229,9 @@ def parse_detail(body, ref, url):
               "reservation_policy": [r for r in info if re.search(r"reserv|予約", r["label"], re.I)],
               "practical_info": practical_info(doc, info, url),
               "data_source": "server-rendered HTML and Restaurant JSON-LD; no verified standalone detail API"}
-    accepted = result['practical_info']['reservation']['accepted']
-    result['booking_entry'] = 'unknown' if errors else english_booking_entry(doc, ld, ref, url, accepted)
+    if (not errors and result['practical_info']['reservation']['accepted'] is not None
+            and _empty_booking_sidebar(doc, ld, ref, url)):
+        result['booking_entry'] = 'not_offered'
     try:
         geo = ld.get("geo", {})
         result.update(point_value([geo.get("latitude"), geo.get("longitude")]), coordinate_source=url)

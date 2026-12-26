@@ -500,54 +500,31 @@ class Tabelog:
         return self.client.read(endpoint('/en/booking/calendar/find_vacancy_member_by_date/',
                                         {'rst_id': ident, 'svd': day.replace('-', '')}), 'json', parse)
 
-    def _english_booking(self, target):
-        detail = self.details.get(target) or self.detail(target)
-        ref = self.ref(detail['url'])
-        if ref['id'] != detail['id'] or detail['url'] != f'{BASE}/en/{ref["path"]}/':
-            raise CliError('unexpected_response', 'English listing did not resolve to the requested restaurant.')
-        return {'restaurant_id': ref['id'], 'reservation_policy': detail['reservation_policy'],
-                'reservation_accepted': detail['practical_info']['reservation']['accepted'],
-                'tabelog_online': detail['booking_entry'],
-                'evidence': 'English listing booking controls',
-                'warning': 'Only the English booking channel was checked. Seats have not been verified.'}
-
-    def channel(self, target):
-        result = self._english_booking(target)
-        if result['tabelog_online'] == 'unknown':
-            try:
-                if self.calendar(result['restaurant_id']):
-                    result['tabelog_online'] = 'confirmed'
-                    result['evidence'] = 'Anonymous inbound booking calendar API'
-            except CliError as error:
-                result['error'] = error.as_dict()
-        return result
-
     @staticmethod
-    def _unchecked(listing):
-        reason = 'reservations_not_accepted' if listing['reservation_accepted'] is False else 'english_booking_not_offered'
-        return {**listing, 'reason': reason, 'coverage': 'not_queried', 'availability_checked': False}
+    def _no_english_booking(detail):
+        return {'restaurant_id': detail['id'], 'reservation_policy': detail['reservation_policy'],
+                'tabelog_online': 'not_offered', 'availability_checked': False, 'coverage': 'not_queried',
+                'reason': 'english_booking_not_offered', 'evidence': 'Empty English booking sidebar'}
 
     def _inventory_start(self, target, request, *, allow_calendar_fallback=False):
-        # A bare ID can query inventory directly. Resolve it only if the API
-        # rejects the request, and never infer channel support from HTTP 400.
+        # Check the English page for URLs. A bare ID can go straight to inventory.
         numeric = re.fullmatch(r'\d{1,12}', target)
-        ident = target if numeric else self.ref(target)['id']
-        direct = numeric and ident not in self.details
-        if not direct:
-            listing = self._english_booking(target)
-            if listing['tabelog_online'] == 'not_offered':
-                return self._unchecked(listing)
+        detail = self.details.get(target) if numeric else self.detail(target)
+        ident = target if numeric else detail['id']
+        if detail and detail.get('booking_entry') == 'not_offered':
+            return self._no_english_booking(detail)
         try:
             return request(ident)
         except CliError as error:
-            if direct and error.code == 'http_error' and error.details.get('http_status') == 400:
+            # A 400 alone cannot rule out booking. Check the page once before querying each day.
+            if detail is None and error.code == 'http_error' and error.details.get('http_status') == 400:
                 try:
-                    listing = self._english_booking(ident)
+                    detail = self.detail(ident)
                 except CliError as lookup_error:
                     lookup_error.details['inventory_error'] = error.as_dict()
                     raise
-                if listing['tabelog_online'] == 'not_offered':
-                    return {**self._unchecked(listing), 'error': error.as_dict()}
+                if detail.get('booking_entry') == 'not_offered':
+                    return {**self._no_english_booking(detail), 'error': error.as_dict()}
             if allow_calendar_fallback:
                 return {'restaurant_id': ident, 'calendar': [], 'calendar_error': error.as_dict()}
             raise
@@ -762,3 +739,14 @@ class Tabelog:
                 + (["Calendar unavailable; safe daily fallback unless access/rate/request-budget limits stopped the query."] if calendar_error else [])
                 + (["Calendar/slot responses disagree: inventory changed or the calendar contract drifted. Do not rely on pruning until reviewed."] if contradictions else [])
                 + ["Responses are sequential snapshots, not atomic inventory. Inbound inventory may differ from Japanese-site courses; no reservation was submitted."]}
+
+    def channel(self, target):
+        ref, detail = self.ref(target), self.detail(target)
+        if detail.get('booking_entry') == 'not_offered':
+            return self._no_english_booking(detail)
+        try:
+            days = self.calendar(ref["id"])
+            return {"restaurant_id": ref["id"], "tabelog_online": "confirmed" if days else "unknown", "reservation_policy": detail["reservation_policy"],
+                    "evidence": "Anonymous inbound booking calendar API", "warning": "A channel is not a confirmed date/time slot."}
+        except CliError as error:
+            return {"restaurant_id": ref["id"], "tabelog_online": "unknown", "reservation_policy": detail["reservation_policy"], "error": error.as_dict()}
